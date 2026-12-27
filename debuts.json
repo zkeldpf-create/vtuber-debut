@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:57:30+09:00",
+  "updated": "2026-12-27T23:58:30+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -24,7 +24,7 @@
     {"name": "요나가 야야", "date": "2027-01-02", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 오후 9시는 본인 프로필 소개 기준", "source": "https://x.com/bbreadsj/status/2134651896942256175", "channels": {"chzzk": "https://chzzk.naver.com/e5aefb485f5f05071b20e3401787d375"}},
     {"name": "뱁새랑", "date": "2027-01-02", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 시간 미발표 · 종류는 캘린더 운영자 확인", "source": "https://x.com/bebserang/status/2134564354666471689", "channels": {"chzzk": "https://chzzk.naver.com/1761e3c1478391dfe94cdce450d6fa03"}},
     {"name": "에드 로벨", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ED_LOVEL/status/2135661701752046056", "channels": {"chzzk": "https://chzzk.naver.com/3f22cc1db5738766477be7c5f86fe04b"}},
-    {"name": "모리노 코즈키", "date": "2027-01-03", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/morinokozuki/status/2132426032137502849", "channels": {"chzzk": "https://chzzk.naver.com/e08e039da9aa8f998f27fc1a69fe2ccf"}},
+    {"name": "모리노 코즈키", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간은 캘린더 운영자 확인 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/morinokozuki/status/2132426032137502849", "channels": {"chzzk": "https://chzzk.naver.com/e08e039da9aa8f998f27fc1a69fe2ccf"}},
     {"name": "잠자라", "date": "2027-01-04", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/jamjarasleep/status/2134860066930962938", "channels": {"chzzk": "https://chzzk.naver.com/1b924c8a780d6d6b06046fc13873ae55"}},
     {"name": "예 진", "date": "2027-01-04", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ktuber_yejin/status/2132999815571378329", "channels": {"chzzk": "https://chzzk.naver.com/1859312e289bdfa4ecd9f15c3ae5cb58"}},
     {"name": "첼린", "date": "2027-01-05", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지 · SOOP 웰컴버추얼 · 본인 글의 #신인버튜버 태그로 신규", "source": "https://x.com/cellin_soop/status/2134987873812193305", "channels": {"soop": "https://www.sooplive.com/station/chuchuu030"}},
@@ -244,6 +244,7 @@
   {"date": "2026-12-27", "name": "키오에아", "kind": "changed", "note": "데뷔 연기, 새 일시 미정 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "갈미숙", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "뮤네", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "나냐코", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
+  {"date": "2026-12-27", "name": "나냐코", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
+  {"date": "2026-12-27", "name": "모리노 코즈키", "kind": "changed", "note": "데뷔 시간 오후 8시 (캘린더 운영자 확인)"}
   ]
 }
