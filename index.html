@@ -29,6 +29,8 @@ header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 .stat{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:110px}
 .stat b{display:block;font:400 34px/1 Jua,sans-serif;color:var(--pinkd)}
 .stat span{font-size:13px}
+.visits{flex-basis:100%;margin:2px 2px 0;font-size:13px;color:var(--soft);text-align:right}.visits b{color:var(--ink);font-weight:700}.visits[hidden]{display:none}
+@media(max-width:900px){.visits{text-align:left}}
 .next{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
 .next b{font:400 22px/1.2 Jua,sans-serif}
 .tip{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -184,6 +186,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span></div>
 <div class="stat"><b id="sOk">–</b><span>본인 공지 확인</span></div>
 <div class="stat"><b id="sUpd" style="font-size:20px;line-height:1.7">–</b><span>마지막 갱신</span></div>
+<p class="visits" id="visits" hidden>오늘 방문 <b id="vToday">0</b>명 · 누적 <b id="vTotal">0</b>명</p>
 </div>
 </div>
 </header>
@@ -540,6 +543,23 @@ async function load(){
 load();
 setInterval(()=>{if(data.length)renderAll()},60000);
 }
+
+/* 방문자 수: VISIT_API에 Cloudflare Worker 주소를 넣으면 vtdb.co.kr에서만 보임. 비어 있거나 연결이 안 되면 칸을 숨긴 채 둠. 이름·IP는 보내지 않음 */
+const VISIT_API='https://lucky-wind-2d26vtdb-visits.zkeldpf.workers.dev/';
+(function(){
+  if(!VISIT_API||!/(^|\.)vtdb\.co\.kr$/.test(location.hostname))return;
+  const day=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+  let seen=null;try{seen=localStorage.getItem('vtdb-visit')}catch(e){}
+  const hit=seen!==day;
+  fetch(VISIT_API,{method:hit?'POST':'GET',cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+    if(typeof j.today!=='number'||typeof j.total!=='number')return;
+    if(hit){try{localStorage.setItem('vtdb-visit',day)}catch(e){}}
+    const f=n=>n.toLocaleString('ko-KR');
+    document.getElementById('vToday').textContent=f(j.today);
+    document.getElementById('vTotal').textContent=f(j.total);
+    document.getElementById('visits').hidden=false;
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
