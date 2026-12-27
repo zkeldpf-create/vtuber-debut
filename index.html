@@ -109,7 +109,9 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .tab:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
 .tabn{font:700 14px "Gothic A1",sans-serif}
 .mon{margin:20px 0 2px;font:400 24px/1.2 Jua,sans-serif;color:var(--ink)}
-body[data-tab=past] #histBox{display:none}
+body[data-tab=past] #histBox,body[data-tab=ud] #histBox{display:none}
+.tablead{margin:6px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
 details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
 .hist{background:var(--card);border-radius:24px;padding:18px 20px;border:2px solid var(--line)}
@@ -215,13 +217,18 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
 <div class="tabs" role="tablist" aria-label="목록 고르기">
 <button type="button" role="tab" class="tab" id="tabUp" aria-selected="true" aria-controls="panUp">데뷔 예정</button>
+<button type="button" role="tab" class="tab" id="tabUd" aria-selected="false" aria-controls="panUd" tabindex="-1">날짜 미정 <span id="udN" class="tabn"></span></button>
 <button type="button" role="tab" class="tab" id="tabPast" aria-selected="false" aria-controls="panPast" tabindex="-1">지난 데뷔 <span id="pastN" class="tabn"></span></button>
 </div>
 <div role="tabpanel" id="panUp" aria-labelledby="tabUp" tabindex="-1">
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
 <button type="button" class="morebtn" id="listMore" aria-controls="list" aria-expanded="false" hidden></button>
-<details id="udBox" open><summary>날짜 미정 (달·시기만 공지) <span id="udN"></span></summary><div id="ud"></div></details>
-<details id="ppBox"><summary>데뷔 연기</summary><div id="pp"></div></details>
+</div>
+<div role="tabpanel" id="panUd" aria-labelledby="tabUd" tabindex="-1" hidden>
+<p class="tablead">달이나 시기만 공지되고 날짜는 아직 없는 데뷔예요. 날짜가 나오면 데뷔 예정으로 옮겨요.</p>
+<div id="ud"></div>
+<button type="button" class="morebtn" id="udMore" aria-controls="ud" aria-expanded="false" hidden></button>
+<div id="ppWrap" hidden><h3 class="mon">데뷔 연기</h3><div id="pp"></div></div>
 </div>
 <div role="tabpanel" id="panPast" aria-labelledby="tabPast" tabindex="-1" hidden>
 <div id="past"></div>
@@ -332,10 +339,8 @@ function renderList(now){
   $('fClear').hidden=!fOn();
   foldList();
   renderPast(now);
-  $('udBox').hidden=!ud.length;
-  $('udN').textContent=ud.length?`(${ud.length}명)`:'';
-  $('ud').innerHTML=ud.map(u=>{const lk=links(u);return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
-  $('ppBox').hidden=!postponed.length;
+  renderUd(ud);
+  $('ppWrap').hidden=!postponed.length;
   $('pp').innerHTML=postponed.map(p=>{const lk=links(p);return `<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}${pfFull(p)}</div><div class="src">${esc(p.note||'')}${lk}</div></div></div>`}).join('');
 }
 
@@ -400,7 +405,7 @@ function goDate(ds,nm){
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
-$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d,b.dataset.nm)});
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){setTab('ud');const it=[...$('ud').querySelectorAll('.item')].find(x=>x.dataset.nm===b.dataset.nm);if(it){if(it.hidden){udOpen=true;foldUd()}it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});it.classList.add('flash');setTimeout(()=>it.classList.remove('flash'),1600)}else $('tabUd').scrollIntoView();return}goDate(b.dataset.d,b.dataset.nm)});
 const PAST_MAX=20;let pastOpen=false;
 function renderPast(now){
   const all=data.filter(r=>isPast(r,now)),past=all.filter(match);
@@ -421,18 +426,37 @@ function foldPast(){
   b.hidden=false;b.setAttribute('aria-expanded',String(pastOpen));b.textContent=pastOpen?'접기':`더보기 · ${hid}명 더`;
 }
 $('pastMore').addEventListener('click',()=>{pastOpen=!pastOpen;foldPast();if(!pastOpen)$('tabPast').scrollIntoView({block:'nearest'})});
-const TABS={up:['tabUp','panUp'],past:['tabPast','panPast']};
+const UD_MAX=12;let udOpen=false;
+const udKey=u=>{const w=String(u.when||'');const m=w.match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=w.match(/(\d{4})년/);return y?y[1]+'99':'999999'};
+const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}년 (달 미정)`:`${k.slice(0,4)}년 ${Number(k.slice(4))}월`;
+function renderUd(ud){
+  $('udN').textContent=ud.length?String(ud.length):'';
+  if(!ud.length){$('ud').innerHTML=`<p class="empty-msg">${undated.length?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
+  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;const lk=links(u);return h+`<div class="item" data-nm="${esc(u.name)}"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
+  foldUd();
+}
+function foldUd(){
+  const kids=[...$('ud').children];let n=0,hid=0;
+  kids.forEach(el=>{if(el.classList.contains('item')){n++;const h=n>UD_MAX&&!udOpen;el.hidden=h;if(h)hid++}});
+  kids.forEach((el,i)=>{if(el.classList.contains('mon')){let j=i+1,any=false;while(j<kids.length&&!kids[j].classList.contains('mon')){if(!kids[j].hidden)any=true;j++}el.hidden=!any}});
+  const b=$('udMore');if(n<=UD_MAX){b.hidden=true;return}
+  b.hidden=false;b.setAttribute('aria-expanded',String(udOpen));b.textContent=udOpen?'접기':`더보기 · ${hid}명 더`;
+}
+$('udMore').addEventListener('click',()=>{udOpen=!udOpen;foldUd();if(!udOpen)$('tabUd').scrollIntoView({block:'nearest'})});
+const TABS={up:['tabUp','panUp'],ud:['tabUd','panUd'],past:['tabPast','panPast']};
+const HASH={past:'#past',ud:'#undated',up:''};const fromHash=()=>location.hash==='#past'?'past':location.hash==='#undated'?'ud':'up';
 function setTab(k,focus,noHash){
   Object.entries(TABS).forEach(([n,[t,p]])=>{const on=n===k;$(t).setAttribute('aria-selected',String(on));$(t).tabIndex=on?0:-1;$(p).hidden=!on});
   document.body.dataset.tab=k;
   if(focus)$(TABS[k][0]).focus();
-  if(!noHash){const h=k==='past'?'#past':'';if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h)}
+  if(!noHash){const h=HASH[k];if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h)}
 }
 $('tabUp').addEventListener('click',()=>setTab('up'));
 $('tabPast').addEventListener('click',()=>setTab('past'));
-document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','past'];const cur=$('tabPast').getAttribute('aria-selected')==='true'?1:0;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=1-cur;else if(e.key==='Home')n=0;else if(e.key==='End')n=1;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
-window.addEventListener('hashchange',()=>setTab(location.hash==='#past'?'past':'up',false,true));
-setTab(location.hash==='#past'?'past':'up',false,true);
+$('tabUd').addEventListener('click',()=>setTab('ud'));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','ud','past'];const cur=ks.findIndex(k=>$(TABS[k][0]).getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(cur+1)%3;else if(e.key==='ArrowLeft')n=(cur+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
+window.addEventListener('hashchange',()=>setTab(fromHash(),false,true));
+setTab(fromHash(),false,true);
 function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
