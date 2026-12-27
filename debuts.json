@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:05:00+09:00",
+  "updated": "2026-12-27T22:08:00+09:00",
   "debuts": [
     {"name": "세르 (TR:NYX)", "date": "2026-12-27", "time": "16:15", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 릴레이 데뷔 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Serr_TRINYX/status/2134952020515889417", "channels": {"chzzk": "https://chzzk.naver.com/beb916024c201ee511efbfca3dd722a1"}},
     {"name": "엑시 (ExxY.)", "date": "2026-12-27", "time": "16:30", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/exxymwah/status/2136761862389973193", "channels": {"chzzk": "https://chzzk.naver.com/85d33cbe61e3a231489a2c6b1f8c5df5"}},
@@ -22,7 +22,7 @@
     {"name": "잠자라", "date": "2027-01-04", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/jamjarasleep/status/2134860066930962938", "channels": {"chzzk": "https://chzzk.naver.com/1b924c8a780d6d6b06046fc13873ae55"}},
     {"name": "예 진", "date": "2027-01-04", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ktuber_yejin/status/2132999815571378329", "channels": {"chzzk": "https://chzzk.naver.com/1859312e289bdfa4ecd9f15c3ae5cb58"}},
     {"name": "첼린", "date": "2027-01-05", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지 · SOOP 웰컴버추얼 · 본인 글의 #신인버튜버 태그로 신규", "source": "https://x.com/cellin_soop/status/2134987873812193305", "channels": {"soop": "https://www.sooplive.com/station/chuchuu030"}},
-    {"name": "마토라 MATORA", "date": "2027-01-06", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ma_tora75/status/2136728574312988942", "channels": {"chzzk": "https://chzzk.naver.com/f95b8bb47c03b72c558f68c484786707"}},
+    {"name": "마토라 MATORA", "date": "2027-01-06", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 종류는 캘린더 운영자 확인", "source": "https://x.com/ma_tora75/status/2136728574312988942", "channels": {"chzzk": "https://chzzk.naver.com/f95b8bb47c03b72c558f68c484786707"}},
     {"name": "시라카 히묘", "date": "2027-01-07", "time": "23:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Shiraka_hmyo/status/2134698616505901562", "channels": {"chzzk": "https://chzzk.naver.com/538ba4567f7f97275b0eb27ccb03a047"}},
     {"name": "마탑주 세화", "date": "2027-01-07", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/SeHwa_The_Tower/status/2130859781057585509", "channels": {"chzzk": "https://chzzk.naver.com/1b414355867fa15bbcc33eb4c875c298"}},
     {"name": "유묘린", "date": "2027-01-07", "time": null, "status": "confirmed", "platforms": ["cime"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표 · 플랫폼은 본인 프로필 기준 · 본인 씨미 채널 글(12/19·12/22·12/27)에 1월 7일로 바뀜, 12/24 글엔 조금 늦어질 수도 있다고 함", "source": "https://x.com/Yumyorin/status/2134263031127494738", "channels": {"cime": "https://ci.me/@weapon_"}},
@@ -175,6 +175,7 @@
   {"date": "2026-12-27", "name": "키사라기 인 치", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "404 에라", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "뮤리꽁", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "세르 (TR:NYX)", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
+  {"date": "2026-12-27", "name": "세르 (TR:NYX)", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
+  {"date": "2026-12-27", "name": "마토라 MATORA", "kind": "changed", "note": "데뷔 종류를 재데뷔로 바꿈 (캘린더 운영자 확인)"}
   ]
 }
