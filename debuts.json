@@ -617,8 +617,8 @@
       "platforms": [
         "chzzk"
       ],
-      "debut_kind": null,
-      "note": "본인 글 · 시간 미발표",
+      "debut_kind": "platform_move",
+      "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)",
       "source": "https://x.com/in_chi_chi/status/2135056417531027880"
     }
   ],
@@ -996,6 +996,12 @@
       "name": "뮤리꽁",
       "kind": "added",
       "note": "X 데뷔 태그 검색으로 새로 찾음"
+    },
+    {
+      "date": "2026-12-27",
+      "name": "키사라기 인 치",
+      "kind": "changed",
+      "note": "데뷔 종류를 이적으로 적음"
     }
   ]
 }
