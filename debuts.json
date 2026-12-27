@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T00:00:00+09:00",
+  "updated": "2026-12-28T00:00:30+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -45,7 +45,7 @@
     {"name": "르릉이", "date": "2027-01-15", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 20시에 데뷔 PV 공개", "source": "https://x.com/Rona0126/status/2134131461301403741", "channels": {"chzzk": "https://chzzk.naver.com/adb23e458ff387cf2071158819ebb906"}},
     {"name": "카인", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/kain_shark/status/2133191483117408616", "channels": {"chzzk": "https://chzzk.naver.com/f2622471635953412ae7ae615e813280"}},
     {"name": "로로 로로로", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글 · 시간 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Rororo_8w8/status/2133050472013684881", "channels": {"chzzk": "https://chzzk.naver.com/7903265335d565d842ed27aaf057feb1"}},
-    {"name": "공주리", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지(12/16 \"1/15일 2027년 새해를 맞이하여 숲으로\") · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/gongjuli56323/status/2133220728774574221"},
+    {"name": "공주리", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지(12/16 \"1/15일 2027년 새해를 맞이하여 숲으로\") · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/gongjuli56323/status/2133220728774574221", "channels": {"soop": "https://www.sooplive.com/station/cheonanju111"}},
     {"name": "마누 MANU", "date": "2027-01-16", "time": "15:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/manumanu22011/status/2125153166832595077", "channels": {"chzzk": "https://chzzk.naver.com/af334c21c578a53afbd7da97404a3495"}},
     {"name": "시라하 요", "date": "2027-01-16", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/24): \"1월 16일 데뷔 예정\" · 시간은 본인 X 프로필 \"2027/1/16 오후 6시 데뷔예정\" · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/4raha_yo/status/2135862093857665165", "channels": {"chzzk": "https://chzzk.naver.com/2848827a0299a53db25c888a687e4e0a"}},
     {"name": "베니 리리스", "date": "2027-01-16", "time": null, "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/27 \"2027년 1월 16일 치지직 유튜브에서\") · 11/9 글엔 SOOP이라 했으나 최신 글 기준 · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/veny_lilith/status/2137166236303974584", "channels": {"chzzk": "https://chzzk.naver.com/149267c8ce3f1559c7e32d8228f6d58b"}},
@@ -245,6 +245,7 @@
   {"date": "2026-12-27", "name": "갈미숙", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "뮤네", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "나냐코", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "모리노 코즈키", "kind": "changed", "note": "본인 공지로 시간 확인 (오후 8시)"}
+  {"date": "2026-12-27", "name": "모리노 코즈키", "kind": "changed", "note": "본인 공지로 시간 확인 (오후 8시)"},
+  {"date": "2026-12-27", "name": "공주리", "kind": "changed", "note": "SOOP 방송국 링크 추가 (캘린더 운영자 확인)"}
   ]
 }
