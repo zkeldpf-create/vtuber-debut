@@ -322,7 +322,7 @@ function renderList(now){
   $('udN').textContent=ud.length?`(${ud.length}명)`:'';
   $('ud').innerHTML=ud.map(u=>{const lk=links(u);return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
   $('ppBox').hidden=!postponed.length;
-  $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
+  $('pp').innerHTML=postponed.map(p=>{const lk=links(p);return `<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}${pfFull(p)}</div><div class="src">${esc(p.note||'')}${lk}</div></div></div>`}).join('');
 }
 
 
