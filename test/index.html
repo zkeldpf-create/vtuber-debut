@@ -107,12 +107,13 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .srch input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .item .nm .nmt{font-size:18px}
-.item .nt{margin-top:2px;font-size:13px;color:var(--soft)}
+.item .nt,.hchgs{margin:2px 0 0;padding:0;border:0;border-radius:0;background:none}
+.item .nt{font-size:13px;color:var(--soft)}
 .item .nt summary{display:inline-block;min-height:28px;line-height:28px;font-weight:600;color:var(--soft);cursor:pointer;list-style:none}
 .item .nt summary::-webkit-details-marker{display:none}
 .item .nt summary::before{content:"▸ ";}.item .nt[open] summary::before{content:"▾ "}
 .item .nt p{margin:2px 0 4px}
-.hchgs{margin:2px 0 8px;font-size:13px;color:var(--soft)}
+.hchgs{margin-bottom:8px;font-size:13px;color:var(--soft)}
 .hchgs summary{display:inline-block;min-height:32px;line-height:32px;font-weight:600;cursor:pointer}
 .hchgs .hchg{color:var(--ink)}
 .pwk{grid-column:1/-1;margin:0 0 4px;min-height:36px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--soft);font-size:13px;font-weight:600}
@@ -321,7 +322,7 @@ function renderCal(now){
     const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
-    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc(pfName(r))}">${pfMini(r)}${r.time?`<span class="ct">${esc(r.time)}</span> `:''}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
+    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
     const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
     const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
