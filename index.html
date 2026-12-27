@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>버튜버 데뷔 캘린더</title>
+<meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 날짜를 누르면 그날 데뷔하는 버튜버 목록으로 이동하고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fb,#1b1220);--card:light-dark(#ffffff,#271a2e);--ink:light-dark(#2a1630,#fbeef6);--soft:light-dark(#7a5a80,#c9b2cf);
+--pink:#ff3d8b;--pinkd:light-dark(#d81b6c,#ff6fa8);--sky:light-dark(#0f8fd6,#5cc4ff);--sun:#ffd23f;--line:light-dark(#f3d3e3,#3d2a45);
+--ok:light-dark(#0f8a5f,#4fe0a6);--half:light-dark(#b86e00,#ffbe55);--no:light-dark(#8a7090,#a892ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--pink);color:#fff;position:relative;overflow:hidden}
+header svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:400 clamp(36px,6vw,56px)/1.05 Jua,"Gothic A1",sans-serif;margin:0 0 10px}
+header p{margin:0;font-size:16px;max-width:60ch;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.stat{background:#fff;color:#2a1630;border-radius:18px;padding:12px 16px;min-width:110px}
+.stat b{display:block;font:400 34px/1 Jua,sans-serif;color:#d81b6c}
+.stat span{font-size:13px}
+.next{margin-top:18px;background:var(--sun);color:#2a1630;border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
+.next b{font:400 22px/1.2 Jua,sans-serif}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.calhead h2{font:400 30px/1.1 Jua,sans-serif;margin:0;flex:1;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px}
+.nav:disabled{opacity:.3;cursor:default}
+button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:13px;color:var(--soft);font-weight:600;padding:4px 0}
+.dow:first-child{color:var(--pinkd)}.dow:last-child{color:var(--sky)}
+.day{min-height:96px;border-radius:12px;padding:6px;background:transparent;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day.empty{border:0}
+.day.past{opacity:.45}
+.day.today{border:2px solid var(--pink)}
+.day.has{background:light-dark(#fff0f6,#33203b)}
+.day .n{font-weight:800;font-size:14px}
+.chip{font-size:12px;line-height:1.3;border-radius:6px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--no);background:var(--card)}
+.chip.confirmed{border-color:var(--ok)}.chip.partial{border-color:var(--half)}
+.more{font-size:12px;color:var(--soft)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--no)}
+.dot.confirmed{background:var(--ok)}.dot.partial{background:var(--half)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.list h2{font:400 30px/1.1 Jua,sans-serif;margin:0 0 10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.date{margin:18px 0 6px;font:400 20px/1.2 Jua,sans-serif;color:var(--pinkd)}
+.date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
+.item .t{font:400 20px/1 Jua,sans-serif;text-align:center}
+.item .t.tbd{font:600 14px "Gothic A1",sans-serif;color:var(--soft)}
+.item .nm{font-weight:800;font-size:17px}
+.item .src{font-size:13px;color:var(--soft)}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.badge.confirmed{background:light-dark(#d9f7ea,#123b2c);color:var(--ok)}
+.badge.partial{background:light-dark(#fff0d6,#3d2a0e);color:var(--half)}
+.badge.unconfirmed{background:light-dark(#f1e8f3,#35283a);color:var(--no)}
+.item.flash{outline:3px solid var(--sun)}
+.lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
+.empty-msg{color:var(--soft);padding:20px 0}
+details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{background:light-dark(#2a1630,#0f0913);color:#f6e4ef;font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg class="deco" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<polygon points="180,0 260,0 520,400 -60,400" fill="url(#sp)"/>
+<polygon points="900,0 980,0 1260,400 700,400" fill="url(#sp)"/>
+<g fill="#ffd23f"><path d="M1080 70l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M640 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" opacity=".8"/><path d="M80 300l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" opacity=".7"/></g>
+<g fill="#fff" opacity=".5"><circle cx="1010" cy="300" r="4"/><circle cx="420" cy="90" r="3"/><circle cx="760" cy="340" r="3"/><circle cx="300" cy="350" r="2"/></g>
+</svg>
+<div class="wrap">
+<div>
+<h1>버튜버 데뷔 캘린더</h1>
+<p>X에 올라온 공지를 모아 데뷔 예정인 버튜버의 첫 방송 날짜를 한국 시간으로 정리했어요. 확인된 일정은 X 공지 링크로 바로 볼 수 있고, 매시 정각에 새 소식을 반영합니다.</p>
+<div class="next" id="next">불러오는 중…</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span></div>
+<div class="stat"><b id="sOk">–</b><span>본인 공지 확인</span></div>
+<div class="stat"><b id="sUpd" style="font-size:20px;line-height:1.7">–</b><span>마지막 갱신</span></div>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<section class="cal" aria-label="월별 달력">
+<div class="calhead">
+<button class="nav" id="prev" aria-label="이전 달">‹</button>
+<h2 id="mTitle">달력</h2>
+<button class="nav" id="nextM" aria-label="다음 달">›</button>
+</div>
+<div class="grid" id="dows"></div>
+<div class="grid" id="grid"></div>
+<div class="legend">
+<span><i style="background:var(--ok)"></i>본인 공지로 확인</span>
+<span><i style="background:var(--half)"></i>날짜만 확인, 시간은 확인 전</span>
+<span><i style="background:var(--no)"></i>확인 전 (다른 정리 목록만 근거)</span>
+</div>
+</section>
+
+<section class="list" aria-label="날짜별 목록">
+<h2>날짜별 목록</h2>
+<div class="filters" role="group" aria-label="확인 상태로 거르기">
+<button id="fAll" aria-pressed="true">전체</button>
+<button id="fOk" aria-pressed="false">확인된 일정만</button>
+</div>
+<div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
+<details id="pastBox"><summary>이미 지난 데뷔 <span id="pastN"></span></summary><div id="past"></div></details>
+<details id="ppBox"><summary>데뷔 연기</summary><div id="pp"></div></details>
+</section>
+</div>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>시간은 모두 한국 시간(KST)이에요. "미정"은 방송 시작 시간이 아직 공지되지 않았다는 뜻입니다.</p>
+<p>확인 전 일정은 본인이나 소속사 공지를 찾지 못한 것이라 바뀔 수 있어요. 방송 전에 본인 계정의 공지를 한 번 더 확인해 주세요.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW=['일','월','화','수','목','금','토'];
+const LABEL={confirmed:'확인',partial:'날짜 확인',unconfirmed:'확인 전'};
+const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')}:${g('minute')}`}};
+const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
+const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
+let data=[],postponed=[],onlyOk=false,view=null;
+const isOk=r=>r.status==='confirmed';
+const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&r.time&&r.time<now.time&&false);
+const upcoming=now=>data.filter(r=>r.date>=now.date);
+
+$('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+
+function renderStats(now){
+  const up=upcoming(now);
+  $('sTotal').textContent=up.length+'명';
+  $('sOk').textContent=up.filter(isOk).length+'명';
+  const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
+  $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
+}
+
+function renderCal(now){
+  const [y,m]=view;
+  $('mTitle').textContent=`${y}년 ${m}월`;
+  const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const rows=onlyOk?data.filter(isOk):data;
+  let h='';
+  for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const its=rows.filter(r=>r.date===ds);
+    const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
+    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}">${esc(r.time||'')} ${esc(r.name)}</div>`).join('');
+    const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
+    const dots=its.map(r=>`<span class="dot ${esc(r.status)}"></span>`).join('');
+    h+=its.length
+      ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
+      :`<div class="${cls}"><span class="n">${d}</span></div>`;
+  }
+  $('grid').innerHTML=h;
+  const months=monthsRange(now);
+  const idx=months.findIndex(x=>x[0]===y&&x[1]===m);
+  $('prev').disabled=idx<=0;$('nextM').disabled=idx>=months.length-1;
+}
+
+function monthsRange(now){
+  const ds=[now.date,...data.map(r=>r.date)].sort();
+  const s=ds[0].split('-').map(Number),e=ds[ds.length-1].split('-').map(Number);
+  const out=[];let y=s[0],m=s[1];
+  while(y<e[0]||(y===e[0]&&m<=e[1])){out.push([y,m]);m++;if(m>12){m=1;y++}}
+  return out;
+}
+
+const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u);
+function item(r){
+  const lk=okSrc(r.source)?` · <a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';
+  return `<div class="item" data-date="${esc(r.date)}"><div class="t ${r.time?'':'tbd'}">${esc(r.time||'미정')}</div><div><div class="nm">${esc(r.name)}<span class="badge ${esc(r.status)}">${esc(LABEL[r.status]||'확인 전')}</span></div><div class="src">${esc(r.note||'')}${lk}</div></div></div>`;
+}
+function groupHtml(rows){
+  const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
+  return Object.keys(by).sort().map(d=>`<h3 class="date" id="d-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
+}
+function renderList(now){
+  let up=upcoming(now);if(onlyOk)up=up.filter(isOk);
+  $('list').innerHTML=up.length?groupHtml(up):'<p class="empty-msg">조건에 맞는 일정이 없어요.</p>';
+  const past=data.filter(r=>r.date<now.date);
+  $('pastN').textContent=past.length?`(${past.length}명)`:'';
+  $('pastBox').hidden=!past.length;
+  $('past').innerHTML=groupHtml(past.slice().reverse());
+  $('ppBox').hidden=!postponed.length;
+  $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
+}
+
+function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now)}
+
+$('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
+$('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
+const setF=v=>{onlyOk=v;$('fAll').setAttribute('aria-pressed',String(!v));$('fOk').setAttribute('aria-pressed',String(v));renderAll()};
+$('fAll').addEventListener('click',()=>setF(false));
+$('fOk').addEventListener('click',()=>setF(true));
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button.day');if(!b)return;
+  const h=document.getElementById('d-'+b.dataset.d);
+  if(!h){$('pastBox').open=true}
+  const t=document.getElementById('d-'+b.dataset.d);
+  if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}}
+});
+
+async function load(){
+  try{
+    const r=await fetch('debuts.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    data=(j.debuts||[]).filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
+    postponed=j.postponed||[];
+    if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
+    if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
+    renderAll();
+  }catch(e){
+    $('list').innerHTML='<p class="empty-msg">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
+    $('next').textContent='일정을 불러오지 못했어요';
+  }
+}
+load();
+setInterval(()=>{if(data.length)renderAll()},60000);
+}
+</script>
+</body>
+</html>
