@@ -30,6 +30,11 @@ header p{margin:0;font-size:16px;max-width:60ch;opacity:.95}
 .stat span{font-size:13px}
 .next{margin-top:18px;background:var(--sun);color:#2a1630;border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
 .next b{font:400 22px/1.2 Jua,sans-serif}
+.tip{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tipbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#c2185b;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tipbtn:hover{background:#fff4f8}
+.tipbtn:focus-visible{outline:3px solid #2a1630;outline-offset:2px}
+.tip span{font-size:14px;opacity:.95}
 main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"cal list" "hist list";gap:28px;align-items:start}
 .cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
@@ -113,6 +118,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <h1>버튜버 데뷔 캘린더</h1>
 <p>X에 올라온 공지를 모아 데뷔 예정인 버튜버의 첫 방송 날짜를 한국 시간으로 정리했어요. 확인된 일정은 X 공지 링크로 바로 볼 수 있고, 매시 정각에 새 소식을 반영합니다.</p>
 <div class="next" id="next">불러오는 중…</div>
+<div class="tip"><a class="tipbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfUwVC7VfRmT6hnbLqwZ4-lbQXcSfzAEl_dAzS55gA7eIFbPA/viewform" target="_blank" rel="noopener noreferrer">데뷔 제보하기 ↗</a><span>빠진 데뷔가 있으면 X 공지 링크로 알려 주세요. 확인한 뒤에 캘린더에 올려요.</span></div>
 </div>
 <div class="stats">
 <div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span></div>
