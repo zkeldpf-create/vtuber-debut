@@ -314,8 +314,8 @@ $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
 
 function renderStats(now){
   const up=upcoming(now);
-  $('sTotal').textContent=up.length+'명';
-  $('sOk').textContent=up.filter(isOk).length+'명';
+  $('sTotal').textContent=(up.length+undated.length)+'명';
+  $('sOk').textContent=(up.filter(isOk).length+undated.filter(u=>okSrc(u&&u.source)).length)+'명';
   const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
   $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
 }
