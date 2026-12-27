@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T00:25:00+09:00",
+  "updated": "2026-12-28T01:40:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -85,7 +85,8 @@
     {"name": "갈미숙", "when": "2027년 (시기 미정)", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(11/30): \"2027년 어느 날 찾아올게요\" #신입버튜버 #치지직 · X 프로필에 \"2027.03.06\"이 적혀 있지만 무슨 날인지는 안 밝힘 · 플랫폼은 본인 프로필의 치지직 링크 기준", "source": "https://x.com/misuk_pomi/status/2127284132933951982", "channels": {"chzzk": "https://chzzk.naver.com/332d7032ffcb6b3deb640e6ad78e52b2"}},
     {"name": "시로세 세이", "when": "2027년 4월", "platforms": [], "debut_kind": "new", "note": "본인 12/27 글 \"27년도 4월 데뷔 예정\", 프로필 \"2027년 4월 데뷔 예정\" · 날짜·플랫폼 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/Shirose_Sei/status/2137201848679538692"},
     {"name": "레블 로엔", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/22 데뷔 RT 이벤트 글 \"우리 곧 봐요\" #신인버튜버 · 날짜 미발표 · 플랫폼은 본인 프로필 기준(\"치지직에서 방송 예정\")", "source": "https://x.com/reble2438/status/2135490152340599174"},
-    {"name": "새콤소년 아몽", "when": "2027년 1월", "platforms": [], "debut_kind": "new", "note": "본인 12/27 글 \"데뷔 - 18일\" 기준 1월 중순 · 날짜·시간·플랫폼은 따로 공지 안 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/SonnenreviewA/status/2136874572200988746"}
+    {"name": "새콤소년 아몽", "when": "2027년 1월", "platforms": [], "debut_kind": "new", "note": "본인 12/27 글 \"데뷔 - 18일\" 기준 1월 중순 · 날짜·시간·플랫폼은 따로 공지 안 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/SonnenreviewA/status/2136874572200988746"},
+    {"name": "아오 AO", "when": "2027년 2월 초", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 X 프로필 \"2월초 데뷔 예정\"(지금 프로필), 본인 12/1 글 \"2027년 신년 초\" · 날짜·시간 미발표 · 플랫폼과 채널은 본인 프로필·11/25 글의 치지직 링크 기준 · 방문자 제보로 확인", "source": "https://x.com/Ao_0fficial/status/2127686201545298134", "channels": {"chzzk": "https://chzzk.naver.com/74a673eaa76af046ccdbd5c8fe45cdb1"}}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -253,6 +254,7 @@
   {"date": "2026-12-28", "name": "시로세 세이", "kind": "added", "note": "X 검색·리포스트에서 새로 찾음 (날짜 미정)"},
   {"date": "2026-12-28", "name": "레블 로엔", "kind": "added", "note": "X 검색·리포스트에서 새로 찾음 (날짜 미정)"},
   {"date": "2026-12-28", "name": "새콤소년 아몽", "kind": "added", "note": "X 검색·리포스트에서 새로 찾음 (날짜 미정)"},
-  {"date": "2026-12-28", "name": "베니 리리스", "kind": "changed", "note": "본인 영어 글로 영어 첫 방송 시간 확인 (오후 4시)"}
+  {"date": "2026-12-28", "name": "베니 리리스", "kind": "changed", "note": "본인 영어 글로 영어 첫 방송 시간 확인 (오후 4시)"},
+  {"date": "2026-12-28", "name": "아오 AO", "kind": "added", "note": "방문자 제보, 본인 프로필로 확인 (날짜 미정)"}
   ]
 }
