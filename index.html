@@ -288,7 +288,7 @@ let listOpen=false,histOpen=false;
 function setMore(btn,box,open,n,unit){
   box.classList.toggle('open',open);
   btn.hidden=!n;btn.setAttribute('aria-expanded',String(open));
-  btn.textContent=open?'접기':`더보기 (${unit} ${n}${unit==='기록'?'개':'명'} 더)`;
+  btn.textContent=open?'접기':(unit==='기록'?`더보기 · 기록 ${n}개 더`:`더보기 · ${n}명 더`);
 }
 function foldList(){
   let shown=0,fold=false,hid=0;
