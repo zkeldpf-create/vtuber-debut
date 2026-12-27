@@ -12,7 +12,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff7fb,#1b1220);--card:light-dark(#ffffff,#271a2e);--ink:light-dark(#2a1630,#fbeef6);--soft:light-dark(#7a5a80,#c9b2cf);
 --pink:#ff3d8b;--pinkd:light-dark(#d81b6c,#ff6fa8);--sky:light-dark(#0f8fd6,#5cc4ff);--sun:#ffd23f;--line:light-dark(#f3d3e3,#3d2a45);
---ok:light-dark(#0f8a5f,#4fe0a6);--half:light-dark(#b86e00,#ffbe55);--no:light-dark(#8a7090,#a892ae)}
+--no:light-dark(#8a7090,#a892ae);
+--p-chzzk:light-dark(#0b8a55,#3ee09a);--p-yt:light-dark(#d01f2b,#ff7a7a);--p-soop:light-dark(#1d5fd1,#7ab0ff);--p-cime:light-dark(#7a3ed0,#c09bff);--p-none:light-dark(#b35300,#ffae5e);--p-ink:light-dark(#fff,#1b1220)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -53,14 +54,17 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .day.today{border:2px solid var(--pink)}
 .day.has{background:light-dark(#fff0f6,#33203b)}
 .day .n{font-weight:800;font-size:14px}
-.chip{font-size:12px;line-height:1.3;border-radius:6px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--no);background:var(--card)}
-.chip.confirmed{border-color:var(--ok)}.chip.partial{border-color:var(--half)}
+.chip{font-size:12px;line-height:1.3;border-radius:6px;padding:1px 5px 1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--pc,var(--p-none));background:var(--card)}
+.mk{font-weight:800;color:var(--soft);margin-left:2px}
 .more{font-size:12px;color:var(--soft)}
 .dots{display:none;gap:3px;flex-wrap:wrap}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--no)}
-.dot.confirmed{background:var(--ok)}.dot.partial{background:var(--half)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--soft)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--p-none))}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend b{color:var(--ink);font-weight:800}
+.legend .pf{margin-right:4px}
+.pf{display:inline-block;min-width:16px;height:16px;padding:0 3px;border-radius:4px;font:800 10px/16px "Gothic A1",sans-serif;text-align:center;color:var(--p-ink);background:var(--pc,var(--p-none));margin-right:3px;vertical-align:1px}
+.pfl{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px;color:var(--p-ink);background:var(--pc,var(--p-none))}
+.pf-chzzk{--pc:var(--p-chzzk)}.pf-youtube{--pc:var(--p-yt)}.pf-soop{--pc:var(--p-soop)}.pf-cime{--pc:var(--p-cime)}.pf-none{--pc:var(--p-none)}
 .list h2{font:400 30px/1.1 Jua,sans-serif;margin:0 0 10px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
@@ -73,9 +77,9 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .item .nm{font-weight:800;font-size:17px}
 .item .src{font-size:13px;color:var(--soft)}
 .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
-.badge.confirmed{background:light-dark(#d9f7ea,#123b2c);color:var(--ok)}
-.badge.partial{background:light-dark(#fff0d6,#3d2a0e);color:var(--half)}
-.badge.unconfirmed{background:light-dark(#f1e8f3,#35283a);color:var(--no)}
+.badge.confirmed{background:light-dark(#efe6f2,#352a3b);color:var(--ink)}
+.badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
+.badge.unconfirmed{border:1px dotted var(--soft);color:var(--soft);padding:0 7px}
 .item.flash{outline:3px solid var(--sun)}
 .lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
 .empty-msg{color:var(--soft);padding:20px 0}
@@ -138,10 +142,19 @@ footer p{margin:0 0 6px;max-width:80ch}
 </div>
 <div class="grid" id="dows"></div>
 <div class="grid" id="grid"></div>
-<div class="legend">
-<span><i style="background:var(--ok)"></i>본인 공지로 확인</span>
-<span><i style="background:var(--half)"></i>날짜만 확인, 시간은 확인 전</span>
-<span><i style="background:var(--no)"></i>확인 전 (다른 정리 목록만 근거)</span>
+<div class="legend" aria-label="플랫폼 색">
+<b>플랫폼</b>
+<span><span class="pf pf-chzzk">치</span>치지직</span>
+<span><span class="pf pf-youtube">유</span>유튜브</span>
+<span><span class="pf pf-soop">숲</span>SOOP</span>
+<span><span class="pf pf-cime">씨</span>씨미</span>
+<span><span class="pf pf-none">?</span>플랫폼 확인 전</span>
+</div>
+<div class="legend" aria-label="확인 상태 표시">
+<b>확인 상태</b>
+<span>표시 없음: 본인 공지로 확인</span>
+<span><span class="mk">◐</span> 날짜만 확인, 시간은 확인 전</span>
+<span><span class="mk">※</span> 확인 전 (다른 정리 목록만 근거)</span>
 </div>
 </section>
 
@@ -177,7 +190,15 @@ footer p{margin:0 0 6px;max-width:80ch}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
-const LABEL={confirmed:'확인',partial:'날짜 확인',unconfirmed:'확인 전'};
+const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
+const MARK={partial:'◐',unconfirmed:'※'};
+const PF={chzzk:['치지직','치'],youtube:['유튜브','유'],soop:['SOOP','숲'],cime:['씨미','씨']};
+const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i);
+const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
+const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
+const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
+const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
+const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
 const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')}:${g('minute')}`}};
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
@@ -207,11 +228,11 @@ function renderCal(now){
     const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
-    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}">${esc(r.time||'')} ${esc(r.name)}</div>`).join('');
+    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc(pfName(r))}">${pfMini(r)}${esc(r.time||'')} ${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
     const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
-    const dots=its.map(r=>`<span class="dot ${esc(r.status)}"></span>`).join('');
+    const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
-      ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
+      ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
       :`<div class="${cls}"><span class="n">${d}</span></div>`;
   }
   $('grid').innerHTML=h;
@@ -231,7 +252,7 @@ function monthsRange(now){
 const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u);
 function item(r){
   const lk=okSrc(r.source)?` · <a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';
-  return `<div class="item" data-date="${esc(r.date)}"><div class="t ${r.time?'':'tbd'}">${esc(r.time||'미정')}</div><div><div class="nm">${esc(r.name)}<span class="badge ${esc(r.status)}">${esc(LABEL[r.status]||'확인 전')}</span></div><div class="src">${esc(r.note||'')}${lk}</div></div></div>`;
+  return `<div class="item" data-date="${esc(r.date)}"><div class="t ${r.time?'':'tbd'}">${esc(r.time||'미정')}</div><div><div class="nm">${esc(r.name)}${pfFull(r)}<span class="badge ${esc(r.status)}">${esc(LABEL[r.status]||'확인 전')}</span></div><div class="src">${esc(r.note||'')}${lk}</div></div></div>`;
 }
 function groupHtml(rows){
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
@@ -246,7 +267,7 @@ function renderList(now){
   $('past').innerHTML=groupHtml(past.slice().reverse());
   $('udBox').hidden=!undated.length;
   $('udN').textContent=undated.length?`(${undated.length}명)`:'';
-  $('ud').innerHTML=undated.map(u=>{const lk=okSrc(u.source)?` · <a class="lnk" href="${esc(u.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
+  $('ud').innerHTML=undated.map(u=>{const lk=okSrc(u.source)?` · <a class="lnk" href="${esc(u.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
   $('ppBox').hidden=!postponed.length;
   $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
 }
@@ -259,9 +280,9 @@ function histDay(d,its){
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
-    if(r)return `<button class="hchip" data-d="${esc(r.date)}">${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
     const u=undated.find(x=>x.name===h.name);
-    return u?`<button class="hchip" data-ud="1">${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
+    return u?`<button class="hchip" data-ud="1">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   const blocks=[],gi={};
   rev.forEach(h=>{if(h.kind==='changed'){blocks.push({c:h});return}
     const k=h.note||'';if(!(k in gi)){gi[k]=blocks.length;blocks.push({k,hs:[]})}blocks[gi[k]].hs.push(h)});
