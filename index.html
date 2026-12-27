@@ -147,6 +147,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </div>
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
 <details id="pastBox"><summary>이미 지난 데뷔 <span id="pastN"></span></summary><div id="past"></div></details>
+<details id="udBox" open><summary>날짜 미정 (달만 공지) <span id="udN"></span></summary><div id="ud"></div></details>
 <details id="ppBox"><summary>데뷔 연기</summary><div id="pp"></div></details>
 </section>
 <section class="hist" id="histBox" aria-label="추가 기록" hidden>
@@ -174,7 +175,7 @@ const LABEL={confirmed:'확인',partial:'날짜 확인',unconfirmed:'확인 전'
 const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')}:${g('minute')}`}};
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
-let data=[],postponed=[],onlyOk=false,view=null;
+let data=[],postponed=[],undated=[],onlyOk=false,view=null;
 const isOk=r=>r.status==='confirmed';
 const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&r.time&&r.time<now.time&&false);
 const upcoming=now=>data.filter(r=>r.date>=now.date);
@@ -237,6 +238,9 @@ function renderList(now){
   $('pastN').textContent=past.length?`(${past.length}명)`:'';
   $('pastBox').hidden=!past.length;
   $('past').innerHTML=groupHtml(past.slice().reverse());
+  $('udBox').hidden=!undated.length;
+  $('udN').textContent=undated.length?`(${undated.length}명)`:'';
+  $('ud').innerHTML=undated.map(u=>{const lk=okSrc(u.source)?` · <a class="lnk" href="${esc(u.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
   $('ppBox').hidden=!postponed.length;
   $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
 }
@@ -249,8 +253,9 @@ function histDay(d,its){
   const groups={};add.forEach(h=>{const k=h.note||'';(groups[k]=groups[k]||[]).push(h)});
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
-    return r?`<button class="hchip" data-d="${esc(r.date)}">${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`
-            :`<span class="hchip gone">${esc(h.name)}</span>`};
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}">${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
+    const u=undated.find(x=>x.name===h.name);
+    return u?`<button class="hchip" data-ud="1">${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
     +Object.keys(groups).map(k=>`<div class="hgrp">${k?`<p>${esc(k)}</p>`:''}<div class="hchips">${groups[k].map(chip).join('')}</div></div>`).join('')
     +chg.map(h=>`<p class="hchg"><b>${esc(h.name)}</b> · ${esc(h.note||'일정 변경')}</p>`).join('')
@@ -272,7 +277,7 @@ function goDate(ds){
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
-$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(b)goDate(b.dataset.d)});
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d)});
 function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
@@ -297,6 +302,7 @@ async function load(){
     const j=await r.json();
     data=(j.debuts||[]).filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
     postponed=j.postponed||[];
+    undated=Array.isArray(j.undated)?j.undated:[];
     history=Array.isArray(j.history)?j.history:[];
     if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
     if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
