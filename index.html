@@ -368,13 +368,12 @@ function groupHtml(rows,pre){pre=pre||'d-';
   return Object.keys(by).sort().map(d=>`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
-  const up=upcoming(now).filter(match),ud=undated.filter(match);
+  const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
   $('list').innerHTML=up.length?groupHtml(up):(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
-  $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+ud.length}명</b>${ud.length?` (날짜 미정 ${ud.length}명 포함)`:''}`:`전체 <b>${up.length+ud.length}명</b> 보는 중`;
+  $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
   $('fClear').hidden=!fOn();
   foldList();
   renderPast(now);
-  const pp=postponed.filter(match);
   renderUd(ud,pp.length);
   $('ppWrap').hidden=!pp.length;
   $('pp').innerHTML=pp.map(p=>row(p,'연기','tbd',` data-nm="${esc(p.name)}"`)).join('');
