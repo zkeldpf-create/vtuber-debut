@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:18:00+09:00",
+  "updated": "2026-12-27T23:55:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -59,7 +59,7 @@
     {"name": "옹식", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/lllow0lll/status/2135333562459345129", "channels": {"chzzk": "https://chzzk.naver.com/32bd2a04ee4e0d020ca79dac53f09888"}},
     {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Lu_ina_/status/2125400211191480493"},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
-    {"name": "코모리 히나오", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 X 프로필(@HinaoKomoli) 기준 · 날짜 적힌 공지글은 못 찾음 · 시간 미발표 · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직", "source": null},
+    {"name": "코모리 히나오", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/7 글 \"270130\" 기준 · 시간 미발표 · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직", "source": "https://x.com/HinaoKomoli/status/2129781174675681438"},
     {"name": "EP:R", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/eprerror/status/2135762100131918240", "channels": {"chzzk": "https://chzzk.naver.com/fb16dea63af218954fdd82a0897630ea"}},
     {"name": "노노코 노코", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_nonoko/status/2136821875494047947", "channels": {"chzzk": "https://chzzk.naver.com/cc32f4afd6eb6bfb587618080f511037"}},
     {"name": "치나미 이라기", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_iragii/status/2137096142802567199", "channels": {"chzzk": "https://chzzk.naver.com/9745c330b3c7e8792ddb3f5bf5e3f511"}},
@@ -239,6 +239,7 @@
   {"date": "2026-12-27", "name": "키오에아", "kind": "changed", "note": "데뷔 종류를 재데뷔로 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "시라하 요", "kind": "added", "note": "방문자 제보, 본인 공지로 확인"},
   {"date": "2026-12-27", "name": "갈미숙", "kind": "added", "note": "리포스트 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
-  {"date": "2026-12-27", "name": "베니 리리스", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
+  {"date": "2026-12-27", "name": "베니 리리스", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
+  {"date": "2026-12-27", "name": "코모리 히나오", "kind": "changed", "note": "본인 데뷔 공지 글 링크 추가 (12/7 글 \"270130\")"}
   ]
 }
