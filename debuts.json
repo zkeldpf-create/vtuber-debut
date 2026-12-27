@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27T22:02:00+09:00",
+  "updated": "2026-12-27T22:05:00+09:00",
   "debuts": [
-    {"name": "세르 (TR:NYX)", "date": "2026-12-27", "time": "16:15", "status": "confirmed", "platforms": ["youtube"], "debut_kind": "new", "note": "본인 공지 · 릴레이 데뷔", "source": "https://x.com/Serr_TRINYX/status/2134952020515889417"},
+    {"name": "세르 (TR:NYX)", "date": "2026-12-27", "time": "16:15", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 릴레이 데뷔 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Serr_TRINYX/status/2134952020515889417", "channels": {"chzzk": "https://chzzk.naver.com/beb916024c201ee511efbfca3dd722a1"}},
     {"name": "엑시 (ExxY.)", "date": "2026-12-27", "time": "16:30", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/exxymwah/status/2136761862389973193", "channels": {"chzzk": "https://chzzk.naver.com/85d33cbe61e3a231489a2c6b1f8c5df5"}},
     {"name": "히야 YDIO", "date": "2026-12-27", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Hiya_official_/status/2132103058171814093", "channels": {"chzzk": "https://chzzk.naver.com/9ce9211a1ef2d86f98798ce475fb7acb"}},
     {"name": "네무 하무", "date": "2026-12-28", "time": "10:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/nemuhamu1004/status/2136329354955391292", "channels": {"chzzk": "https://chzzk.naver.com/a4c0208776388e1122482cfb8ccc1155"}},
@@ -174,6 +174,7 @@
   {"date": "2026-12-27", "name": "시로바케 냐", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "키사라기 인 치", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "404 에라", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "뮤리꽁", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
+  {"date": "2026-12-27", "name": "뮤리꽁", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
+  {"date": "2026-12-27", "name": "세르 (TR:NYX)", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
   ]
 }
