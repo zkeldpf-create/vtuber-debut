@@ -474,9 +474,9 @@ function renderUd(ud){
 }
 function foldUd(){
   const kids=[...$('ud').children];let n=0,hid=0;
-  kids.forEach(el=>{if(el.classList.contains('item')){n++;const h=n>UD_MAX&&!udOpen;el.hidden=h;if(h)hid++}});
+  const tot=kids.filter(el=>el.classList.contains('item')).length,lim=tot<=UD_MAX+3?tot:UD_MAX;kids.forEach(el=>{if(el.classList.contains('item')){n++;const h=n>lim&&!udOpen;el.hidden=h;if(h)hid++}});
   kids.forEach((el,i)=>{if(el.classList.contains('mon')){let j=i+1,any=false;while(j<kids.length&&!kids[j].classList.contains('mon')){if(!kids[j].hidden)any=true;j++}el.hidden=!any}});
-  const b=$('udMore');if(n<=UD_MAX){b.hidden=true;return}
+  const b=$('udMore');if(n<=lim){b.hidden=true;return}
   b.hidden=false;b.setAttribute('aria-expanded',String(udOpen));b.textContent=udOpen?'접기':`더보기 · ${hid}명 더`;
 }
 $('udMore').addEventListener('click',()=>{udOpen=!udOpen;foldUd();if(!udOpen)$('tabUd').scrollIntoView({block:'nearest'})});
