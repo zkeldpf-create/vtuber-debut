@@ -70,6 +70,19 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters .flab{align-self:center;min-width:52px;font-size:13px;font-weight:800;color:var(--soft)}
+.filters .fb{min-height:40px;padding:0 14px 0 10px;border-radius:20px;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.filters .fb .ck{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;font:900 11px/12px "Gothic A1",sans-serif;text-align:center;opacity:.55}
+.filters .fb[aria-pressed=true] .ck{opacity:1}
+.filters .fb[aria-pressed=true] .ck::before{content:"✓"}
+.filters .fb.pfb{border-color:var(--pc)}
+.filters .fb.pfb[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--p-ink)}
+.filters .fb:focus-visible,.fclear:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.filters{margin-bottom:8px}
+.fstat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:var(--soft)}
+.fstat b{color:var(--ink)}
+.fclear{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--pinkd);font-weight:700;font-size:13px;cursor:pointer}
+.fclear[hidden]{display:none}
 .date{margin:18px 0 6px;font:400 20px/1.2 Jua,sans-serif;color:var(--pinkd)}
 .date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
@@ -176,10 +189,20 @@ footer p{margin:0 0 6px;max-width:80ch}
 
 <section class="list" aria-label="날짜별 목록">
 <h2>날짜별 목록</h2>
-<div class="filters" role="group" aria-label="확인 상태로 거르기">
-<button id="fAll" aria-pressed="true">전체</button>
-<button id="fOk" aria-pressed="false">확인된 일정만</button>
+<div class="filters" role="group" aria-label="플랫폼으로 거르기">
+<span class="flab" aria-hidden="true">플랫폼</span>
+<button type="button" class="fb pfb pf-chzzk" data-fp="chzzk" aria-pressed="false"><span class="ck" aria-hidden="true"></span>치지직</button>
+<button type="button" class="fb pfb pf-youtube" data-fp="youtube" aria-pressed="false"><span class="ck" aria-hidden="true"></span>유튜브</button>
+<button type="button" class="fb pfb pf-soop" data-fp="soop" aria-pressed="false"><span class="ck" aria-hidden="true"></span>SOOP</button>
+<button type="button" class="fb pfb pf-cime" data-fp="cime" aria-pressed="false"><span class="ck" aria-hidden="true"></span>씨미</button>
 </div>
+<div class="filters" role="group" aria-label="데뷔 종류로 거르기">
+<span class="flab" aria-hidden="true">종류</span>
+<button type="button" class="fb" data-fk="new" aria-pressed="false"><span class="ck" aria-hidden="true"></span>신규 데뷔</button>
+<button type="button" class="fb" data-fk="redebut" aria-pressed="false"><span class="ck" aria-hidden="true"></span>재데뷔</button>
+<button type="button" class="fb" data-fk="platform_move" aria-pressed="false"><span class="ck" aria-hidden="true"></span>이적</button>
+</div>
+<div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
 <button type="button" class="morebtn" id="listMore" aria-controls="list" aria-expanded="false" hidden></button>
 <details id="pastBox"><summary>이미 지난 데뷔 <span id="pastN"></span></summary><div id="past"></div></details>
@@ -222,7 +245,10 @@ const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x
 const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')}:${g('minute')}`}};
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
-let data=[],postponed=[],undated=[],onlyOk=false,view=null;
+let data=[],postponed=[],undated=[],view=null;
+const fP=new Set(),fK=new Set();
+const fOn=()=>fP.size>0||fK.size>0;
+const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind));
 const isOk=r=>r.status==='confirmed';
 const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&r.time&&r.time<now.time&&false);
 const upcoming=now=>data.filter(r=>r.date>=now.date);
@@ -241,7 +267,7 @@ function renderCal(now){
   const [y,m]=view;
   $('mTitle').textContent=`${y}년 ${m}월`;
   const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();
-  const rows=onlyOk?data.filter(isOk):data;
+  const rows=data.filter(match);
   let h='';
   for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
   for(let d=1;d<=days;d++){
@@ -279,16 +305,18 @@ function groupHtml(rows){
   return Object.keys(by).sort().map(d=>`<h3 class="date" id="d-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
-  let up=upcoming(now);if(onlyOk)up=up.filter(isOk);
-  $('list').innerHTML=up.length?groupHtml(up):'<p class="empty-msg">조건에 맞는 일정이 없어요.</p>';
+  const up=upcoming(now).filter(match),ud=undated.filter(match);
+  $('list').innerHTML=up.length?groupHtml(up):(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
+  $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+ud.length}명</b>${ud.length?` (날짜 미정 ${ud.length}명 포함)`:''}`:`전체 <b>${up.length+ud.length}명</b> 보는 중`;
+  $('fClear').hidden=!fOn();
   foldList();
-  const past=data.filter(r=>r.date<now.date);
+  const past=data.filter(r=>r.date<now.date&&match(r));
   $('pastN').textContent=past.length?`(${past.length}명)`:'';
   $('pastBox').hidden=!past.length;
   $('past').innerHTML=groupHtml(past.slice().reverse());
-  $('udBox').hidden=!undated.length;
-  $('udN').textContent=undated.length?`(${undated.length}명)`:'';
-  $('ud').innerHTML=undated.map(u=>{const lk=okSrc(u.source)?` · <a class="lnk" href="${esc(u.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
+  $('udBox').hidden=!ud.length;
+  $('udN').textContent=ud.length?`(${ud.length}명)`:'';
+  $('ud').innerHTML=ud.map(u=>{const lk=okSrc(u.source)?` · <a class="lnk" href="${esc(u.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`:'';return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
   $('ppBox').hidden=!postponed.length;
   $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
 }
@@ -325,9 +353,9 @@ function histDay(d,its){
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
-    if(r)return `<button class="hchip" data-d="${esc(r.date)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
     const u=undated.find(x=>x.name===h.name);
-    return u?`<button class="hchip" data-ud="1">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
+    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   const blocks=[],gi={};
   rev.forEach(h=>{if(h.kind==='changed'){blocks.push({c:h});return}
     const k=h.note||'';if(!(k in gi)){gi[k]=blocks.length;blocks.push({k,hs:[]})}blocks[gi[k]].hs.push(h)});
@@ -345,22 +373,23 @@ function renderHist(){
 }
 function goDate(ds){
   let t=document.getElementById('d-'+ds);
-  if(!t&&onlyOk){setF(false);t=document.getElementById('d-'+ds)}
+  if(!t&&fOn()){clearF();t=document.getElementById('d-'+ds)}
   if(!t)return;
   const pb=t.closest('details');if(pb)pb.open=true;
   if(t.classList.contains('fold')&&!listOpen){listOpen=true;foldList()}
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
-$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d)});
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d)});
 function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
 $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
-const setF=v=>{onlyOk=v;$('fAll').setAttribute('aria-pressed',String(!v));$('fOk').setAttribute('aria-pressed',String(v));renderAll()};
-$('fAll').addEventListener('click',()=>setF(false));
-$('fOk').addEventListener('click',()=>setF(true));
+const syncF=()=>{document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
+const clearF=()=>{fP.clear();fK.clear();syncF()};
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
+$('fClear').addEventListener('click',()=>{clearF();const f=document.querySelector('.fb');if(f)f.focus()});
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('button.day');if(!b)return;
   goDate(b.dataset.d);
