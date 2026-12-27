@@ -406,7 +406,7 @@ async function load(){
     const j=await r.json();
     data=(j.debuts||[]).filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
     postponed=j.postponed||[];
-    undated=Array.isArray(j.undated)?j.undated:[];
+    undated=Array.isArray(j.undated)?j.undated:[]; {const uk=u=>{const m=String(u.when||'').match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=String(u.when||'').match(/(\d{4})년/);return y?y[1]+'99':'999999'};undated=undated.map((u,i)=>[uk(u),i,u]).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]).map(x=>x[2]);}
     history=Array.isArray(j.history)?j.history:[];
     if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
     if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
