@@ -10,32 +10,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff7fb,#1b1220);--card:light-dark(#ffffff,#271a2e);--ink:light-dark(#2a1630,#fbeef6);--soft:light-dark(#7a5a80,#c9b2cf);
---pink:#ff3d8b;--pinkd:light-dark(#d81b6c,#ff6fa8);--sky:light-dark(#0f8fd6,#5cc4ff);--sun:#ffd23f;--line:light-dark(#f3d3e3,#3d2a45);
---no:light-dark(#8a7090,#a892ae);
---p-chzzk:light-dark(#0b8a55,#3ee09a);--p-yt:light-dark(#d01f2b,#ff7a7a);--p-soop:light-dark(#1d5fd1,#7ab0ff);--p-cime:light-dark(#7a3ed0,#c09bff);--p-none:light-dark(#b35300,#ffae5e);--p-ink:light-dark(#fff,#1b1220)}
+--bg:light-dark(#f6f4f5,#17161a);--card:light-dark(#ffffff,#212025);--ink:light-dark(#2b2830,#ece9ee);--soft:light-dark(#625c68,#b2acb8);
+--pink:light-dark(#9c6680,#c99ab0);--pinkd:light-dark(#86506b,#d8adc0);--sky:light-dark(#3d6a91,#9dbfdd);--sun:light-dark(#efe6d6,#36312a);--line:light-dark(#e5e0e3,#34313a);--hdr:light-dark(#ece7ea,#1f1d23);--tint:light-dark(#f7f2f4,#29262d);
+--no:light-dark(#7d7480,#a39ca8);
+--p-chzzk:light-dark(#1d7a52,#63cfa0);--p-yt:light-dark(#b8343c,#ef9191);--p-soop:light-dark(#2f5ea8,#93b6ee);--p-cime:light-dark(#6a4aa8,#b9a4ec);--p-none:light-dark(#9a5418,#eeb27e);--p-ink:light-dark(#fff,#17161a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--pink);color:#fff;position:relative;overflow:hidden}
-header svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{background:var(--hdr);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+header svg.deco{display:none}
 header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
 h1{font:400 clamp(36px,6vw,56px)/1.05 Jua,"Gothic A1",sans-serif;margin:0 0 10px}
-header p{margin:0;font-size:16px;max-width:60ch;opacity:.95}
+header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.stat{background:#fff;color:#2a1630;border-radius:18px;padding:12px 16px;min-width:110px}
-.stat b{display:block;font:400 34px/1 Jua,sans-serif;color:#d81b6c}
+.stat{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:110px}
+.stat b{display:block;font:400 34px/1 Jua,sans-serif;color:var(--pinkd)}
 .stat span{font-size:13px}
-.next{margin-top:18px;background:var(--sun);color:#2a1630;border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
+.next{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
 .next b{font:400 22px/1.2 Jua,sans-serif}
 .tip{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.tipbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#c2185b;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-.tipbtn:hover{background:#fff4f8}
-.tipbtn:focus-visible{outline:3px solid #2a1630;outline-offset:2px}
-.tip span{font-size:14px;opacity:.95}
+.tipbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--pinkd);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tipbtn:hover{background:var(--tint)}
+.tipbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tip span{font-size:14px;color:var(--soft)}
 main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"cal list" "hist list";gap:28px;align-items:start}
 .cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
@@ -52,9 +52,10 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .day.empty{border:0}
 .day.past{opacity:.45}
 .day.today{border:2px solid var(--pink)}
-.day.has{background:light-dark(#fff0f6,#33203b)}
+.day.has{background:var(--tint)}
 .day .n{font-weight:800;font-size:14px}
-.chip{font-size:12px;line-height:1.3;border-radius:6px;padding:1px 4px 1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card)}
+.chip{font-size:11.5px;line-height:1.25;border-radius:6px;padding:1px 3px 1px 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;background:var(--card)}
+.chip .ct{color:var(--soft);font-weight:600}
 .chip .pf{min-width:14px;height:14px;padding:0 2px;font-size:9px;line-height:14px;margin-right:2px}
 .mk{font-weight:800;color:var(--soft);margin-left:2px}
 .more{font-size:12px;color:var(--soft)}
@@ -77,7 +78,7 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .filters .fb[aria-pressed=true] .ck::before{content:"✓"}
 .filters .fb.pfb{border-color:var(--pc)}
 .filters .fb.pfb[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--p-ink)}
-.filters .fb:focus-visible,.fclear:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.filters .fb:focus-visible,.fclear:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .filters{margin-bottom:8px}
 .fstat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:var(--soft)}
 .fstat b{color:var(--ink)}
@@ -86,7 +87,7 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .date{margin:18px 0 6px;font:400 20px/1.2 Jua,sans-serif;color:var(--pinkd)}
 .date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
-.item .t{font:400 20px/1 Jua,sans-serif;text-align:center}
+.item .t{font:400 22px/1 Jua,sans-serif;text-align:center}
 .item .t.tbd{font:600 14px "Gothic A1",sans-serif;color:var(--soft)}
 .item .nm{font-weight:800;font-size:17px}
 .item .src{font-size:13px;color:var(--soft)}
@@ -94,14 +95,32 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .dk.dk-redebut{border-style:double;border-width:3px;padding:0 5px;line-height:1.3}
 .dk.dk-platform_move{border-style:dashed}
 .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
-.badge.confirmed{background:light-dark(#efe6f2,#352a3b);color:var(--ink)}
+.badge.confirmed{background:light-dark(#eeeaed,#302d35);color:var(--ink)}
 .badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
 .badge.unconfirmed{border:1px dotted var(--soft);color:var(--soft);padding:0 7px}
-.item.flash{outline:3px solid var(--sun)}
+.item.flash{outline:3px solid var(--pink)}
 .lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
 .lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
 .lks .lnk{white-space:nowrap}
 .empty-msg{color:var(--soft);padding:20px 0}
+.thmrow{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative;z-index:1}
+.thm{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.thm:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.srch{margin:2px 0 10px}.srch input{width:100%;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.srch input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item .nm .nmt{font-size:18px}
+.item .nt,.hchgs{margin:2px 0 0;padding:0;border:0;border-radius:0;background:none}
+.item .nt{font-size:13px;color:var(--soft)}
+.item .nt summary{display:inline-block;min-height:28px;line-height:28px;font-weight:600;color:var(--soft);cursor:pointer;list-style:none}
+.item .nt summary::-webkit-details-marker{display:none}
+.item .nt summary::before{content:"▸ ";}.item .nt[open] summary::before{content:"▾ "}
+.item .nt p{margin:2px 0 4px}
+.hchgs{margin-bottom:8px;font-size:13px;color:var(--soft)}
+.hchgs summary{display:inline-block;min-height:32px;line-height:32px;font-weight:600;cursor:pointer}
+.hchgs .hchg{color:var(--ink)}
+.pwk{grid-column:1/-1;margin:0 0 4px;min-height:36px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--soft);font-size:13px;font-weight:600}
+.day.wkhide{display:none}
 .tabs{display:flex;gap:6px;margin:4px 0 6px;border-bottom:2px solid var(--line)}
 .tab{flex:1 1 0;min-height:48px;padding:8px 12px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--soft);font:400 20px/1.2 Jua,sans-serif;cursor:pointer;border-radius:12px 12px 0 0}
 .tab[aria-selected=true]{color:var(--pinkd);border-bottom-color:var(--pinkd);background:var(--card)}
@@ -124,7 +143,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .hgrp{margin:0 0 10px}
 .hgrp p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--soft)}
 .hchips{display:flex;flex-wrap:wrap;gap:6px}
-.hchip{display:inline-flex;align-items:baseline;gap:6px;min-height:32px;padding:4px 10px;border-radius:16px;border:1px solid var(--line);background:light-dark(#fff0f6,#33203b);font-size:14px;font-weight:600;text-align:left}
+.hchip{display:inline-flex;align-items:baseline;gap:6px;min-height:32px;padding:4px 10px;border-radius:16px;border:1px solid var(--line);background:var(--tint);font-size:14px;font-weight:600;text-align:left}
 .hchip small{font-size:12px;font-weight:600;color:var(--soft)}
 .hchip.gone{opacity:.6;cursor:default}
 .hchg{margin:0 0 6px;font-size:14px}
@@ -132,18 +151,20 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 #list:not(.open) .fold,#hist:not(.open) .fold{display:none}
 .morebtn{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:2px dashed var(--line);background:transparent;color:var(--pinkd);font:800 15px "Gothic A1",sans-serif;cursor:pointer}
 .morebtn:hover{background:var(--card)}
-.morebtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.morebtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .morebtn[hidden]{display:none}
 .hist details{margin-top:8px}
-footer{background:light-dark(#2a1630,#0f0913);color:#f6e4ef;font-size:14px}
+footer{background:light-dark(#2b2830,#0f0e12);color:#ece9ee;font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
 @media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cal" "list" "hist"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
 @media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(t!=='dark'&&t!=='light'){try{t=localStorage.getItem('vtdb-theme')}catch(e){t=null}}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t})();</script>
 </head>
 <body>
 <header class="band">
+<div class="wrap thmrow"><button type="button" class="thm" id="thmBtn">☾ 어두운 화면</button></div>
 <svg class="deco" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <polygon points="180,0 260,0 520,400 -60,400" fill="url(#sp)"/>
@@ -192,10 +213,9 @@ footer p{margin:0 0 6px;max-width:80ch}
 </div>
 <div class="legend" aria-label="데뷔 종류 표시">
 <b>데뷔 종류</b>
-<span><span class="dk dk-new">신규 데뷔</span> 처음 데뷔</span>
+<span>표시 없음: 신규 데뷔(처음 데뷔)</span>
 <span><span class="dk dk-redebut">재데뷔</span> 전에 데뷔한 적이 있음</span>
 <span><span class="dk dk-platform_move">이적</span> 방송 플랫폼을 옮김</span>
-<span>표시 없음: 아직 확인 전</span>
 </div>
 </section>
 
@@ -214,6 +234,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button type="button" class="fb" data-fk="redebut" aria-pressed="false"><span class="ck" aria-hidden="true"></span>재데뷔</button>
 <button type="button" class="fb" data-fk="platform_move" aria-pressed="false"><span class="ck" aria-hidden="true"></span>이적</button>
 </div>
+<div class="srch"><label for="q" class="sr">이름으로 찾기</label><input type="search" id="q" placeholder="이름으로 찾기" autocomplete="off" spellcheck="false"></div>
 <div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
 <div class="tabs" role="tablist" aria-label="목록 고르기">
 <button type="button" role="tab" class="tab" id="tabUp" aria-selected="true" aria-controls="panUp">데뷔 예정</button>
@@ -254,7 +275,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 <script>
 {
 const $=id=>document.getElementById(id);
-{const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}
+{const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),b=$('thmBtn');
+ const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+ const lab=()=>{const d=cur()==='dark';b.textContent=d?'☀ 밝은 화면':'☾ 어두운 화면';b.setAttribute('aria-label',d?'밝은 화면으로 바꾸기':'어두운 화면으로 바꾸기');b.setAttribute('aria-pressed',String(d))};
+ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('vtdb-theme',n)}catch(e){}lab()});
+ if(mq.addEventListener)mq.addEventListener('change',lab);lab()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
 const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
@@ -264,7 +289,10 @@ const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p
 const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
 const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
 const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
-const dkTag=r=>{const k=r&&r.debut_kind;return Object.prototype.hasOwnProperty.call(DK,k)?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
+const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
+const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
+const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}</div>${links(r)}${noteHtml(r)}</div></div>`;
 const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
 const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
 const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
@@ -273,8 +301,10 @@ const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
 let data=[],postponed=[],undated=[],view=null;
 const fP=new Set(),fK=new Set();
-const fOn=()=>fP.size>0||fK.size>0;
-const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind));
+const fOn=()=>fP.size>0||fK.size>0||!!qStr;
+let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
+
+const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
 const isOk=r=>r.status==='confirmed';
 const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&!!r.time&&r.time<=now.time);
 const upcoming=now=>data.filter(r=>!isPast(r,now));
@@ -289,6 +319,7 @@ function renderStats(now){
   $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
 }
 
+let calWeeksOpen=false;
 function renderCal(now){
   const [y,m]=view;
   $('mTitle').textContent=`${y}년 ${m}월`;
@@ -300,14 +331,18 @@ function renderCal(now){
     const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
-    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc(pfName(r))}">${pfMini(r)}${esc(r.time||'')} ${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
+    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
     const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
     const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
       ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
-      :`<div class="${cls}"><span class="n">${d}</span></div>`;
+      :`<div class="${cls}" data-ds="${ds}"><span class="n">${d}</span></div>`;
   }
-  $('grid').innerHTML=h;
+  {const tmp=document.createElement('div');tmp.innerHTML=h;const cells=[...tmp.children];const isCur=now.date.slice(0,7)===`${y}-${String(m).padStart(2,'0')}`;let hideN=0;
+   if(isCur){for(let w=0;w*7<cells.length;w++){const wk=cells.slice(w*7,w*7+7);const ds=wk.map(c=>c.dataset.d||c.dataset.ds).filter(Boolean);if(!ds.length||ds.every(x=>x<now.date)){if(ds.some(x=>x<now.date)||!ds.length){wk.forEach(c=>c.classList.add('wkpast'));hideN++}}else break}}
+   const btn=hideN?`<button type="button" class="pwk" id="pwkBtn" aria-expanded="${calWeeksOpen}">${calWeeksOpen?'지난 주 접기':`지난 주 ${hideN}주 보기`}</button>`:'';
+   cells.forEach(c=>{if(c.classList.contains('wkpast')&&!calWeeksOpen)c.classList.add('wkhide')});
+   $('grid').innerHTML=btn+cells.map(c=>c.outerHTML).join('');}
   const months=monthsRange(now);
   const idx=months.findIndex(x=>x[0]===y&&x[1]===m);
   $('prev').disabled=idx<=0;$('nextM').disabled=idx>=months.length-1;
@@ -325,8 +360,7 @@ const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/stat
 const CH=[['chzzk','치지직',/^https:\/\/chzzk\.naver\.com\/[0-9a-f]{32}$/],['soop','SOOP',/^https:\/\/(www\.|ch\.)?sooplive\.(com|co\.kr)\/(station\/)?[A-Za-z0-9_]{2,40}$/],['youtube','유튜브',/^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})$/],['cime','씨미',/^https:\/\/ci\.me\/@[A-Za-z0-9._-]{1,40}$/]];
 const links=r=>{const a=[];if(okSrc(r.source))a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}return a.length?`<span class="lks">${a.join('')}</span>`:''};
 function item(r){
-  const lk=links(r);
-  return `<div class="item" data-date="${esc(r.date)}"><div class="t ${r.time?'':'tbd'}">${esc(r.time||'미정')}</div><div><div class="nm">${esc(r.name)}${pfFull(r)}${dkTag(r)}<span class="badge ${esc(r.status)}">${esc(LABEL[r.status]||'확인 전')}</span></div><div class="src">${esc(r.note||'')}${lk}</div></div></div>`;
+  return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"`);
 }
 function groupHtml(rows,pre){pre=pre||'d-';
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
@@ -341,12 +375,12 @@ function renderList(now){
   renderPast(now);
   renderUd(ud);
   $('ppWrap').hidden=!postponed.length;
-  $('pp').innerHTML=postponed.map(p=>{const lk=links(p);return `<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}${pfFull(p)}</div><div class="src">${esc(p.note||'')}${lk}</div></div></div>`}).join('');
+  $('pp').innerHTML=postponed.map(p=>row(p,'연기','tbd')).join('');
 }
 
 
 let history=[];
-const LIST_MAX=12,HIST_MAX=20;
+const LIST_MAX=12,HIST_MAX=24;
 let listOpen=false,histOpen=false;
 function setMore(btn,box,open,n,unit){
   box.classList.toggle('open',open);
@@ -364,9 +398,13 @@ function foldList(){
 }
 function foldHist(){
   let n=0,hid=0;
-  $('hist').querySelectorAll('.hchg,.hchip').forEach(el=>{const f=n>=HIST_MAX;el.classList.toggle('fold',f);if(f)hid++;n++});
-  $('hist').querySelectorAll('.hgrp').forEach(g=>g.classList.toggle('fold',!g.querySelector('.hchip:not(.fold)')));
-  $('hist').querySelectorAll('.hday').forEach(d=>d.classList.toggle('fold',!d.querySelector('.hchg:not(.fold),.hchip:not(.fold)')));
+  $('hist').querySelectorAll('.hday').forEach(day=>{
+    const chips=[...day.querySelectorAll('.hchip')];
+    if(n>=HIST_MAX){day.classList.add('fold');hid+=chips.length||1;return}
+    day.classList.remove('fold');
+    chips.forEach(c=>{const f=n>=HIST_MAX;c.classList.toggle('fold',f);if(f)hid++;n++});
+    if(!chips.length)n++;
+  });
   setMore($('histMoreBtn'),$('hist'),histOpen,hid,'기록');
 }
 $('listMore').addEventListener('click',()=>{listOpen=!listOpen;foldList();if(!listOpen)$('listMore').scrollIntoView({block:'nearest'})});
@@ -376,15 +414,12 @@ function histDay(d,its){
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
-    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))}</small></button>`;
     const u=undated.find(x=>x.name===h.name);
-    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
-  const blocks=[],gi={};
-  rev.forEach(h=>{if(h.kind==='changed'){blocks.push({c:h});return}
-    const k=h.note||'';if(!(k in gi)){gi[k]=blocks.length;blocks.push({k,hs:[]})}blocks[gi[k]].hs.push(h)});
+    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')}</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
-    +blocks.map(b=>b.c?`<p class="hchg"><b>${esc(b.c.name)}</b> · ${esc(b.c.note||'일정 변경')}</p>`
-      :`<div class="hgrp">${b.k?`<p>${esc(b.k)}</p>`:''}<div class="hchips">${b.hs.map(chip).join('')}</div></div>`).join('')
+    +(add.length?`<div class="hchips">${add.map(chip).join('')}</div>`:'')
+    +(chg.length?`<details class="hchgs"><summary>변경 ${chg.length}건 보기</summary>${chg.map(c=>`<p class="hchg"><b>${esc(c.name)}</b> · ${esc(c.note||'일정 변경')}</p>`).join('')}</details>`:'')
     +'</div>';
 }
 function renderHist(){
@@ -432,7 +467,7 @@ const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}�
 function renderUd(ud){
   $('udN').textContent=ud.length?String(ud.length):'';
   if(!ud.length){$('ud').innerHTML=`<p class="empty-msg">${undated.length?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
-  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;const lk=links(u);return h+`<div class="item" data-nm="${esc(u.name)}"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
+  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,u.when||'미정','tbd',` data-nm="${esc(u.name)}"`)}).join('');
   foldUd();
 }
 function foldUd(){
@@ -449,7 +484,7 @@ function setTab(k,focus,noHash){
   Object.entries(TABS).forEach(([n,[t,p]])=>{const on=n===k;$(t).setAttribute('aria-selected',String(on));$(t).tabIndex=on?0:-1;$(p).hidden=!on});
   document.body.dataset.tab=k;
   if(focus)$(TABS[k][0]).focus();
-  if(!noHash){const h=HASH[k];if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h)}
+  if(!noHash){const h=HASH[k];if(location.hash!==h)window.history.replaceState(null,'',location.pathname+location.search+h)}
 }
 $('tabUp').addEventListener('click',()=>setTab('up'));
 $('tabPast').addEventListener('click',()=>setTab('past'));
@@ -463,10 +498,12 @@ $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=m
 $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
 const syncF=()=>{document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
-const clearF=()=>{fP.clear();fK.clear();syncF()};
+const clearF=()=>{fP.clear();fK.clear();qStr='';$('q').value='';syncF()};
+let qT=0;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{qStr=norm($('q').value);listOpen=false;renderAll()},150)});
 document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
 $('fClear').addEventListener('click',()=>{clearF();const f=document.querySelector('.fb');if(f)f.focus()});
 $('grid').addEventListener('click',e=>{
+  if(e.target.closest('#pwkBtn')){calWeeksOpen=!calWeeksOpen;renderCal(kstNow());const nb=$('pwkBtn');if(nb)nb.focus();return}
   const b=e.target.closest('button.day');if(!b)return;
   goDate(b.dataset.d);
 });
