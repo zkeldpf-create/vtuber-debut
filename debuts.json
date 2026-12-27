@@ -37,7 +37,7 @@
     {"name": "이나카라 이네", "date": "2027-01-15", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지", "source": "https://x.com/Inakara_Ine/status/2133842604492001789"},
     {"name": "르릉이", "date": "2027-01-15", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지 · 20시에 데뷔 PV 공개", "source": "https://x.com/Rona0126/status/2134131461301403741"},
     {"name": "카인", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지 · 시간 미발표", "source": "https://x.com/kain_shark/status/2133191483117408616"},
-    {"name": "로로 로로로", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": [], "note": "본인 글 · 시간 미발표", "source": "https://x.com/Rororo_8w8/status/2133050472013684881"},
+    {"name": "로로 로로로", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["chzzk"], "note": "본인 글 · 시간 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Rororo_8w8/status/2133050472013684881"},
     {"name": "마누 MANU", "date": "2027-01-16", "time": "15:00", "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지", "source": "https://x.com/manumanu22011/status/2125153166832595077"},
     {"name": "이상 Ijou", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지 · 재데뷔 · 시간 미발표 · 플랫폼은 본인 유튜브 채널 프로필의 치지직 링크 기준", "source": "https://x.com/ijou_u/status/2117816292321423435"},
     {"name": "츄이즈", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "note": "본인 공지 · 시간 미발표", "source": "https://x.com/CHU_____IZ/status/2133784393642901954"},
@@ -114,6 +114,7 @@
   {"date": "2026-12-27", "name": "404 에라", "kind": "added", "note": "보내 주신 공지로 추가"},
   {"date": "2026-12-27", "name": "예 진", "kind": "changed", "note": "본인 공지로 시간 확인 (오후 5시)"},
   {"date": "2026-12-27", "name": "르릉이", "kind": "changed", "note": "본인 공지로 시간 확인 (오후 7시)"},
-  {"date": "2026-12-27", "name": "이상 Ijou", "kind": "changed", "note": "플랫폼을 치지직으로 바로잡음"}
+  {"date": "2026-12-27", "name": "이상 Ijou", "kind": "changed", "note": "플랫폼을 치지직으로 바로잡음"},
+  {"date": "2026-12-27", "name": "로로 로로로", "kind": "changed", "note": "플랫폼을 치지직으로 바로잡음"}
   ]
 }
