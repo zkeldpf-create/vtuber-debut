@@ -249,16 +249,19 @@ function renderList(now){
 let history=[];
 const HIST_SHOW=7;
 function histDay(d,its){
-  const add=its.filter(h=>h.kind!=='changed'),chg=its.filter(h=>h.kind==='changed');
-  const groups={};add.forEach(h=>{const k=h.note||'';(groups[k]=groups[k]||[]).push(h)});
+  const rev=its.slice().reverse();
+  const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
     if(r)return `<button class="hchip" data-d="${esc(r.date)}">${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`;
     const u=undated.find(x=>x.name===h.name);
     return u?`<button class="hchip" data-ud="1">${esc(h.name)}<small>${esc(u.when||'날짜 미정')} 데뷔</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
+  const blocks=[],gi={};
+  rev.forEach(h=>{if(h.kind==='changed'){blocks.push({c:h});return}
+    const k=h.note||'';if(!(k in gi)){gi[k]=blocks.length;blocks.push({k,hs:[]})}blocks[gi[k]].hs.push(h)});
   return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
-    +Object.keys(groups).map(k=>`<div class="hgrp">${k?`<p>${esc(k)}</p>`:''}<div class="hchips">${groups[k].map(chip).join('')}</div></div>`).join('')
-    +chg.map(h=>`<p class="hchg"><b>${esc(h.name)}</b> · ${esc(h.note||'일정 변경')}</p>`).join('')
+    +blocks.map(b=>b.c?`<p class="hchg"><b>${esc(b.c.name)}</b> · ${esc(b.c.note||'일정 변경')}</p>`
+      :`<div class="hgrp">${b.k?`<p>${esc(b.k)}</p>`:''}<div class="hchips">${b.hs.map(chip).join('')}</div></div>`).join('')
     +'</div>';
 }
 function renderHist(){
