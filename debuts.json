@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:15:00+09:00",
+  "updated": "2026-12-27T23:18:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -49,7 +49,7 @@
     {"name": "공주리", "date": "2027-01-15", "time": null, "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지(12/16 \"1/15일 2027년 새해를 맞이하여 숲으로\") · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/gongjuli56323/status/2133220728774574221"},
     {"name": "마누 MANU", "date": "2027-01-16", "time": "15:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/manumanu22011/status/2125153166832595077", "channels": {"chzzk": "https://chzzk.naver.com/af334c21c578a53afbd7da97404a3495"}},
     {"name": "시라하 요", "date": "2027-01-16", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/24): \"1월 16일 데뷔 예정\" · 시간은 본인 X 프로필 \"2027/1/16 오후 6시 데뷔예정\" · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/4raha_yo/status/2135862093857665165", "channels": {"chzzk": "https://chzzk.naver.com/2848827a0299a53db25c888a687e4e0a"}},
-    {"name": "베니 리리스", "date": "2027-01-16", "time": null, "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/27 \"2027년 1월 16일 치지직 유튜브에서\") · 11/9 글엔 SOOP이라 했으나 최신 글 기준 · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/veny_lilith/status/2137166236303974584"},
+    {"name": "베니 리리스", "date": "2027-01-16", "time": null, "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/27 \"2027년 1월 16일 치지직 유튜브에서\") · 11/9 글엔 SOOP이라 했으나 최신 글 기준 · 시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/veny_lilith/status/2137166236303974584", "channels": {"chzzk": "https://chzzk.naver.com/149267c8ce3f1559c7e32d8228f6d58b"}},
     {"name": "이상 Ijou", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 시간 미발표 · 플랫폼은 본인 유튜브 채널 프로필의 치지직 링크 기준", "source": "https://x.com/ijou_u/status/2117816292321423435", "channels": {"chzzk": "https://chzzk.naver.com/4b262b5a36aad90f7e221466c26f566e"}},
     {"name": "츄이즈", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/CHU_____IZ/status/2133784393642901954", "channels": {"chzzk": "https://chzzk.naver.com/490062449e701b97a1b3b0e2a74214b2"}},
     {"name": "멜피아", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/melphia531/status/2129737341933941021", "channels": {"chzzk": "https://chzzk.naver.com/9e9ec451bdc6784d9d81bdaac9315ba8"}},
@@ -238,6 +238,7 @@
   {"date": "2026-12-27", "name": "키오에아", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "키오에아", "kind": "changed", "note": "데뷔 종류를 재데뷔로 (캘린더 운영자 확인)"},
   {"date": "2026-12-27", "name": "시라하 요", "kind": "added", "note": "방문자 제보, 본인 공지로 확인"},
-  {"date": "2026-12-27", "name": "갈미숙", "kind": "added", "note": "리포스트 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"}
+  {"date": "2026-12-27", "name": "갈미숙", "kind": "added", "note": "리포스트 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
+  {"date": "2026-12-27", "name": "베니 리리스", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
   ]
 }
