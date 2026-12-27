@@ -103,7 +103,8 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
 .lks .lnk{white-space:nowrap}
 .empty-msg{color:var(--soft);padding:20px 0}
-.thmrow,header .wrap.thmrow{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative;z-index:1}
+.thmrow,header .wrap.thmrow{display:block;position:absolute;top:12px;right:max(16px,env(safe-area-inset-right,0px));left:auto;margin:0;max-width:none;width:auto;z-index:2}
+header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
 .thm{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
 .thm:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .srch{margin:2px 0 10px}.srch input{width:100%;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
