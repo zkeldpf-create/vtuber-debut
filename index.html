@@ -30,7 +30,8 @@ header p{margin:0;font-size:16px;max-width:60ch;opacity:.95}
 .stat span{font-size:13px}
 .next{margin-top:18px;background:var(--sun);color:#2a1630;border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
 .next b{font:400 22px/1.2 Jua,sans-serif}
-main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"cal list" "hist list";gap:28px;align-items:start}
+.cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .calhead h2{font:400 30px/1.1 Jua,sans-serif;margin:0;flex:1;text-align:center}
@@ -75,9 +76,25 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .empty-msg{color:var(--soft);padding:20px 0}
 details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
+.hist{background:var(--card);border-radius:24px;padding:18px 20px;border:2px solid var(--line)}
+.hist h2{font:400 26px/1.1 Jua,sans-serif;margin:0 0 4px}
+.hist .lead{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.hday{border-top:1px dashed var(--line);padding:12px 0 4px}
+.hday:first-of-type{border-top:0}
+.hday h3{margin:0 0 8px;font:400 19px/1.2 Jua,sans-serif;color:var(--pinkd)}
+.hday h3 small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
+.hgrp{margin:0 0 10px}
+.hgrp p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--soft)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{display:inline-flex;align-items:baseline;gap:6px;min-height:32px;padding:4px 10px;border-radius:16px;border:1px solid var(--line);background:light-dark(#fff0f6,#33203b);font-size:14px;font-weight:600;text-align:left}
+.hchip small{font-size:12px;font-weight:600;color:var(--soft)}
+.hchip.gone{opacity:.6;cursor:default}
+.hchg{margin:0 0 6px;font-size:14px}
+.hchg b{font-weight:800}
+.hist details{margin-top:8px}
 footer{background:light-dark(#2a1630,#0f0913);color:#f6e4ef;font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
-@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cal" "list" "hist"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
 @media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -131,6 +148,12 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
 <details id="pastBox"><summary>이미 지난 데뷔 <span id="pastN"></span></summary><div id="past"></div></details>
 <details id="ppBox"><summary>데뷔 연기</summary><div id="pp"></div></details>
+</section>
+<section class="hist" id="histBox" aria-label="추가 기록" hidden>
+<h2>추가 기록</h2>
+<p class="lead">캘린더에 새로 들어온 버튜버를 들어온 날짜별로 모았어요. 이름을 누르면 데뷔 날짜로 이동해요.</p>
+<div id="hist"></div>
+<details id="histOld" hidden><summary>이전 기록 더 보기</summary><div id="histMore"></div></details>
 </section>
 </div>
 </main>
@@ -218,7 +241,39 @@ function renderList(now){
   $('pp').innerHTML=postponed.map(p=>`<div class="item"><div class="t tbd">연기</div><div><div class="nm">${esc(p.name)}</div><div class="src">${esc(p.note||'')}</div></div></div>`).join('');
 }
 
-function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now)}
+
+let history=[];
+const HIST_SHOW=7;
+function histDay(d,its){
+  const add=its.filter(h=>h.kind!=='changed'),chg=its.filter(h=>h.kind==='changed');
+  const groups={};add.forEach(h=>{const k=h.note||'';(groups[k]=groups[k]||[]).push(h)});
+  const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
+  const chip=h=>{const r=data.find(x=>x.name===h.name);
+    return r?`<button class="hchip" data-d="${esc(r.date)}">${esc(h.name)}<small>${esc(fmtDate(r.date))} 데뷔</small></button>`
+            :`<span class="hchip gone">${esc(h.name)}</span>`};
+  return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
+    +Object.keys(groups).map(k=>`<div class="hgrp">${k?`<p>${esc(k)}</p>`:''}<div class="hchips">${groups[k].map(chip).join('')}</div></div>`).join('')
+    +chg.map(h=>`<p class="hchg"><b>${esc(h.name)}</b> · ${esc(h.note||'일정 변경')}</p>`).join('')
+    +'</div>';
+}
+function renderHist(){
+  const by={};history.forEach(h=>{if(h&&typeof h.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date)&&h.name)(by[h.date]=by[h.date]||[]).push(h)});
+  const days=Object.keys(by).sort().reverse();
+  $('histBox').hidden=!days.length;
+  $('hist').innerHTML=days.slice(0,HIST_SHOW).map(d=>histDay(d,by[d])).join('');
+  $('histOld').hidden=days.length<=HIST_SHOW;
+  $('histMore').innerHTML=days.slice(HIST_SHOW).map(d=>histDay(d,by[d])).join('');
+}
+function goDate(ds){
+  let t=document.getElementById('d-'+ds);
+  if(!t&&onlyOk){setF(false);t=document.getElementById('d-'+ds)}
+  if(!t)return;
+  const pb=t.closest('details');if(pb)pb.open=true;
+  t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
+}
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(b)goDate(b.dataset.d)});
+function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
 $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
@@ -242,6 +297,7 @@ async function load(){
     const j=await r.json();
     data=(j.debuts||[]).filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
     postponed=j.postponed||[];
+    history=Array.isArray(j.history)?j.history:[];
     if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
     if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
     renderAll();
