@@ -103,6 +103,9 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
 .lks .lnk{white-space:nowrap}
 .empty-msg{color:var(--soft);padding:20px 0}
+.thmrow{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative;z-index:1}
+.thm{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.thm:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .srch{margin:2px 0 10px}.srch input{width:100%;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
 .srch input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -157,9 +160,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 @media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(t!=='dark'&&t!=='light'){try{t=localStorage.getItem('vtdb-theme')}catch(e){t=null}}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t})();</script>
 </head>
 <body>
 <header class="band">
+<div class="wrap thmrow"><button type="button" class="thm" id="thmBtn">☾ 어두운 화면</button></div>
 <svg class="deco" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
 <polygon points="180,0 260,0 520,400 -60,400" fill="url(#sp)"/>
@@ -270,7 +275,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 <script>
 {
 const $=id=>document.getElementById(id);
-{const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}
+{const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),b=$('thmBtn');
+ const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+ const lab=()=>{const d=cur()==='dark';b.textContent=d?'☀ 밝은 화면':'☾ 어두운 화면';b.setAttribute('aria-label',d?'밝은 화면으로 바꾸기':'어두운 화면으로 바꾸기');b.setAttribute('aria-pressed',String(d))};
+ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('vtdb-theme',n)}catch(e){}lab()});
+ if(mq.addEventListener)mq.addEventListener('change',lab);lab()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
 const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
