@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>버튜버 데뷔 캘린더</title>
+<meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 날짜를 누르면 그날 데뷔하는 버튜버 목록으로 이동하고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f5,#17161a);--card:light-dark(#ffffff,#212025);--ink:light-dark(#2b2830,#ece9ee);--soft:light-dark(#625c68,#b2acb8);
+--pink:light-dark(#9c6680,#c99ab0);--pinkd:light-dark(#86506b,#d8adc0);--sky:light-dark(#3d6a91,#9dbfdd);--sun:light-dark(#efe6d6,#36312a);--line:light-dark(#e5e0e3,#34313a);--hdr:light-dark(#ece7ea,#1f1d23);--tint:light-dark(#f7f2f4,#29262d);
+--no:light-dark(#7d7480,#a39ca8);
+--p-chzzk:light-dark(#1d7a52,#63cfa0);--p-yt:light-dark(#b8343c,#ef9191);--p-soop:light-dark(#2f5ea8,#93b6ee);--p-cime:light-dark(#6a4aa8,#b9a4ec);--p-none:light-dark(#9a5418,#eeb27e);--p-ink:light-dark(#fff,#17161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--hdr);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+header svg.deco{display:none}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:400 clamp(36px,6vw,56px)/1.05 Jua,"Gothic A1",sans-serif;margin:0 0 10px}
+header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.stat{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:110px}
+.stat b{display:block;font:400 34px/1 Jua,sans-serif;color:var(--pinkd)}
+.stat span{font-size:13px}
+.next{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
+.next b{font:400 22px/1.2 Jua,sans-serif}
+.tip{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tipbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--pinkd);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tipbtn:hover{background:var(--tint)}
+.tipbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tip span{font-size:14px;color:var(--soft)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"cal list" "hist list";gap:28px;align-items:start}
+.cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}
+.cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.calhead h2{font:400 30px/1.1 Jua,sans-serif;margin:0;flex:1;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:20px}
+.nav:disabled{opacity:.3;cursor:default}
+button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:13px;color:var(--soft);font-weight:600;padding:4px 0}
+.dow:first-child{color:var(--pinkd)}.dow:last-child{color:var(--sky)}
+.day{min-height:96px;border-radius:12px;padding:6px;background:transparent;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day.empty{border:0}
+.day.past{opacity:.45}
+.day.today{border:2px solid var(--pink)}
+.day.has{background:var(--tint)}
+.day .n{font-weight:800;font-size:14px}
+.chip{font-size:11.5px;line-height:1.25;border-radius:6px;padding:1px 3px 1px 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;background:var(--card)}
+.chip .ct{color:var(--soft);font-weight:600}
+.chip .pf{min-width:14px;height:14px;padding:0 2px;font-size:9px;line-height:14px;margin-right:2px}
+.mk{font-weight:800;color:var(--soft);margin-left:2px}
+.more{font-size:12px;color:var(--soft)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--p-none))}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend b{color:var(--ink);font-weight:800}
+.legend .pf{margin-right:4px}
+.pf{display:inline-block;min-width:16px;height:16px;padding:0 3px;border-radius:4px;font:800 10px/16px "Gothic A1",sans-serif;text-align:center;color:var(--p-ink);background:var(--pc,var(--p-none));margin-right:3px;vertical-align:1px}
+.pfl{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px;color:var(--p-ink);background:var(--pc,var(--p-none))}
+.pf-chzzk{--pc:var(--p-chzzk)}.pf-youtube{--pc:var(--p-yt)}.pf-soop{--pc:var(--p-soop)}.pf-cime{--pc:var(--p-cime)}.pf-none{--pc:var(--p-none)}
+.list h2{font:400 30px/1.1 Jua,sans-serif;margin:0 0 10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters .flab{align-self:center;min-width:52px;font-size:13px;font-weight:800;color:var(--soft)}
+.filters .fb{min-height:40px;padding:0 14px 0 10px;border-radius:20px;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.filters .fb .ck{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;font:900 11px/12px "Gothic A1",sans-serif;text-align:center;opacity:.55}
+.filters .fb[aria-pressed=true] .ck{opacity:1}
+.filters .fb[aria-pressed=true] .ck::before{content:"✓"}
+.filters .fb.pfb{border-color:var(--pc)}
+.filters .fb.pfb[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--p-ink)}
+.filters .fb:focus-visible,.fclear:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.filters{margin-bottom:8px}
+.fstat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;font-size:14px;color:var(--soft)}
+.fstat b{color:var(--ink)}
+.fclear{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--pinkd);font-weight:700;font-size:13px;cursor:pointer}
+.fclear[hidden]{display:none}
+.date{margin:18px 0 6px;font:400 20px/1.2 Jua,sans-serif;color:var(--pinkd)}
+.date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
+.item .t{font:400 22px/1 Jua,sans-serif;text-align:center}
+.item .t.tbd{font:600 14px "Gothic A1",sans-serif;color:var(--soft)}
+.item .nm{font-weight:800;font-size:17px}
+.item .src{font-size:13px;color:var(--soft)}
+.dk{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.2px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;line-height:1.5}
+.dk.dk-redebut{border-style:double;border-width:3px;padding:0 5px;line-height:1.3}
+.dk.dk-platform_move{border-style:dashed}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.badge.confirmed{background:light-dark(#eeeaed,#302d35);color:var(--ink)}
+.badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
+.badge.unconfirmed{border:1px dotted var(--soft);color:var(--soft);padding:0 7px}
+.item.flash{outline:3px solid var(--pink)}
+.lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
+.lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
+.lks .lnk{white-space:nowrap}
+.empty-msg{color:var(--soft);padding:20px 0}
+.srch{margin:2px 0 10px}.srch input{width:100%;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+.srch input:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item .nm .nmt{font-size:18px}
+.item .nt{margin-top:2px;font-size:13px;color:var(--soft)}
+.item .nt summary{display:inline-block;min-height:28px;line-height:28px;font-weight:600;color:var(--soft);cursor:pointer;list-style:none}
+.item .nt summary::-webkit-details-marker{display:none}
+.item .nt summary::before{content:"▸ ";}.item .nt[open] summary::before{content:"▾ "}
+.item .nt p{margin:2px 0 4px}
+.hchgs{margin:2px 0 8px;font-size:13px;color:var(--soft)}
+.hchgs summary{display:inline-block;min-height:32px;line-height:32px;font-weight:600;cursor:pointer}
+.hchgs .hchg{color:var(--ink)}
+.pwk{grid-column:1/-1;margin:0 0 4px;min-height:36px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--soft);font-size:13px;font-weight:600}
+.day.wkhide{display:none}
+.tabs{display:flex;gap:6px;margin:4px 0 6px;border-bottom:2px solid var(--line)}
+.tab{flex:1 1 0;min-height:48px;padding:8px 12px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--soft);font:400 20px/1.2 Jua,sans-serif;cursor:pointer;border-radius:12px 12px 0 0}
+.tab[aria-selected=true]{color:var(--pinkd);border-bottom-color:var(--pinkd);background:var(--card)}
+.tab:hover{color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.tabn{font:700 14px "Gothic A1",sans-serif}
+.mon{margin:20px 0 2px;font:400 24px/1.2 Jua,sans-serif;color:var(--ink)}
+body[data-tab=past] #histBox,body[data-tab=ud] #histBox{display:none}
+.tablead{margin:6px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
+details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.hist{background:var(--card);border-radius:24px;padding:18px 20px;border:2px solid var(--line)}
+.hist h2{font:400 26px/1.1 Jua,sans-serif;margin:0 0 4px}
+.hist .lead{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.hday{border-top:1px dashed var(--line);padding:12px 0 4px}
+.hday:first-of-type{border-top:0}
+.hday h3{margin:0 0 8px;font:400 19px/1.2 Jua,sans-serif;color:var(--pinkd)}
+.hday h3 small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
+.hgrp{margin:0 0 10px}
+.hgrp p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--soft)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{display:inline-flex;align-items:baseline;gap:6px;min-height:32px;padding:4px 10px;border-radius:16px;border:1px solid var(--line);background:var(--tint);font-size:14px;font-weight:600;text-align:left}
+.hchip small{font-size:12px;font-weight:600;color:var(--soft)}
+.hchip.gone{opacity:.6;cursor:default}
+.hchg{margin:0 0 6px;font-size:14px}
+.hchg b{font-weight:800}
+#list:not(.open) .fold,#hist:not(.open) .fold{display:none}
+.morebtn{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:2px dashed var(--line);background:transparent;color:var(--pinkd);font:800 15px "Gothic A1",sans-serif;cursor:pointer}
+.morebtn:hover{background:var(--card)}
+.morebtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.morebtn[hidden]{display:none}
+.hist details{margin-top:8px}
+footer{background:light-dark(#2b2830,#0f0e12);color:#ece9ee;font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cal" "list" "hist"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg class="deco" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<polygon points="180,0 260,0 520,400 -60,400" fill="url(#sp)"/>
+<polygon points="900,0 980,0 1260,400 700,400" fill="url(#sp)"/>
+<g fill="#ffd23f"><path d="M1080 70l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M640 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" opacity=".8"/><path d="M80 300l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" opacity=".7"/></g>
+<g fill="#fff" opacity=".5"><circle cx="1010" cy="300" r="4"/><circle cx="420" cy="90" r="3"/><circle cx="760" cy="340" r="3"/><circle cx="300" cy="350" r="2"/></g>
+</svg>
+<div class="wrap">
+<div>
+<h1>버튜버 데뷔 캘린더</h1>
+<p>X에 올라온 공지를 모아 데뷔 예정인 버튜버의 첫 방송 날짜를 한국 시간으로 정리했어요. 확인된 일정은 X 공지 링크로 바로 볼 수 있고, 매시 정각에 새 소식을 반영합니다.</p>
+<div class="next" id="next">불러오는 중…</div>
+<div class="tip"><a class="tipbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfUwVC7VfRmT6hnbLqwZ4-lbQXcSfzAEl_dAzS55gA7eIFbPA/viewform" target="_blank" rel="noopener noreferrer">데뷔 제보하기 ↗</a><span>빠진 데뷔가 있으면 X 공지 링크로 알려 주세요. 확인한 뒤에 캘린더에 올려요.</span></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span></div>
+<div class="stat"><b id="sOk">–</b><span>본인 공지 확인</span></div>
+<div class="stat"><b id="sUpd" style="font-size:20px;line-height:1.7">–</b><span>마지막 갱신</span></div>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<section class="cal" aria-label="월별 달력">
+<div class="calhead">
+<button class="nav" id="prev" aria-label="이전 달">‹</button>
+<h2 id="mTitle">달력</h2>
+<button class="nav" id="nextM" aria-label="다음 달">›</button>
+</div>
+<div class="grid" id="dows"></div>
+<div class="grid" id="grid"></div>
+<div class="legend" aria-label="플랫폼 색">
+<b>플랫폼</b>
+<span><span class="pf pf-chzzk">치</span>치지직</span>
+<span><span class="pf pf-youtube">유</span>유튜브</span>
+<span><span class="pf pf-soop">숲</span>SOOP</span>
+<span><span class="pf pf-cime">씨</span>씨미</span>
+<span><span class="pf pf-none">?</span>플랫폼 확인 전</span>
+</div>
+<div class="legend" aria-label="확인 상태 표시">
+<b>확인 상태</b>
+<span>표시 없음: 본인 공지로 확인</span>
+<span><span class="mk">◐</span> 날짜만 확인, 시간은 확인 전</span>
+<span><span class="mk">※</span> 확인 전 (다른 정리 목록만 근거)</span>
+</div>
+<div class="legend" aria-label="데뷔 종류 표시">
+<b>데뷔 종류</b>
+<span>표시 없음: 신규 데뷔(처음 데뷔)</span>
+<span><span class="dk dk-redebut">재데뷔</span> 전에 데뷔한 적이 있음</span>
+<span><span class="dk dk-platform_move">이적</span> 방송 플랫폼을 옮김</span>
+</div>
+</section>
+
+<section class="list" aria-label="날짜별 목록">
+<h2>날짜별 목록</h2>
+<div class="filters" role="group" aria-label="플랫폼으로 거르기">
+<span class="flab" aria-hidden="true">플랫폼</span>
+<button type="button" class="fb pfb pf-chzzk" data-fp="chzzk" aria-pressed="false"><span class="ck" aria-hidden="true"></span>치지직</button>
+<button type="button" class="fb pfb pf-youtube" data-fp="youtube" aria-pressed="false"><span class="ck" aria-hidden="true"></span>유튜브</button>
+<button type="button" class="fb pfb pf-soop" data-fp="soop" aria-pressed="false"><span class="ck" aria-hidden="true"></span>SOOP</button>
+<button type="button" class="fb pfb pf-cime" data-fp="cime" aria-pressed="false"><span class="ck" aria-hidden="true"></span>씨미</button>
+</div>
+<div class="filters" role="group" aria-label="데뷔 종류로 거르기">
+<span class="flab" aria-hidden="true">종류</span>
+<button type="button" class="fb" data-fk="new" aria-pressed="false"><span class="ck" aria-hidden="true"></span>신규 데뷔</button>
+<button type="button" class="fb" data-fk="redebut" aria-pressed="false"><span class="ck" aria-hidden="true"></span>재데뷔</button>
+<button type="button" class="fb" data-fk="platform_move" aria-pressed="false"><span class="ck" aria-hidden="true"></span>이적</button>
+</div>
+<div class="srch"><label for="q" class="sr">이름으로 찾기</label><input type="search" id="q" placeholder="이름으로 찾기" autocomplete="off" spellcheck="false"></div>
+<div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
+<div class="tabs" role="tablist" aria-label="목록 고르기">
+<button type="button" role="tab" class="tab" id="tabUp" aria-selected="true" aria-controls="panUp">데뷔 예정</button>
+<button type="button" role="tab" class="tab" id="tabUd" aria-selected="false" aria-controls="panUd" tabindex="-1">날짜 미정 <span id="udN" class="tabn"></span></button>
+<button type="button" role="tab" class="tab" id="tabPast" aria-selected="false" aria-controls="panPast" tabindex="-1">지난 데뷔 <span id="pastN" class="tabn"></span></button>
+</div>
+<div role="tabpanel" id="panUp" aria-labelledby="tabUp" tabindex="-1">
+<div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
+<button type="button" class="morebtn" id="listMore" aria-controls="list" aria-expanded="false" hidden></button>
+</div>
+<div role="tabpanel" id="panUd" aria-labelledby="tabUd" tabindex="-1" hidden>
+<p class="tablead">달이나 시기만 공지되고 날짜는 아직 없는 데뷔예요. 날짜가 나오면 데뷔 예정으로 옮겨요.</p>
+<div id="ud"></div>
+<button type="button" class="morebtn" id="udMore" aria-controls="ud" aria-expanded="false" hidden></button>
+<div id="ppWrap" hidden><h3 class="mon">데뷔 연기</h3><div id="pp"></div></div>
+</div>
+<div role="tabpanel" id="panPast" aria-labelledby="tabPast" tabindex="-1" hidden>
+<div id="past"></div>
+<button type="button" class="morebtn" id="pastMore" aria-controls="past" aria-expanded="false" hidden></button>
+</div>
+</section>
+<section class="hist" id="histBox" aria-label="추가 기록" hidden>
+<h2>추가 기록</h2>
+<p class="lead">캘린더에 새로 들어온 버튜버를 들어온 날짜별로 모았어요. 이름을 누르면 데뷔 날짜로 이동해요.</p>
+<div id="hist"></div>
+<button type="button" class="morebtn" id="histMoreBtn" aria-controls="hist" aria-expanded="false" hidden></button>
+</section>
+</div>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>시간은 모두 한국 시간(KST)이에요. "미정"은 방송 시작 시간이 아직 공지되지 않았다는 뜻입니다.</p>
+<p>확인 전 일정은 본인이나 소속사 공지를 찾지 못한 것이라 바뀔 수 있어요. 방송 전에 본인 계정의 공지를 한 번 더 확인해 주세요.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+{const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW=['일','월','화','수','목','금','토'];
+const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
+const MARK={partial:'◐',unconfirmed:'※'};
+const PF={chzzk:['치지직','치'],youtube:['유튜브','유'],soop:['SOOP','숲'],cime:['씨미','씨']};
+const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i);
+const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
+const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
+const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
+const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
+const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
+const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}</div>${links(r)}${noteHtml(r)}</div></div>`;
+const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
+const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
+const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
+const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')}:${g('minute')}`}};
+const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
+const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
+let data=[],postponed=[],undated=[],view=null;
+const fP=new Set(),fK=new Set();
+const fOn=()=>fP.size>0||fK.size>0||!!qStr;
+let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
+
+const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
+const isOk=r=>r.status==='confirmed';
+const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&!!r.time&&r.time<=now.time);
+const upcoming=now=>data.filter(r=>!isPast(r,now));
+
+$('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+
+function renderStats(now){
+  const up=upcoming(now);
+  $('sTotal').textContent=up.length+'명';
+  $('sOk').textContent=up.filter(isOk).length+'명';
+  const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
+  $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
+}
+
+let calWeeksOpen=false;
+function renderCal(now){
+  const [y,m]=view;
+  $('mTitle').textContent=`${y}년 ${m}월`;
+  const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const rows=data.filter(match);
+  let h='';
+  for(let i=0;i<first;i++)h+='<div class="day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const its=rows.filter(r=>r.date===ds);
+    const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
+    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc(pfName(r))}">${pfMini(r)}${r.time?`<span class="ct">${esc(r.time)}</span> `:''}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
+    const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
+    const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
+    h+=its.length
+      ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
+      :`<div class="${cls}" data-ds="${ds}"><span class="n">${d}</span></div>`;
+  }
+  {const tmp=document.createElement('div');tmp.innerHTML=h;const cells=[...tmp.children];const isCur=now.date.slice(0,7)===`${y}-${String(m).padStart(2,'0')}`;let hideN=0;
+   if(isCur){for(let w=0;w*7<cells.length;w++){const wk=cells.slice(w*7,w*7+7);const ds=wk.map(c=>c.dataset.d||c.dataset.ds).filter(Boolean);if(!ds.length||ds.every(x=>x<now.date)){if(ds.some(x=>x<now.date)||!ds.length){wk.forEach(c=>c.classList.add('wkpast'));hideN++}}else break}}
+   const btn=hideN?`<button type="button" class="pwk" id="pwkBtn" aria-expanded="${calWeeksOpen}">${calWeeksOpen?'지난 주 접기':`지난 주 ${hideN}주 보기`}</button>`:'';
+   cells.forEach(c=>{if(c.classList.contains('wkpast')&&!calWeeksOpen)c.classList.add('wkhide')});
+   $('grid').innerHTML=btn+cells.map(c=>c.outerHTML).join('');}
+  const months=monthsRange(now);
+  const idx=months.findIndex(x=>x[0]===y&&x[1]===m);
+  $('prev').disabled=idx<=0;$('nextM').disabled=idx>=months.length-1;
+}
+
+function monthsRange(now){
+  const ds=[now.date,...data.map(r=>r.date)].sort();
+  const s=ds[0].split('-').map(Number),e=ds[ds.length-1].split('-').map(Number);
+  const out=[];let y=s[0],m=s[1];
+  while(y<e[0]||(y===e[0]&&m<=e[1])){out.push([y,m]);m++;if(m>12){m=1;y++}}
+  return out;
+}
+
+const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u);
+const CH=[['chzzk','치지직',/^https:\/\/chzzk\.naver\.com\/[0-9a-f]{32}$/],['soop','SOOP',/^https:\/\/(www\.|ch\.)?sooplive\.(com|co\.kr)\/(station\/)?[A-Za-z0-9_]{2,40}$/],['youtube','유튜브',/^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})$/],['cime','씨미',/^https:\/\/ci\.me\/@[A-Za-z0-9._-]{1,40}$/]];
+const links=r=>{const a=[];if(okSrc(r.source))a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}return a.length?`<span class="lks">${a.join('')}</span>`:''};
+function item(r){
+  return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"`);
+}
+function groupHtml(rows,pre){pre=pre||'d-';
+  const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
+  return Object.keys(by).sort().map(d=>`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
+}
+function renderList(now){
+  const up=upcoming(now).filter(match),ud=undated.filter(match);
+  $('list').innerHTML=up.length?groupHtml(up):(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
+  $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+ud.length}명</b>${ud.length?` (날짜 미정 ${ud.length}명 포함)`:''}`:`전체 <b>${up.length+ud.length}명</b> 보는 중`;
+  $('fClear').hidden=!fOn();
+  foldList();
+  renderPast(now);
+  renderUd(ud);
+  $('ppWrap').hidden=!postponed.length;
+  $('pp').innerHTML=postponed.map(p=>row(p,'연기','tbd')).join('');
+}
+
+
+let history=[];
+const LIST_MAX=12,HIST_MAX=24;
+let listOpen=false,histOpen=false;
+function setMore(btn,box,open,n,unit){
+  box.classList.toggle('open',open);
+  btn.hidden=!n;btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'접기':(unit==='기록'?`더보기 · 기록 ${n}개 더`:`더보기 · ${n}명 더`);
+}
+function foldList(){
+  let shown=0,fold=false,hid=0;
+  [...$('list').children].forEach(el=>{
+    if(el.matches('h3.date')){if(shown>=LIST_MAX)fold=true}
+    else if(el.matches('.item')){if(fold)hid++;else shown++}
+    el.classList.toggle('fold',fold);
+  });
+  setMore($('listMore'),$('list'),listOpen,hid,'일정');
+}
+function foldHist(){
+  let n=0,hid=0;
+  $('hist').querySelectorAll('.hday').forEach(day=>{
+    const chips=[...day.querySelectorAll('.hchip')];
+    if(n>=HIST_MAX){day.classList.add('fold');hid+=chips.length||1;return}
+    day.classList.remove('fold');
+    chips.forEach(c=>{const f=n>=HIST_MAX;c.classList.toggle('fold',f);if(f)hid++;n++});
+    if(!chips.length)n++;
+  });
+  setMore($('histMoreBtn'),$('hist'),histOpen,hid,'기록');
+}
+$('listMore').addEventListener('click',()=>{listOpen=!listOpen;foldList();if(!listOpen)$('listMore').scrollIntoView({block:'nearest'})});
+$('histMoreBtn').addEventListener('click',()=>{histOpen=!histOpen;foldHist();if(!histOpen)$('histMoreBtn').scrollIntoView({block:'nearest'})});
+function histDay(d,its){
+  const rev=its.slice().reverse();
+  const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
+  const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
+  const chip=h=>{const r=data.find(x=>x.name===h.name);
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))}</small></button>`;
+    const u=undated.find(x=>x.name===h.name);
+    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')}</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
+  return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
+    +(add.length?`<div class="hchips">${add.map(chip).join('')}</div>`:'')
+    +(chg.length?`<details class="hchgs"><summary>변경 ${chg.length}건 보기</summary>${chg.map(c=>`<p class="hchg"><b>${esc(c.name)}</b> · ${esc(c.note||'일정 변경')}</p>`).join('')}</details>`:'')
+    +'</div>';
+}
+function renderHist(){
+  const by={};history.forEach(h=>{if(h&&typeof h.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date)&&h.name)(by[h.date]=by[h.date]||[]).push(h)});
+  const days=Object.keys(by).sort().reverse();
+  $('histBox').hidden=!days.length;
+  $('hist').innerHTML=days.map(d=>histDay(d,by[d])).join('');
+  foldHist();
+}
+function goDate(ds,nm){
+  const fid=()=>{const r=nm&&data.find(x=>x.name===nm);if(r)return document.getElementById((isPast(r,kstNow())?'p-':'d-')+ds);return document.getElementById('d-'+ds)||document.getElementById('p-'+ds)};
+  let t=fid();
+  if(!t&&fOn()){clearF();t=fid()}
+  if(!t)return;
+  if(t.closest('#panPast')){setTab('past',false);if(t.hidden){pastOpen=true;foldPast()}}else if(t.closest('#panUp'))setTab('up',false);
+  const pb=t.closest('details');if(pb)pb.open=true;
+  if(t.classList.contains('fold')&&!listOpen){listOpen=true;foldList()}
+  t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
+}
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){setTab('ud');const it=[...$('ud').querySelectorAll('.item')].find(x=>x.dataset.nm===b.dataset.nm);if(it){if(it.hidden){udOpen=true;foldUd()}it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});it.classList.add('flash');setTimeout(()=>it.classList.remove('flash'),1600)}else $('tabUd').scrollIntoView();return}goDate(b.dataset.d,b.dataset.nm)});
+const PAST_MAX=20;let pastOpen=false;
+function renderPast(now){
+  const all=data.filter(r=>isPast(r,now)),past=all.filter(match);
+  $('pastN').textContent=past.length?String(past.length):'';
+  if(!past.length){$('past').innerHTML=`<p class="empty-msg">${all.length?'고른 조건에 맞는 지난 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'아직 지난 데뷔가 없어요.'}</p>`;$('pastMore').hidden=true;return}
+  const rows=past.slice().sort((a,b)=>(b.date+(b.time||'99')).localeCompare(a.date+(a.time||'99')));
+  const bm={};rows.forEach(r=>{const k=r.date.slice(0,7);(bm[k]=bm[k]||[]).push(r)});
+  $('past').innerHTML=Object.keys(bm).sort().reverse().map(k=>{const [y,m]=k.split('-');const bd={};bm[k].forEach(r=>(bd[r.date]=bd[r.date]||[]).push(r));
+    return `<h3 class="mon">${y}년 ${Number(m)}월</h3>`+Object.keys(bd).sort().reverse().map(d=>`<h4 class="date" id="p-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${bd[d].length}명</small></h4>${bd[d].map(item).join('')}`).join('')}).join('');
+  foldPast();
+}
+function foldPast(){
+  const kids=[...$('past').children];let n=0,cut=false,hid=0;
+  kids.forEach(el=>{if(el.classList.contains('date')&&n>=PAST_MAX)cut=true;if(el.classList.contains('item'))n++;if(el.classList.contains('mon'))return;const h=cut&&!pastOpen;el.hidden=h;if(h&&el.classList.contains('item'))hid++});
+  kids.forEach((el,i)=>{if(el.classList.contains('mon')){let j=i+1,any=false;while(j<kids.length&&!kids[j].classList.contains('mon')){if(!kids[j].hidden)any=true;j++}el.hidden=!any}});
+  const tot=$('past').querySelectorAll('.item').length,b=$('pastMore');
+  if(tot<=PAST_MAX){b.hidden=true;return}
+  b.hidden=false;b.setAttribute('aria-expanded',String(pastOpen));b.textContent=pastOpen?'접기':`더보기 · ${hid}명 더`;
+}
+$('pastMore').addEventListener('click',()=>{pastOpen=!pastOpen;foldPast();if(!pastOpen)$('tabPast').scrollIntoView({block:'nearest'})});
+const UD_MAX=12;let udOpen=false;
+const udKey=u=>{const w=String(u.when||'');const m=w.match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=w.match(/(\d{4})년/);return y?y[1]+'99':'999999'};
+const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}년 (달 미정)`:`${k.slice(0,4)}년 ${Number(k.slice(4))}월`;
+function renderUd(ud){
+  $('udN').textContent=ud.length?String(ud.length):'';
+  if(!ud.length){$('ud').innerHTML=`<p class="empty-msg">${undated.length?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
+  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,u.when||'미정','tbd',` data-nm="${esc(u.name)}"`)}).join('');
+  foldUd();
+}
+function foldUd(){
+  const kids=[...$('ud').children];let n=0,hid=0;
+  kids.forEach(el=>{if(el.classList.contains('item')){n++;const h=n>UD_MAX&&!udOpen;el.hidden=h;if(h)hid++}});
+  kids.forEach((el,i)=>{if(el.classList.contains('mon')){let j=i+1,any=false;while(j<kids.length&&!kids[j].classList.contains('mon')){if(!kids[j].hidden)any=true;j++}el.hidden=!any}});
+  const b=$('udMore');if(n<=UD_MAX){b.hidden=true;return}
+  b.hidden=false;b.setAttribute('aria-expanded',String(udOpen));b.textContent=udOpen?'접기':`더보기 · ${hid}명 더`;
+}
+$('udMore').addEventListener('click',()=>{udOpen=!udOpen;foldUd();if(!udOpen)$('tabUd').scrollIntoView({block:'nearest'})});
+const TABS={up:['tabUp','panUp'],ud:['tabUd','panUd'],past:['tabPast','panPast']};
+const HASH={past:'#past',ud:'#undated',up:''};const fromHash=()=>location.hash==='#past'?'past':location.hash==='#undated'?'ud':'up';
+function setTab(k,focus,noHash){
+  Object.entries(TABS).forEach(([n,[t,p]])=>{const on=n===k;$(t).setAttribute('aria-selected',String(on));$(t).tabIndex=on?0:-1;$(p).hidden=!on});
+  document.body.dataset.tab=k;
+  if(focus)$(TABS[k][0]).focus();
+  if(!noHash){const h=HASH[k];if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h)}
+}
+$('tabUp').addEventListener('click',()=>setTab('up'));
+$('tabPast').addEventListener('click',()=>setTab('past'));
+$('tabUd').addEventListener('click',()=>setTab('ud'));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','ud','past'];const cur=ks.findIndex(k=>$(TABS[k][0]).getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(cur+1)%3;else if(e.key==='ArrowLeft')n=(cur+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
+window.addEventListener('hashchange',()=>setTab(fromHash(),false,true));
+setTab(fromHash(),false,true);
+function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
+
+$('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
+$('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
+const syncF=()=>{document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
+const clearF=()=>{fP.clear();fK.clear();qStr='';$('q').value='';syncF()};
+let qT=0;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{qStr=norm($('q').value);listOpen=false;renderAll()},150)});
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
+$('fClear').addEventListener('click',()=>{clearF();const f=document.querySelector('.fb');if(f)f.focus()});
+$('grid').addEventListener('click',e=>{
+  if(e.target.closest('#pwkBtn')){calWeeksOpen=!calWeeksOpen;renderCal(kstNow());const nb=$('pwkBtn');if(nb)nb.focus();return}
+  const b=e.target.closest('button.day');if(!b)return;
+  goDate(b.dataset.d);
+});
+
+async function load(){
+  try{
+    const r=await fetch('debuts.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    data=(j.debuts||[]).filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
+    postponed=j.postponed||[];
+    undated=Array.isArray(j.undated)?j.undated:[]; {const uk=u=>{const m=String(u.when||'').match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=String(u.when||'').match(/(\d{4})년/);return y?y[1]+'99':'999999'};undated=undated.map((u,i)=>[uk(u),i,u]).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]).map(x=>x[2]);}
+    history=Array.isArray(j.history)?j.history:[];
+    if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
+    if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
+    renderAll();
+  }catch(e){
+    $('list').innerHTML='<p class="empty-msg">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
+    $('next').textContent='일정을 불러오지 못했어요';
+  }
+}
+load();
+setInterval(()=>{if(data.length)renderAll()},60000);
+}
+</script>
+</body>
+</html>
