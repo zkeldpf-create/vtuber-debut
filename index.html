@@ -101,6 +101,11 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .hchip.gone{opacity:.6;cursor:default}
 .hchg{margin:0 0 6px;font-size:14px}
 .hchg b{font-weight:800}
+#list:not(.open) .fold,#hist:not(.open) .fold{display:none}
+.morebtn{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border-radius:14px;border:2px dashed var(--line);background:transparent;color:var(--pinkd);font:800 15px "Gothic A1",sans-serif;cursor:pointer}
+.morebtn:hover{background:var(--card)}
+.morebtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.morebtn[hidden]{display:none}
 .hist details{margin-top:8px}
 footer{background:light-dark(#2a1630,#0f0913);color:#f6e4ef;font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
@@ -166,6 +171,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button id="fOk" aria-pressed="false">확인된 일정만</button>
 </div>
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
+<button type="button" class="morebtn" id="listMore" aria-controls="list" aria-expanded="false" hidden></button>
 <details id="pastBox"><summary>이미 지난 데뷔 <span id="pastN"></span></summary><div id="past"></div></details>
 <details id="udBox" open><summary>날짜 미정 (달만 공지) <span id="udN"></span></summary><div id="ud"></div></details>
 <details id="ppBox"><summary>데뷔 연기</summary><div id="pp"></div></details>
@@ -174,7 +180,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <h2>추가 기록</h2>
 <p class="lead">캘린더에 새로 들어온 버튜버를 들어온 날짜별로 모았어요. 이름을 누르면 데뷔 날짜로 이동해요.</p>
 <div id="hist"></div>
-<details id="histOld" hidden><summary>이전 기록 더 보기</summary><div id="histMore"></div></details>
+<button type="button" class="morebtn" id="histMoreBtn" aria-controls="hist" aria-expanded="false" hidden></button>
 </section>
 </div>
 </main>
@@ -263,6 +269,7 @@ function groupHtml(rows){
 function renderList(now){
   let up=upcoming(now);if(onlyOk)up=up.filter(isOk);
   $('list').innerHTML=up.length?groupHtml(up):'<p class="empty-msg">조건에 맞는 일정이 없어요.</p>';
+  foldList();
   const past=data.filter(r=>r.date<now.date);
   $('pastN').textContent=past.length?`(${past.length}명)`:'';
   $('pastBox').hidden=!past.length;
@@ -276,7 +283,31 @@ function renderList(now){
 
 
 let history=[];
-const HIST_SHOW=7;
+const LIST_MAX=12,HIST_MAX=20;
+let listOpen=false,histOpen=false;
+function setMore(btn,box,open,n,unit){
+  box.classList.toggle('open',open);
+  btn.hidden=!n;btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'접기':`더보기 (${unit} ${n}${unit==='기록'?'개':'명'} 더)`;
+}
+function foldList(){
+  let shown=0,fold=false,hid=0;
+  [...$('list').children].forEach(el=>{
+    if(el.matches('h3.date')){if(shown>=LIST_MAX)fold=true}
+    else if(el.matches('.item')){if(fold)hid++;else shown++}
+    el.classList.toggle('fold',fold);
+  });
+  setMore($('listMore'),$('list'),listOpen,hid,'일정');
+}
+function foldHist(){
+  let n=0,hid=0;
+  $('hist').querySelectorAll('.hchg,.hchip').forEach(el=>{const f=n>=HIST_MAX;el.classList.toggle('fold',f);if(f)hid++;n++});
+  $('hist').querySelectorAll('.hgrp').forEach(g=>g.classList.toggle('fold',!g.querySelector('.hchip:not(.fold)')));
+  $('hist').querySelectorAll('.hday').forEach(d=>d.classList.toggle('fold',!d.querySelector('.hchg:not(.fold),.hchip:not(.fold)')));
+  setMore($('histMoreBtn'),$('hist'),histOpen,hid,'기록');
+}
+$('listMore').addEventListener('click',()=>{listOpen=!listOpen;foldList();if(!listOpen)$('listMore').scrollIntoView({block:'nearest'})});
+$('histMoreBtn').addEventListener('click',()=>{histOpen=!histOpen;foldHist();if(!histOpen)$('histMoreBtn').scrollIntoView({block:'nearest'})});
 function histDay(d,its){
   const rev=its.slice().reverse();
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
@@ -297,15 +328,15 @@ function renderHist(){
   const by={};history.forEach(h=>{if(h&&typeof h.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date)&&h.name)(by[h.date]=by[h.date]||[]).push(h)});
   const days=Object.keys(by).sort().reverse();
   $('histBox').hidden=!days.length;
-  $('hist').innerHTML=days.slice(0,HIST_SHOW).map(d=>histDay(d,by[d])).join('');
-  $('histOld').hidden=days.length<=HIST_SHOW;
-  $('histMore').innerHTML=days.slice(HIST_SHOW).map(d=>histDay(d,by[d])).join('');
+  $('hist').innerHTML=days.map(d=>histDay(d,by[d])).join('');
+  foldHist();
 }
 function goDate(ds){
   let t=document.getElementById('d-'+ds);
   if(!t&&onlyOk){setF(false);t=document.getElementById('d-'+ds)}
   if(!t)return;
   const pb=t.closest('details');if(pb)pb.open=true;
+  if(t.classList.contains('fold')&&!listOpen){listOpen=true;foldList()}
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
@@ -320,11 +351,7 @@ $('fAll').addEventListener('click',()=>setF(false));
 $('fOk').addEventListener('click',()=>setF(true));
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('button.day');if(!b)return;
-  const h=document.getElementById('d-'+b.dataset.d);
-  if(!h){$('pastBox').open=true}
-  const t=document.getElementById('d-'+b.dataset.d);
-  if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-    let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}}
+  goDate(b.dataset.d);
 });
 
 async function load(){
