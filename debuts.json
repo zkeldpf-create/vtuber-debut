@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:17:00+09:00",
+  "updated": "2026-12-27T22:20:00+09:00",
   "debuts": [
     {"name": "세르 (TR:NYX)", "date": "2026-12-27", "time": "16:15", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 릴레이 데뷔 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Serr_TRINYX/status/2134952020515889417", "channels": {"chzzk": "https://chzzk.naver.com/beb916024c201ee511efbfca3dd722a1"}},
     {"name": "엑시 (ExxY.)", "date": "2026-12-27", "time": "16:30", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/exxymwah/status/2136761862389973193", "channels": {"chzzk": "https://chzzk.naver.com/85d33cbe61e3a231489a2c6b1f8c5df5"}},
@@ -61,7 +61,8 @@
   "undated": [
     {"name": "404 에라", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "팀 LUNEA 소속 · 날짜 미발표", "source": "https://x.com/notfound_404era/status/2137009008355770488", "channels": {"chzzk": "https://chzzk.naver.com/32ed423279e38162a01c1f043fc7667a"}},
     {"name": "뮤리꽁", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글 · 날짜·플랫폼 미발표 · 플랫폼은 본인 프로필의 치지직 링크 기준", "source": "https://x.com/myuli_kkong/status/2135269497020055777", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
-    {"name": "아리스가와 린네", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/14): 2027년 2월 중 데뷔 확정 · 날짜 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/ArisugawaRinne/status/2132381919971258800", "channels": {"chzzk": "https://chzzk.naver.com/f6e83df3cd1a5d985aaa0722308e5ba3"}}
+    {"name": "아리스가와 린네", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/14): 2027년 2월 중 데뷔 확정 · 날짜 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/ArisugawaRinne/status/2132381919971258800", "channels": {"chzzk": "https://chzzk.naver.com/f6e83df3cd1a5d985aaa0722308e5ba3"}},
+    {"name": "민또먀", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": null, "note": "본인 글(12/26): \"다가오는 2월, 치지직에서 만나요\" · 프로필에 \"27년 2월 데뷔 예정\" · 날짜·시간 미발표", "source": "https://x.com/min_ttomya/status/2136673357303329090"}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -180,6 +181,7 @@
   {"date": "2026-12-27", "name": "아리스가와 린네", "kind": "changed", "note": "치지직 채널 링크(캘린더 운영자 확인)와 본인 연기 공지 추가"},
   {"date": "2026-12-27", "name": "아리스가와 린네", "kind": "changed", "note": "본인 글로 2027년 2월 데뷔 확인, 날짜 미정 칸으로 옮김"},
   {"date": "2026-12-27", "name": "아리스가와 린네", "kind": "changed", "note": "데뷔 종류를 신규 데뷔로 적음 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "뮤리꽁", "kind": "changed", "note": "데뷔 종류를 신규 데뷔로 적음 (캘린더 운영자 확인)"}
+  {"date": "2026-12-27", "name": "뮤리꽁", "kind": "changed", "note": "데뷔 종류를 신규 데뷔로 적음 (캘린더 운영자 확인)"},
+  {"date": "2026-12-27", "name": "민또먀", "kind": "added", "note": "캘린더 운영자가 알려 준 계정, 본인 글로 2027년 2월 치지직 데뷔 확인"}
   ]
 }
