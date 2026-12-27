@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:55:00+09:00",
+  "updated": "2026-12-27T23:50:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -9,7 +9,6 @@
     {"name": "히야 YDIO", "date": "2026-12-27", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Hiya_official_/status/2132103058171814093", "channels": {"chzzk": "https://chzzk.naver.com/9ce9211a1ef2d86f98798ce475fb7acb"}},
     {"name": "네무 하무", "date": "2026-12-28", "time": "10:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/nemuhamu1004/status/2136329354955391292", "channels": {"chzzk": "https://chzzk.naver.com/a4c0208776388e1122482cfb8ccc1155"}},
     {"name": "쿠라미 로아", "date": "2026-12-28", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Kulami_loa/status/2132103830037012570", "channels": {"chzzk": "https://chzzk.naver.com/01bf8965d4a3a193b9cbaa2eedbf49fa"}},
-    {"name": "키오에아", "date": "2026-12-28", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 X 프로필: \"치지직에서 방송하는 버츄얼, 12월 28일에 환생\" · 12/27 글에 데뷔 하루를 앞두고 모델을 바꾼다고 함 · 시간 미발표 · 종류는 캘린더 운영자 확인", "source": "https://x.com/_Kioea/status/2137013684547518799", "channels": {"chzzk": "https://chzzk.naver.com/01349f4496556d795623e234dfe02228"}},
     {"name": "용 비단", "date": "2026-12-29", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "소속사(라이브루리) 공지", "source": "https://x.com/LiveRuli_Ofcl/status/2135691901399654602", "channels": {"chzzk": "https://chzzk.naver.com/f342529ab6aa7ee843cd4de1fdd5c84e"}},
     {"name": "아르네시아 루", "date": "2026-12-30", "time": "12:30", "status": "partial", "platforms": ["chzzk"], "debut_kind": "new", "note": "날짜는 본인 공지, 시간은 리스트", "source": "https://x.com/arnesia_lu/status/2134530282976068016", "channels": {"chzzk": "https://chzzk.naver.com/10ef4fda7724506abcf20e3aac8e1ff6"}},
     {"name": "나냐코", "date": "2026-12-31", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 시간 미발표 · 플랫폼은 본인 프로필 기준(치지직)", "source": "https://x.com/nanyako0101/status/2125451385965851000"},
@@ -67,6 +66,7 @@
     {"name": "키사라기 인 치", "date": "2027-05-05", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)", "source": "https://x.com/in_chi_chi/status/2135056417531027880", "channels": {"chzzk": "https://chzzk.naver.com/3b86e7c22636383d47923dd9a9569767"}}
   ],
   "postponed": [
+    {"name": "키오에아", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "12/28 데뷔 예정이었으나 연기, 새 일시는 미정 (캘린더 운영자 확인) · 종류는 캘린더 운영자 확인", "source": "https://x.com/_Kioea/status/2137013684547518799", "channels": {"chzzk": "https://chzzk.naver.com/01349f4496556d795623e234dfe02228"}}
   ],
   "undated": [
     {"name": "404 에라", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "팀 LUNEA 소속 · 날짜 미발표", "source": "https://x.com/notfound_404era/status/2137009008355770488", "channels": {"chzzk": "https://chzzk.naver.com/32ed423279e38162a01c1f043fc7667a"}},
@@ -240,6 +240,7 @@
   {"date": "2026-12-27", "name": "시라하 요", "kind": "added", "note": "방문자 제보, 본인 공지로 확인"},
   {"date": "2026-12-27", "name": "갈미숙", "kind": "added", "note": "리포스트 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
   {"date": "2026-12-27", "name": "베니 리리스", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-27", "name": "코모리 히나오", "kind": "changed", "note": "본인 데뷔 공지 글 링크 추가 (12/7 글 \"270130\")"}
+  {"date": "2026-12-27", "name": "코모리 히나오", "kind": "changed", "note": "본인 데뷔 공지 글 링크 추가 (12/7 글 \"270130\")"},
+  {"date": "2026-12-27", "name": "키오에아", "kind": "changed", "note": "데뷔 연기, 새 일시 미정 (캘린더 운영자 확인)"}
   ]
 }

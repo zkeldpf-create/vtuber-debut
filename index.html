@@ -314,8 +314,8 @@ $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
 
 function renderStats(now){
   const up=upcoming(now);
-  $('sTotal').textContent=(up.length+undated.length)+'명';
-  $('sOk').textContent=(up.filter(isOk).length+undated.filter(u=>okSrc(u&&u.source)).length)+'명';
+  $('sTotal').textContent=(up.length+undated.length+postponed.length)+'명';
+  $('sOk').textContent=(up.filter(isOk).length+undated.filter(u=>okSrc(u&&u.source)).length+postponed.filter(u=>okSrc(u&&u.source)).length)+'명';
   const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
   $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
 }
@@ -374,9 +374,10 @@ function renderList(now){
   $('fClear').hidden=!fOn();
   foldList();
   renderPast(now);
-  renderUd(ud);
-  $('ppWrap').hidden=!postponed.length;
-  $('pp').innerHTML=postponed.map(p=>row(p,'연기','tbd')).join('');
+  const pp=postponed.filter(match);
+  renderUd(ud,pp.length);
+  $('ppWrap').hidden=!pp.length;
+  $('pp').innerHTML=pp.map(p=>row(p,'연기','tbd',` data-nm="${esc(p.name)}"`)).join('');
 }
 
 
@@ -416,8 +417,8 @@ function histDay(d,its){
   const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(x=>x.name===h.name);
     if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))}</small></button>`;
-    const u=undated.find(x=>x.name===h.name);
-    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||'날짜 미정')}</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
+    const u=undated.find(x=>x.name===h.name)||postponed.find(x=>x.name===h.name);
+    return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||(undated.includes(u)?'날짜 미정':'데뷔 연기'))}</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
     +(add.length?`<div class="hchips">${add.map(chip).join('')}</div>`:'')
     +(chg.length?`<details class="hchgs"><summary>변경 ${chg.length}건 보기</summary>${chg.map(c=>`<p class="hchg"><b>${esc(c.name)}</b> · ${esc(c.note||'일정 변경')}</p>`).join('')}</details>`:'')
@@ -441,7 +442,7 @@ function goDate(ds,nm){
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
-$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){setTab('ud');const it=[...$('ud').querySelectorAll('.item')].find(x=>x.dataset.nm===b.dataset.nm);if(it){if(it.hidden){udOpen=true;foldUd()}it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});it.classList.add('flash');setTimeout(()=>it.classList.remove('flash'),1600)}else $('tabUd').scrollIntoView();return}goDate(b.dataset.d,b.dataset.nm)});
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm)||postponed.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){setTab('ud');const it=[...$('ud').querySelectorAll('.item'),...$('pp').querySelectorAll('.item')].find(x=>x.dataset.nm===b.dataset.nm);if(it){if(it.hidden){udOpen=true;foldUd()}it.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});it.classList.add('flash');setTimeout(()=>it.classList.remove('flash'),1600)}else $('tabUd').scrollIntoView();return}goDate(b.dataset.d,b.dataset.nm)});
 const PAST_MAX=20;let pastOpen=false;
 function renderPast(now){
   const all=data.filter(r=>isPast(r,now)),past=all.filter(match);
@@ -466,9 +467,9 @@ const UD_MAX=12;let udOpen=false;
 const udKey=u=>{const w=String(u.when||'');const m=w.match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=w.match(/(\d{4})년/);return y?y[1]+'99':'999999'};
 const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}년 (달 미정)`:`${k.slice(0,4)}년 ${Number(k.slice(4))}월`;
 const udShort=w=>{let s=String(w||'').replace(/\d{4}년\s*/g,'').trim();const m=s.match(/^(\d{1,2})월\s*(.*)$/);if(m&&!/~/.test(s))s=m[2];s=s.replace(/^\((.*)\)$/,'$1').replace(/^시기\s*미정$/,'').trim();return s||'미정'};
-function renderUd(ud){
-  $('udN').textContent=ud.length?String(ud.length):'';
-  if(!ud.length){$('ud').innerHTML=`<p class="empty-msg">${undated.length?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
+function renderUd(ud,ppn=0){
+  $('udN').textContent=(ud.length+ppn)?String(ud.length+ppn):'';
+  if(!ud.length){$('ud').innerHTML=ppn?'':`<p class="empty-msg">${(undated.length||postponed.length)?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
   let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,udShort(u.when),'tbd',` data-nm="${esc(u.name)}"`)}).join('');
   foldUd();
 }
@@ -503,7 +504,7 @@ const syncF=()=>{document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttri
 const clearF=()=>{fP.clear();fK.clear();const hadQ=!!qStr;qStr='';$('q').value='';syncF();if(hadQ)qAuto()};
 let qT=0,qPrev=null;
 const curTab=()=>document.body.dataset.tab||'up';
-const tabHits=()=>({up:$('list').querySelectorAll('.item').length,ud:$('ud').querySelectorAll('.item').length,past:$('past').querySelectorAll('.item').length});
+const tabHits=()=>({up:$('list').querySelectorAll('.item').length,ud:$('ud').querySelectorAll('.item').length+$('pp').querySelectorAll('.item').length,past:$('past').querySelectorAll('.item').length});
 function qAuto(){
   if(!qStr){if(qPrev){const p=qPrev;qPrev=null;setTab(p)}return}
   const h=tabHits(),c=curTab();
