@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:45:00+09:00",
+  "updated": "2026-12-27T23:00:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -71,7 +71,7 @@
     {"name": "아리스가와 린네", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/14): 2027년 2월 중 데뷔 확정 · 날짜 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/ArisugawaRinne/status/2132381919971258800", "channels": {"chzzk": "https://chzzk.naver.com/f6e83df3cd1a5d985aaa0722308e5ba3"}},
     {"name": "민또먀", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/26): \"다가오는 2월, 치지직에서 만나요\" · 프로필에 \"27년 2월 데뷔 예정\" · 날짜·시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/min_ttomya/status/2136673357303329090", "channels": {"chzzk": "https://chzzk.naver.com/17b74e4251880287276090abe0d40993"}},
     {"name": "호디에", "when": "2027년 1월", "platforms": ["chzzk"], "debut_kind": "new", "note": "호타루 프로젝트 레버리 소속 · 본인 글(12/27): \"27년 1월 데뷔 예정\", #신인버튜버 · 날짜 미발표", "source": "https://x.com/Hodie_Hotaru/status/2137152660675424317", "channels": {"chzzk": "https://chzzk.naver.com/ebf2fbd00daa85ce99a590b3487a33e8"}},
-    {"name": "스즈네 코무기", "when": "2027년 1월", "platforms": ["youtube"], "debut_kind": "new", "note": "본인 글(12/23 데뷔 PV \"Debut ┊ 2027.01 YouTube\", 12/20 \"1월 데뷔 예정\") · 날짜 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/SuzuneKomugi/status/2135676817516474666"},
+    {"name": "스즈네 코무기", "when": "2027년 1월", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "본인 글(12/23 데뷔 PV \"Debut ┊ 2027.01 YouTube\", 12/20 \"1월 데뷔 예정\") · 12/20 글: 데뷔 방송은 유튜브·치지직 동시 송출 예정 · 날짜 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/SuzuneKomugi/status/2135676817516474666"},
     {"name": "우사나네 유이", "when": "2027년 1월 (예상)", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/19 \"아직 정확히 공지한 적은 없지만 1월 예상\", 12/14 \"치지직에서 데뷔 예정\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/Usanane_Yui/status/2134201148454109607"},
     {"name": "메이비 아레", "when": "2026년 12월 말~2027년 1월 초", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(11/30 \"12월 말~1월 초 데뷔 예정\") · 12/22 글에 일정이 조금 늦어질 수도 있다고 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": null},
     {"name": "포모모", "when": "2027년 (시기 미정)", "platforms": [], "debut_kind": "new", "note": "본인 글(12/12): \"27년 데뷔 예정\" · 날짜·플랫폼 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/PPomomo_B/status/2131691369160900881"},
@@ -219,6 +219,7 @@
   {"date": "2026-12-27", "name": "뮤네", "kind": "added", "note": "@KRVtubefollower 리포스트를 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
   {"date": "2026-12-27", "name": "강소야", "kind": "added", "note": "@KRVtubefollower 리포스트를 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
   {"date": "2026-12-27", "name": "시노노메 미후유", "kind": "added", "note": "@KRVtubefollower 리포스트를 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
-  {"date": "2026-12-27", "name": "키오에아", "kind": "added", "note": "@KRVtubefollower 리포스트를 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"}
+  {"date": "2026-12-27", "name": "키오에아", "kind": "added", "note": "@KRVtubefollower 리포스트를 다시 훑어 본인 글로 데뷔 예정 확인, 날짜 미발표"},
+  {"date": "2026-12-27", "name": "스즈네 코무기", "kind": "changed", "note": "본인 글로 유튜브·치지직 동시 송출 확인"}
   ]
 }
