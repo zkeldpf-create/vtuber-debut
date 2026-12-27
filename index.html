@@ -88,7 +88,7 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
 .item .t{font:400 22px/1 Jua,sans-serif;text-align:center}
-.item .t.tbd{font:600 14px "Gothic A1",sans-serif;color:var(--soft)}
+.item .t.tbd{font:600 14px/1.3 "Gothic A1",sans-serif;color:var(--soft);word-break:keep-all}
 .item .nm{font-weight:800;font-size:17px}
 .item .src{font-size:13px;color:var(--soft)}
 .dk{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.2px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;line-height:1.5}
@@ -129,7 +129,7 @@ header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
 .tab:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
 .tabn{font:700 14px "Gothic A1",sans-serif}
 .mon{margin:20px 0 2px;font:400 24px/1.2 Jua,sans-serif;color:var(--ink)}
-body[data-tab=past] #histBox,body[data-tab=ud] #histBox{display:none}
+#ud [hidden],#past [hidden]{display:none}
 .tablead{margin:6px 0 0;font-size:14px;color:var(--soft)}
 @media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
 details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
@@ -465,10 +465,11 @@ $('pastMore').addEventListener('click',()=>{pastOpen=!pastOpen;foldPast();if(!pa
 const UD_MAX=12;let udOpen=false;
 const udKey=u=>{const w=String(u.when||'');const m=w.match(/(\d{4})년\s*(\d{1,2})월/);if(m)return m[1]+String(m[2]).padStart(2,'0');const y=w.match(/(\d{4})년/);return y?y[1]+'99':'999999'};
 const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}년 (달 미정)`:`${k.slice(0,4)}년 ${Number(k.slice(4))}월`;
+const udShort=w=>{let s=String(w||'').replace(/\d{4}년\s*/g,'').trim();const m=s.match(/^(\d{1,2})월\s*(.*)$/);if(m&&!/~/.test(s))s=m[2];s=s.replace(/^\((.*)\)$/,'$1').replace(/^시기\s*미정$/,'').trim();return s||'미정'};
 function renderUd(ud){
   $('udN').textContent=ud.length?String(ud.length):'';
   if(!ud.length){$('ud').innerHTML=`<p class="empty-msg">${undated.length?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
-  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,u.when||'미정','tbd',` data-nm="${esc(u.name)}"`)}).join('');
+  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,udShort(u.when),'tbd',` data-nm="${esc(u.name)}"`)}).join('');
   foldUd();
 }
 function foldUd(){
