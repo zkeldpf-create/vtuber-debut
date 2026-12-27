@@ -475,7 +475,7 @@ function setTab(k,focus,noHash){
   Object.entries(TABS).forEach(([n,[t,p]])=>{const on=n===k;$(t).setAttribute('aria-selected',String(on));$(t).tabIndex=on?0:-1;$(p).hidden=!on});
   document.body.dataset.tab=k;
   if(focus)$(TABS[k][0]).focus();
-  if(!noHash){const h=HASH[k];if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h)}
+  if(!noHash){const h=HASH[k];if(location.hash!==h)window.history.replaceState(null,'',location.pathname+location.search+h)}
 }
 $('tabUp').addEventListener('click',()=>setTab('up'));
 $('tabPast').addEventListener('click',()=>setTab('past'));
