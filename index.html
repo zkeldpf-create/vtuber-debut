@@ -252,8 +252,8 @@ const fP=new Set(),fK=new Set();
 const fOn=()=>fP.size>0||fK.size>0;
 const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind));
 const isOk=r=>r.status==='confirmed';
-const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&r.time&&r.time<now.time&&false);
-const upcoming=now=>data.filter(r=>r.date>=now.date);
+const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&!!r.time&&r.time<=now.time);
+const upcoming=now=>data.filter(r=>!isPast(r,now));
 
 $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
 
@@ -304,9 +304,9 @@ function item(r){
   const lk=links(r);
   return `<div class="item" data-date="${esc(r.date)}"><div class="t ${r.time?'':'tbd'}">${esc(r.time||'미정')}</div><div><div class="nm">${esc(r.name)}${pfFull(r)}${dkTag(r)}<span class="badge ${esc(r.status)}">${esc(LABEL[r.status]||'확인 전')}</span></div><div class="src">${esc(r.note||'')}${lk}</div></div></div>`;
 }
-function groupHtml(rows){
+function groupHtml(rows,pre){pre=pre||'d-';
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
-  return Object.keys(by).sort().map(d=>`<h3 class="date" id="d-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
+  return Object.keys(by).sort().map(d=>`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match);
@@ -314,10 +314,10 @@ function renderList(now){
   $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+ud.length}명</b>${ud.length?` (날짜 미정 ${ud.length}명 포함)`:''}`:`전체 <b>${up.length+ud.length}명</b> 보는 중`;
   $('fClear').hidden=!fOn();
   foldList();
-  const past=data.filter(r=>r.date<now.date&&match(r));
+  const past=data.filter(r=>isPast(r,now)&&match(r));
   $('pastN').textContent=past.length?`(${past.length}명)`:'';
   $('pastBox').hidden=!past.length;
-  $('past').innerHTML=groupHtml(past.slice().reverse());
+  $('past').innerHTML=groupHtml(past.slice().reverse(),'p-');
   $('udBox').hidden=!ud.length;
   $('udN').textContent=ud.length?`(${ud.length}명)`:'';
   $('ud').innerHTML=ud.map(u=>{const lk=links(u);return `<div class="item"><div class="t tbd">${esc(u.when||'미정')}</div><div><div class="nm">${esc(u.name)}${pfFull(u)}${dkTag(u)}</div><div class="src">${esc(u.note||'')}${lk}</div></div></div>`}).join('');
@@ -375,16 +375,17 @@ function renderHist(){
   $('hist').innerHTML=days.map(d=>histDay(d,by[d])).join('');
   foldHist();
 }
-function goDate(ds){
-  let t=document.getElementById('d-'+ds);
-  if(!t&&fOn()){clearF();t=document.getElementById('d-'+ds)}
+function goDate(ds,nm){
+  const fid=()=>{const r=nm&&data.find(x=>x.name===nm);if(r)return document.getElementById((isPast(r,kstNow())?'p-':'d-')+ds);return document.getElementById('d-'+ds)||document.getElementById('p-'+ds)};
+  let t=fid();
+  if(!t&&fOn()){clearF();t=fid()}
   if(!t)return;
   const pb=t.closest('details');if(pb)pb.open=true;
   if(t.classList.contains('fold')&&!listOpen){listOpen=true;foldList()}
   t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   let n=t.nextElementSibling;while(n&&n.classList.contains('item')){const x=n;x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),1600);n=n.nextElementSibling}
 }
-$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d)});
+$('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip');if(!b)return;const rr=data.find(x=>x.name===b.dataset.nm)||undated.find(x=>x.name===b.dataset.nm);if(rr&&!match(rr))clearF();if(b.dataset.ud){const u=$('udBox');u.open=true;u.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}goDate(b.dataset.d,b.dataset.nm)});
 function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
