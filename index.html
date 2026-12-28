@@ -109,6 +109,9 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .xemb{margin:6px 0 4px;max-width:550px}
 .xemb[hidden]{display:none}
 .xemb .twitter-tweet{margin:0!important}
+.item:has(.xemb:not([hidden])){align-items:start}
+.item:has(.xemb:not([hidden])) .t{padding-top:6px}
+@media(max-width:600px){.xemb{margin-left:-74px}}
 .xmsg{font-size:13px;color:var(--soft);margin:4px 0}
 .empty-msg{color:var(--soft);padding:20px 0}
 .thmrow,header .wrap.thmrow{display:block;position:absolute;top:12px;right:max(16px,env(safe-area-inset-right,0px));left:auto;margin:0;max-width:none;width:auto;z-index:2}
