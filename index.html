@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>버튜버 데뷔 캘린더</title>
 <meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 날짜를 누르면 그날 데뷔하는 버튜버 목록으로 이동하고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="버튜버 데뷔 캘린더">
+<meta property="og:title" content="버튜버 데뷔 캘린더">
+<meta property="og:description" content="데뷔 예정 버튜버의 첫 방송 일정을 한국 시간으로 한눈에 모아 봐요.">
+<meta property="og:url" content="https://vtdb.co.kr/">
+<meta property="og:image" content="https://vtdb.co.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="버튜버 데뷔 캘린더, vtdb.co.kr">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="버튜버 데뷔 캘린더">
+<meta name="twitter:description" content="데뷔 예정 버튜버의 첫 방송 일정을 한국 시간으로 한눈에 모아 봐요.">
+<meta name="twitter:image" content="https://vtdb.co.kr/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
@@ -99,6 +113,9 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .badge.confirmed{background:light-dark(#eeeaed,#302d35);color:var(--ink)}
 .badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
 .badge.unconfirmed{border:1px dotted var(--soft);color:var(--soft);padding:0 7px}
+.badge.passed{border:1px solid var(--soft);color:var(--soft);padding:0 7px}
+.date.today-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:light-dark(#f3e9ee,#2c2430);border-left:4px solid var(--pinkd)}
+.date.today-h small{margin-left:0}
 .item.flash{outline:3px solid var(--pink)}
 .lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
 .lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
@@ -319,7 +336,7 @@ const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
 const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
 const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
 const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
-const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}</div>${links(r)}${noteHtml(r)}</div></div>`;
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">시작 1시간 지남</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
 const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
 const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
 const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
@@ -333,7 +350,11 @@ let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,''
 
 const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
 const isOk=r=>r.status==='confirmed';
-const isPast=(r,now)=>r.date<now.date||(r.date===now.date&&!!r.time&&r.time<=now.time);
+/* 지난 데뷔 = 날짜가 지난 것만. 오늘 데뷔는 자정(한국 시간)까지 데뷔 예정 맨 위 "오늘 데뷔"에 남음 */
+const isPast=(r,now)=>r.date<now.date;
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+/* 오늘 데뷔 중 시작 시각에서 1시간이 지난 것 (시간 미정은 표시 안 함) */
+const started=(r,now)=>r.date===now.date&&!!r.time&&/^\d{2}:\d{2}$/.test(r.time)&&mins(r.time)+60<=mins(now.time);
 const upcoming=now=>data.filter(r=>!isPast(r,now));
 
 $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
@@ -392,7 +413,8 @@ function item(r){
 }
 function groupHtml(rows,pre){pre=pre||'d-';
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
-  return Object.keys(by).sort().map(d=>`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
+  const td=kstNow().date;
+  return Object.keys(by).sort().map(d=>(d===td&&pre==='d-')?`<h3 class="date today-h" id="${pre}${esc(d)}">오늘 데뷔<small>${esc(fmtDate(d))} ${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`:`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
@@ -523,7 +545,7 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','u
 window.addEventListener('hashchange',()=>setTab(fromHash(),false,true));
 setTab(fromHash(),false,true);
 let lastSig='';
-const pastSig=now=>now.date+'|'+data.filter(r=>isPast(r,now)).length;
+const pastSig=now=>now.date+'|'+data.filter(r=>isPast(r,now)).length+'|'+data.filter(r=>started(r,now)).length;
 function renderAll(){const now=kstNow();lastSig=pastSig(now);renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
