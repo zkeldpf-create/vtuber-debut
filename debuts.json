@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T01:56:00+09:00",
+  "updated": "2026-12-29T06:21:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -65,6 +65,7 @@
     {"name": "두다지", "date": "2027-01-23", "time": "16:56", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Dudaji_1412/status/2134946608458658183", "channels": {"chzzk": "https://chzzk.naver.com/9f9a30461cf08d241d29767fc77b32a7"}},
     {"name": "시희", "date": "2027-01-23", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(10/20, 치지직 링크) · 본인 글에 \"재데뷔\" · 12/25 글에도 데뷔날 안내", "source": "https://x.com/loveshi_hee/status/2112530148927090708", "channels": {"chzzk": "https://chzzk.naver.com/0786a044e6c8eeda0119338e434a4de1"}},
     {"name": "리벨", "date": "2027-01-23", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Libelle_mermaid/status/2135291682862272563", "channels": {"chzzk": "https://chzzk.naver.com/2b794bddef5bf1fd8e69155121a0420f"}},
+    {"name": "메로로", "date": "2027-01-24", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/25 글 \"2027년 1월 24일 일요일 오전 11시 치지직 <메로로딩>에서 오리지널 메로로 2.0 공개\" · 본인 글의 #버튜버재데뷔 태그로 재데뷔", "source": "https://x.com/mellomero_/status/2136478540162052248"},
     {"name": "옹식", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/lllow0lll/status/2135333562459345129", "channels": {"chzzk": "https://chzzk.naver.com/32bd2a04ee4e0d020ca79dac53f09888"}},
     {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Lu_ina_/status/2125400211191480493"},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
@@ -289,6 +290,7 @@
   {"date": "2026-12-29", "name": "유묘린", "kind": "changed", "note": "플랫폼에 치지직 추가 (본인 글: 31일부터 동시 송출)"},
   {"date": "2026-12-29", "name": "쵸꾸미", "kind": "added", "note": "보내 주신 공지로 추가"},
   {"date": "2026-12-29", "name": "루안 클레어", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
-  {"date": "2026-12-29", "name": "쵸꾸미", "kind": "changed", "note": "데뷔 종류를 재데뷔로 바꿈 (캘린더 운영자 확인)"}
+  {"date": "2026-12-29", "name": "쵸꾸미", "kind": "changed", "note": "데뷔 종류를 재데뷔로 바꿈 (캘린더 운영자 확인)"},
+  {"date": "2026-12-29", "name": "메로로", "kind": "added", "note": "보내 주신 공지로 추가"}
   ]
 }
