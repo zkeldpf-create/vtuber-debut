@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>버튜버 데뷔 캘린더</title>
 <meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 날짜를 누르면 그날 데뷔하는 버튜버 목록으로 이동하고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="버튜버 데뷔 캘린더">
 <meta property="og:title" content="버튜버 데뷔 캘린더">
@@ -89,8 +90,10 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters .flab{align-self:center;min-width:52px;font-size:13px;font-weight:800;color:var(--soft)}
 .filters .fb{min-height:40px;padding:0 14px 0 12px;border-radius:20px;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.filters .fb .ck{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;font:900 11px/14px "Gothic A1",sans-serif;text-align:center;flex:none;box-sizing:border-box}
-.filters .fb[aria-pressed=true] .ck::before{content:"✓"}
+/* 체크 표시는 테두리 대신 글자(○/✓)로: 폰 브라우저가 어두운 화면에서 테두리 색을 바꿔도 글자색을 따라 보이게 */
+.filters .fb .ck{display:inline-block;width:18px;height:18px;font:700 17px/18px system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;flex:none;overflow:hidden}
+.filters .fb .ck::before{content:"○"}
+.filters .fb[aria-pressed=true] .ck::before{content:"✓";font-weight:900}
 .filters .fb.pfb{border-color:var(--pc)}
 .filters .fb.pfb[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--p-ink)}
 .filters .fb:focus-visible,.fclear:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -336,7 +339,7 @@ const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
 const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
 const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
 const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
-const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">시작 1시간 지남</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">데뷔 종료</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
 const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
 const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
 const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
