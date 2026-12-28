@@ -104,6 +104,12 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .lnk{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
 .lks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}
 .lks .lnk{white-space:nowrap}
+.xbtn{background:none;border:0;margin:0;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.xbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+.xemb{margin:6px 0 4px;max-width:550px}
+.xemb[hidden]{display:none}
+.xemb .twitter-tweet{margin:0!important}
+.xmsg{font-size:13px;color:var(--soft);margin:4px 0}
 .empty-msg{color:var(--soft);padding:20px 0}
 .thmrow,header .wrap.thmrow{display:block;position:absolute;top:12px;right:max(16px,env(safe-area-inset-right,0px));left:auto;margin:0;max-width:none;width:auto;z-index:2}
 header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
@@ -278,6 +284,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <li>일정은 바뀔 수 있으니 데뷔 당일에는 본인 X 공지를 확인해 주세요.</li>
 <li>틀린 정보를 고치거나 본인 정보를 빼고 싶으면 "데뷔 제보하기"로 알려 주세요.</li>
 <li id="footVisit" hidden>방문자 수만 세고, 이름이나 IP는 저장하지 않아요.</li>
+<li id="footX" hidden>"공지 보기"를 누를 때만 X에 연결해서 그 글을 불러와요.</li>
 </ul>
 </section>
 </div>
@@ -376,7 +383,8 @@ function monthsRange(now){
 
 const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u);
 const CH=[['chzzk','치지직',/^https:\/\/chzzk\.naver\.com\/[0-9a-f]{32}$/],['soop','SOOP',/^https:\/\/(www\.|ch\.)?sooplive\.(com|co\.kr)\/(station\/)?[A-Za-z0-9_]{2,40}$/],['youtube','유튜브',/^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})$/],['cime','씨미',/^https:\/\/ci\.me\/@[A-Za-z0-9._-]{1,40}$/]];
-const links=r=>{const a=[];if(okSrc(r.source))a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}return a.length?`<span class="lks">${a.join('')}</span>`:''};
+const XEMB=/^(www\.)?vtdb\.co\.kr$/.test(location.hostname);
+const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`);a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X에서 열기</a>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}return (a.length?`<span class="lks">${a.join('')}</span>`:'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
 function item(r){
   return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"`);
 }
@@ -394,6 +402,7 @@ function renderList(now){
   renderUd(ud,pp.length);
   $('ppWrap').hidden=!pp.length;
   $('pp').innerHTML=pp.map(p=>row(p,'연기','tbd',` data-nm="${esc(p.name)}"`)).join('');
+  restoreX();
 }
 
 
@@ -511,7 +520,9 @@ $('tabUd').addEventListener('click',()=>setTab('ud'));
 document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','ud','past'];const cur=ks.findIndex(k=>$(TABS[k][0]).getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(cur+1)%3;else if(e.key==='ArrowLeft')n=(cur+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
 window.addEventListener('hashchange',()=>setTab(fromHash(),false,true));
 setTab(fromHash(),false,true);
-function renderAll(){const now=kstNow();renderStats(now);renderCal(now);renderList(now);renderHist()}
+let lastSig='';
+const pastSig=now=>now.date+'|'+data.filter(r=>isPast(r,now)).length;
+function renderAll(){const now=kstNow();lastSig=pastSig(now);renderStats(now);renderCal(now);renderList(now);renderHist()}
 
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
 $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
@@ -555,7 +566,21 @@ async function load(){
   }
 }
 load();
-setInterval(()=>{if(data.length)renderAll()},60000);
+/* 1분마다: 지난 데뷔가 바뀌었을 때만 다시 그림(펼친 X 글이 닫히지 않게) */
+setInterval(()=>{if(data.length&&pastSig(kstNow())!==lastSig)renderAll()},60000);
+/* 공지 보기: vtdb.co.kr에서만. 누를 때 처음으로 X 공식 위젯(platform.x.com/widgets.js)을 불러와 그 자리에 글을 펼침 */
+let xP=null;const xCache=new Map();
+const loadX=()=>xP||(xP=new Promise((res,rej)=>{if(window.twttr&&window.twttr.widgets)return res(window.twttr);const sc=document.createElement('script');sc.src='https://platform.x.com/widgets.js';sc.async=true;sc.charset='utf-8';sc.onload=()=>{const t=window.twttr;if(t&&t.ready)t.ready(res);else{xP=null;rej()}};sc.onerror=()=>{xP=null;sc.remove();rej()};document.head.appendChild(sc)}));
+const xTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function fillX(box,src){box.dataset.st='loading';box.innerHTML='<p class="xmsg" role="status">공지를 불러오는 중이에요…</p>';
+ const fail=()=>{if(box.dataset.st!=='loading')return;box.dataset.st='fail';box.innerHTML=`<p class="xmsg" role="status">공지를 불러오지 못했어요. 글이 지워졌거나 X에 연결되지 않았을 수 있어요. <a class="lnk" href="${esc(src)}" target="_blank" rel="noopener noreferrer">X에서 열기</a></p>`};
+ const to=setTimeout(fail,15000);const id=(src.match(/\/status\/(\d+)$/)||[])[1];
+ loadX().then(t=>{const h=document.createElement('div');box.appendChild(h);return t.widgets.createTweet(id,h,{lang:'ko',dnt:true,conversation:'none',align:'left',theme:xTheme()})}).then(el=>{clearTimeout(to);if(box.dataset.st!=='loading')return;if(el){box.dataset.st='ok';const m=box.querySelector('.xmsg');if(m)m.remove()}else fail()}).catch(()=>{clearTimeout(to);fail()})}
+function restoreX(){for(const [src,box] of [...xCache]){const b=[...document.querySelectorAll('button.xbtn')].find(x=>x.dataset.src===src);const it=b&&b.closest('.item');const ph=it&&it.querySelector('.xemb');if(!ph){xCache.delete(src);continue}if(ph!==box)ph.replaceWith(box);box.hidden=false;b.setAttribute('aria-expanded','true');b.textContent='공지 접기'}}
+document.addEventListener('click',e=>{const b=e.target.closest('button.xbtn');if(!b)return;const it=b.closest('.item');const box=it&&it.querySelector('.xemb');if(!box)return;const src=b.dataset.src;
+ if(b.getAttribute('aria-expanded')==='true'){b.setAttribute('aria-expanded','false');b.textContent='공지 보기';box.hidden=true;xCache.delete(src);return}
+ b.setAttribute('aria-expanded','true');b.textContent='공지 접기';box.hidden=false;xCache.set(src,box);if(!box.dataset.st||box.dataset.st==='fail')fillX(box,src)});
+if(XEMB){const f=document.getElementById('footX');if(f)f.hidden=false}
 }
 
 /* 방문자 수: VISIT_API에 Cloudflare Worker 주소를 넣으면 vtdb.co.kr에서만 보임. 비어 있거나 연결이 안 되면 칸을 숨긴 채 둠. 이름·IP는 보내지 않음 */
