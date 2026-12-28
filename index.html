@@ -125,7 +125,7 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .lks .lnk{white-space:nowrap}
 .xbtn{background:none;border:0;margin:0;font:inherit;font-weight:600;cursor:pointer;text-align:left}
 .xbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
-.xemb{margin:6px 0 4px;max-width:550px}
+.xemb{display:flow-root;margin:6px 0 4px;max-width:550px}
 .xemb[hidden]{display:none}
 .xemb .twitter-tweet{margin:0!important}
 .item:has(.xemb:not([hidden])){align-items:start}
@@ -681,7 +681,9 @@ function openX(b,box){const src=b.dataset.src;b.setAttribute('aria-expanded','tr
 const xShut=new Set();let xIO=null;
 function autoX(now){if(xIO){xIO.disconnect();xIO=null}if(!XEMB||!('IntersectionObserver' in window))return;
  xIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;xIO.unobserve(e.target);const b=e.target.querySelector('button.xbtn'),box=e.target.querySelector('.xemb');if(b&&box&&b.getAttribute('aria-expanded')!=='true'&&!xShut.has(b.dataset.src)&&!xCache.has(b.dataset.src))openX(b,box)}),{rootMargin:'0px 0px 300px 0px'});
- document.querySelectorAll('#list .item').forEach(it=>{if(it.dataset.date===now.date)xIO.observe(it)})}
+ /* 공유 링크로 온 사람이 오늘 데뷔면 그 사람 것만 펼침(위쪽 글에 밀려나지 않게) */
+ let its=[...document.querySelectorAll('#list .item')].filter(it=>it.dataset.date===now.date),v='';try{v=new URLSearchParams(location.search).get('v')||''}catch(e){}
+ const me=its.filter(it=>v&&it.dataset.nm===v);if(me.length)its=me;its.forEach(it=>xIO.observe(it))}
 if(XEMB){const f=document.getElementById('footX');if(f)f.hidden=false}
 }
 
