@@ -132,6 +132,14 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .item:has(.xemb:not([hidden])) .t{padding-top:6px}
 @media(max-width:600px){.xemb{margin-left:-74px}}
 .xmsg{font-size:13px;color:var(--soft);margin:4px 0}
+.abtn{background:none;border:0;margin:0;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.item{position:relative}.item .nm{padding-right:38px}
+.star{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--soft);font:400 24px/44px system-ui,sans-serif;padding:0;text-align:center}
+.star::before{content:"☆"}.star[aria-pressed=true]{color:var(--pinkd)}.star[aria-pressed=true]::before{content:"★"}
+.star:focus-visible{outline-offset:-4px}
+.filters .fav .ck::before{content:"☆"}.filters .fav[aria-pressed=true] .ck::before{content:"★"}
+.calbox{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0;padding:4px 12px;border-radius:10px;background:var(--tint);font-size:15px}.calbox[hidden]{display:none}
+.shurl{width:100%;min-height:40px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px system-ui,sans-serif}
 .empty-msg{color:var(--soft);padding:20px 0}
 .thmrow,header .wrap.thmrow{display:block;position:absolute;top:12px;right:max(16px,env(safe-area-inset-right,0px));left:auto;margin:0;max-width:none;width:auto;z-index:2}
 header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
@@ -271,6 +279,10 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button type="button" class="fb" data-fk="redebut" aria-pressed="false"><span class="ck" aria-hidden="true"></span>재데뷔</button>
 <button type="button" class="fb" data-fk="platform_move" aria-pressed="false"><span class="ck" aria-hidden="true"></span>이적</button>
 </div>
+<div class="filters" role="group" aria-label="찜으로 거르기">
+<span class="flab" aria-hidden="true">찜</span>
+<button type="button" class="fb fav" id="favBtn" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span id="favTxt">찜한 버튜버만</span></button>
+</div>
 <div class="srch"><label for="q" class="sr">이름으로 찾기</label><input type="search" id="q" placeholder="이름으로 찾기" autocomplete="off" spellcheck="false"></div>
 <div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
 <div class="tabs" role="tablist" aria-label="목록 고르기">
@@ -306,6 +318,8 @@ footer p{margin:0 0 6px;max-width:80ch}
 <li>일정은 바뀔 수 있으니 데뷔 당일에는 본인 X 공지를 확인해 주세요.</li>
 <li>데뷔 방송은 시작 1시간 뒤에 자동으로 '데뷔 종료'로 바뀌어요. 방송이 아직 진행 중일 수도 있으니 채널에서 확인해 주세요.</li>
 <li>틀린 정보를 고치거나 본인 정보를 빼고 싶으면 "데뷔 제보하기"로 알려 주세요.</li>
+<li>이름 옆 ☆를 누르면 찜할 수 있어요. 찜은 로그인 없이 지금 쓰는 기기와 브라우저에만 저장돼요.</li>
+<li>내 캘린더에 담은 일정은 나중에 바뀌어도 자동으로 고쳐지지 않아요.</li>
 <li id="footVisit" hidden>방문자 수만 세고, 이름이나 IP는 저장하지 않아요.</li>
 <li id="footX" hidden>"공지 보기"를 누를 때만 X에 연결해서 그 글을 불러와요.</li>
 </ul>
@@ -340,7 +354,11 @@ const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
 const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
 const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
 const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
-const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}><div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">데뷔 종료</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
+/* 찜: 이 브라우저에만 이름으로 저장 */
+const favs=new Set();try{const a=JSON.parse(localStorage.getItem('vtdb-fav')||'[]');if(Array.isArray(a))a.forEach(x=>typeof x==='string'&&favs.add(x))}catch(e){}
+let favOnly=false;
+const starHtml=r=>`<button type="button" class="star" data-star="${esc(r.name)}" aria-pressed="${favs.has(r.name)}" aria-label="${esc(r.name)} 찜하기"></button>`;
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}>${starHtml(r)}<div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">데뷔 종료</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
 const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
 const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
 const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
@@ -349,10 +367,10 @@ const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
 let data=[],postponed=[],undated=[],view=null;
 const fP=new Set(),fK=new Set();
-const fOn=()=>fP.size>0||fK.size>0||!!qStr;
+const fOn=()=>fP.size>0||fK.size>0||favOnly||!!qStr;
 let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
 
-const match=r=>(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
+const match=r=>(!favOnly||favs.has(r.name))&&(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
 const isOk=r=>r.status==='confirmed';
 /* 지난 데뷔 = 날짜가 지난 것만. 오늘 데뷔는 자정(한국 시간)까지 데뷔 예정 맨 위 "오늘 데뷔"에 남음 */
 const isPast=(r,now)=>r.date<now.date;
@@ -411,7 +429,26 @@ function monthsRange(now){
 const okSrc=u=>typeof u==='string'&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u);
 const CH=[['chzzk','치지직',/^https:\/\/chzzk\.naver\.com\/[0-9a-f]{32}$/],['soop','SOOP',/^https:\/\/(www\.|ch\.)?sooplive\.(com|co\.kr)\/(station\/)?[A-Za-z0-9_]{2,40}$/],['youtube','유튜브',/^https:\/\/(www\.)?youtube\.com\/(channel\/UC[A-Za-z0-9_-]{22}|@[A-Za-z0-9._-]{3,30})$/],['cime','씨미',/^https:\/\/ci\.me\/@[A-Za-z0-9._-]{1,40}$/]];
 const XEMB=/^(www\.)?vtdb\.co\.kr$/.test(location.hostname);
-const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}return (a.length?`<span class="lks">${a.join('')}</span>`:'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
+/* 내 캘린더에 담기: 시간이 있으면 1시간 일정, 없으면 종일 일정 */
+const hasT=r=>/^\d{2}:\d{2}$/.test(r.time||'');
+const canCal=r=>{if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date||''))return false;const n=kstNow();return !isPast(r,n)&&!started(r,n)};
+const shareUrl=nm=>'https://vtdb.co.kr/?v='+encodeURIComponent(nm);
+const zt=ms=>new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+const calTimes=r=>{if(hasT(r)){const s=Date.parse(`${r.date}T${r.time}:00+09:00`);return[zt(s),zt(s+36e5)]}const s=Date.parse(r.date+'T00:00:00Z'),d=ms=>new Date(ms).toISOString().slice(0,10).replace(/-/g,'');return[d(s),d(s+864e5)]};
+const chUrl=r=>{const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,,re] of CH)if(typeof c[k]==='string'&&re.test(c[k]))return c[k];return ''};
+const calTitle=r=>`${r.name} ${DK[r.debut_kind]||'데뷔'}${r.status==='unconfirmed'?' (확인 전)':''}`;
+const calDesc=r=>[pfName(r),hasT(r)?'':'시작 시간 미정',okSrc(r.source)?'공지: '+r.source:'','버튜버 데뷔 캘린더: '+shareUrl(r.name),'일정은 바뀔 수 있어요.'].filter(Boolean).join('\n');
+const gcal=r=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(r))+'&dates='+calTimes(r).join('/')+'&details='+encodeURIComponent(calDesc(r))+'&location='+encodeURIComponent(chUrl(r));
+const calBox=r=>`<div class="calbox" hidden><a class="lnk" href="${esc(gcal(r))}" target="_blank" rel="noopener noreferrer">구글 캘린더</a>${XEMB?'<button type="button" class="lnk abtn" data-ics>아이폰·다른 캘린더</button>':''}</div>`;
+function icsOf(r){
+  const x=v=>String(v).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c);
+  /* 한 줄은 75바이트까지: 넘으면 다음 줄로 접음 */
+  const fold=l=>{let o='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b}return o};
+  const [a,b]=calTimes(r),v=hasT(r)?'':';VALUE=DATE';
+  let h=0;for(const ch of r.name)h=(h*31+ch.codePointAt(0))>>>0;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vtdb.co.kr//debut calendar//KO','METHOD:PUBLISH','BEGIN:VEVENT',`UID:debut-${h.toString(36)}@vtdb.co.kr`,'DTSTAMP:'+zt(Date.now()),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+x(calTitle(r)),'DESCRIPTION:'+x(calDesc(r)),...(chUrl(r)?['LOCATION:'+x(chUrl(r))]:[]),...(hasT(r)?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(calTitle(r)),'TRIGGER:-PT10M','END:VALARM']:[]),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+}
+const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}const cal=canCal(r);if(cal)a.push('<button type="button" class="lnk abtn" data-cal aria-expanded="false">캘린더에 담기</button>');a.push('<button type="button" class="lnk abtn" data-share>공유</button>');return `<span class="lks">${a.join('')}</span>`+(cal?calBox(r):'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
 function item(r){
   return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"`);
 }
@@ -422,7 +459,7 @@ function groupHtml(rows,pre){pre=pre||'d-';
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
-  $('list').innerHTML=up.length?groupHtml(up):(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
+  $('list').innerHTML=up.length?groupHtml(up):(favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
   $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
   $('fClear').hidden=!fOn();
   foldList();
@@ -555,8 +592,9 @@ function renderAll(){const now=kstNow();lastSig=pastSig(now);renderStats(now);re
 $('prev').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i>0){view=ms[i-1];renderCal(kstNow())}});
 $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=ms.findIndex(x=>x[0]===view[0]&&x[1]===view[1]);if(i<ms.length-1){view=ms[i+1];renderCal(kstNow())}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
-const syncF=()=>{document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
-const clearF=()=>{fP.clear();fK.clear();const hadQ=!!qStr;qStr='';$('q').value='';syncF();if(hadQ)qAuto()};
+const syncF=()=>{favLab();document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
+const favLab=()=>{$('favBtn').setAttribute('aria-pressed',String(favOnly));const n=[...data,...undated,...postponed].filter(r=>favs.has(r.name)).length;$('favTxt').textContent='찜한 버튜버만'+(n?` · ${n}명`:'')};
+const clearF=()=>{favOnly=false;fP.clear();fK.clear();const hadQ=!!qStr;qStr='';$('q').value='';syncF();if(hadQ)qAuto()};
 let qT=0,qPrev=null;
 const curTab=()=>document.body.dataset.tab||'up';
 const tabHits=()=>({up:$('list').querySelectorAll('.item').length,ud:$('ud').querySelectorAll('.item').length+$('pp').querySelectorAll('.item').length,past:$('past').querySelectorAll('.item').length});
@@ -568,8 +606,37 @@ function qAuto(){
   if(nx){if(!qPrev)qPrev=c;setTab(nx)}
 }
 $('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{qStr=norm($('q').value);listOpen=false;renderAll();qAuto()},150)});
-document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
+document.querySelectorAll('.fb[data-fp],.fb[data-fk]').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
 $('fClear').addEventListener('click',()=>{clearF();const f=document.querySelector('.fb');if(f)f.focus()});
+$('favBtn').addEventListener('click',()=>{favOnly=!favOnly;syncF()});
+const recOf=el=>{const it=el.closest('.item'),nm=it&&it.dataset.nm,same=x=>x.name===nm;return it&&(data.find(x=>same(x)&&x.date===it.dataset.date)||data.find(same)||undated.find(same)||postponed.find(same))};
+const flashTxt=(b,t)=>{b.textContent=t;setTimeout(()=>{b.textContent='공유'},1800)};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-star],[data-cal],[data-ics],[data-share]');if(!b)return;
+  if(b.dataset.star!==undefined){const nm=b.dataset.star;favs.has(nm)?favs.delete(nm):favs.add(nm);try{localStorage.setItem('vtdb-fav',JSON.stringify([...favs]))}catch(x){}
+    if(favOnly)syncF();else{document.querySelectorAll('.star').forEach(s=>{if(s.dataset.star===nm)s.setAttribute('aria-pressed',String(favs.has(nm)))});favLab()}return}
+  const r=recOf(b);if(!r)return;
+  if(b.dataset.cal!==undefined){const x=b.closest('.item').querySelector('.calbox');x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));return}
+  if(b.dataset.ics!==undefined){const u=URL.createObjectURL(new Blob([icsOf(r)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='debut.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+  const url=shareUrl(r.name),text=r.date?`${r.name} · ${fmtDate(r.date)} ${hasT(r)?r.time:'시간 미정'} ${DK[r.debut_kind]||'데뷔'}`:`${r.name} · ${r.when||'데뷔 연기'}`;
+  if(XEMB&&navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'버튜버 데뷔 캘린더',text,url});return}catch(x){if(x&&x.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+'\n'+url);flashTxt(b,'링크 복사됨')}
+  catch(x){const it=b.closest('.item');let i=it.querySelector('.shurl');if(!i){i=document.createElement('input');i.className='shurl';i.readOnly=true;i.setAttribute('aria-label','공유 링크');b.closest('.lks').after(i)}i.value=url;i.focus();i.select()}
+});
+/* 공유 링크(?v=이름)로 들어오면 그 버튜버로 이동 */
+let sharedDone=false;
+function openShared(){
+  if(sharedDone)return;sharedDone=true;
+  let nm='';try{nm=new URLSearchParams(location.search).get('v')||''}catch(e){}
+  if(!nm)return;
+  const it=[...document.querySelectorAll('#list .item,#past .item,#ud .item,#pp .item')].find(x=>x.dataset.nm===nm);
+  if(!it){$('fCount').textContent='링크의 버튜버를 찾지 못했어요. 이름이 바뀌었거나 목록에서 빠졌을 수 있어요.';$('fCount').scrollIntoView({block:'center'});return}
+  if(it.closest('#panPast')){setTab('past');pastOpen=true;foldPast()}
+  else if(it.closest('#panUd')){setTab('ud');udOpen=true;foldUd()}
+  else{setTab('up');if(it.classList.contains('fold')){listOpen=true;foldList()}}
+  const go=()=>it.scrollIntoView({block:'center'});go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+  it.classList.add('flash');setTimeout(()=>it.classList.remove('flash'),4000);
+}
 $('grid').addEventListener('click',e=>{
   if(e.target.closest('#pwkBtn')){calWeeksOpen=!calWeeksOpen;renderCal(kstNow());const nb=$('pwkBtn');if(nb)nb.focus();return}
   const b=e.target.closest('button.day');if(!b)return;
@@ -587,7 +654,7 @@ async function load(){
     history=Array.isArray(j.history)?j.history:[];
     if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
     if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
-    renderAll();
+    favLab();renderAll();openShared();
   }catch(e){
     $('list').innerHTML='<p class="empty-msg">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
     $('next').textContent='일정을 불러오지 못했어요';
