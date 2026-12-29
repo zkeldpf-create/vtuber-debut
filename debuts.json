@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T05:50:00+09:00",
+  "updated": "2026-12-30T08:00:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -111,6 +111,7 @@
     {"name": "메이비 아레", "when": "2026년 12월 말~2027년 1월 초", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(11/30 \"12월 말~1월 초 데뷔 예정\") · 12/22 글에 일정이 조금 늦어질 수도 있다고 함 · 본인 글에 \"신입 버튜버\"", "source": "https://x.com/mabe_a_areh/status/2127535306232701216", "channels": {"chzzk": "https://chzzk.naver.com/71cf1c504fca371e2060675ea326e426"}},
     {"name": "포모모", "when": "2027년 (시기 미정)", "platforms": [], "debut_kind": "new", "note": "본인 글(12/12): \"27년 데뷔 예정\" · 날짜·플랫폼 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/PPomomo_B/status/2131691369160900881"},
     {"name": "아야야", "when": "2027년 1월 (희망)", "platforms": [], "debut_kind": "new", "note": "본인 글(12/13): \"내년 1월에는 만나고 싶어\", 플랫폼은 아직 못 정함 · #新人VTuber · 프로필에 유튜브·숲 계정, 치지직은 준비 중이라고 적혀 있고 플랫폼은 아직 안 정했다고 함", "source": "https://x.com/ahyaoh/status/2131933169301803216"},
+    {"name": "미즈카미 리츠", "when": "2027년 1월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/30 \"1월에 데뷔해요\", 12/27 고정 글도 같음) · 프로필 \"치지직 버튜버, 27년 1월 데뷔\" · 날짜·시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/mizukami_ritsu/status/2138017224036118639", "channels": {}},
     {"name": "뮤네", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/5): \"심해 해파리 뮤네, 치지직에 상륙\" · 팀으로 데뷔 예정, 날짜는 확정되면 공지한다고 함(12/14) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/MERO_RAMYUNE/status/2129054804060295666", "channels": {"chzzk": "https://chzzk.naver.com/5596b6582dc0acf4295fc7f9b8332a82"}},
     {"name": "강소야", "when": "시기 미정", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 글(12/6): \"아직 데뷔 날짜는 정해지지 않았지만\" · 채널은 아직 없다고 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 플랫폼은 본인 프로필 기준(치지직·유튜브)", "source": "https://x.com/Kang_So_ya/status/2129495201341423950", "channels": {"youtube": "https://www.youtube.com/channel/UCk-hqst73UnZipNtzqTexsA"}},
     {"name": "시노노메 미후유", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/10) 캐릭터 공개, 12/27 \"데뷔날\" 언급 · 날짜·플랫폼 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 플랫폼은 본인 프로필의 치지직 링크 기준", "source": "https://x.com/mifuyuS2/status/2130969148402405713", "channels": {"chzzk": "https://chzzk.naver.com/4fbd4ecb4b94e1bd0fe2037134f655c0"}},
@@ -345,6 +346,7 @@
   {"date": "2026-12-30", "name": "바니반희진", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "이혜인", "kind": "added", "note": "X 검색으로 새로 찾음"},
   {"date": "2026-12-30", "name": "뮤리꽁", "kind": "changed", "note": "본인 공지로 날짜 확인 (2월 6일)"},
-  {"date": "2026-12-30", "name": "이혜인", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "이혜인", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "미즈카미 리츠", "kind": "added", "note": "X 검색으로 새로 찾음 (날짜 미정)"}
   ]
 }
