@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T05:33:00+09:00",
+  "updated": "2026-12-30T05:37:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -13,6 +13,7 @@
     {"name": "미나모토히나", "date": "2026-12-29", "time": "17:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 SOOP 방송국 공지(12/15) · SOOP 웰컴버추얼 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://www.sooplive.com/station/a229jnbg2p7/post/215397009", "channels": {"soop": "https://www.sooplive.com/station/a229jnbg2p7"}},
     {"name": "용 비단", "date": "2026-12-29", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "소속사(라이브루리) 공지", "source": "https://x.com/LiveRuli_Ofcl/status/2135691901399654602", "channels": {"chzzk": "https://chzzk.naver.com/f342529ab6aa7ee843cd4de1fdd5c84e"}},
     {"name": "문상만", "date": "2026-12-29", "time": "20:40", "status": "unconfirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "지인 X 글(12/29 \"『문상만』 DEBUT LIVE 12월 29일(화) 오후 8시 40분 치지직\") 기준, 본인 공지는 못 찾음 · 캘린더 운영자가 글을 보고 넣기로 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/hwangseonu19/status/2137792298528436251", "channels": {"chzzk": "https://chzzk.naver.com/33166f8269aa5614a96913a53021fb29"}},
+    {"name": "이혜인", "date": "2026-12-30", "time": "16:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/28 \"2026년 12월 30일 (수요일) 오후 4시 치지직 파트너!\", 12/29 \"드디어 오늘이 데뷔날\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/Lucerna_hyein/status/2137444603842413010", "channels": {}},
     {"name": "체리코", "date": "2026-12-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/29 \"수요일에 8시 오리지널 3D 처음 보여줄건데용\", 그림 \"오리지널 3D 방송 수요일 오후 8시 · 치지직에서 만나\") · 종류(재데뷔)와 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/cheriko444/status/2137842314089275774", "channels": {"chzzk": "https://chzzk.naver.com/a1fe75200d17b1c47c4d4f6d337717f8"}},
     {"name": "나냐코", "date": "2026-12-31", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 플랫폼은 본인 프로필 기준(치지직) · 시간(오후 9시)과 종류는 캘린더 운영자 확인", "source": "https://x.com/nanyako0101/status/2125451385965851000", "channels": {"chzzk": "https://chzzk.naver.com/805ee8985522a2a8a42f2abbc31f3634"}},
     {"name": "샤묘", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/sineco_chu7/status/2135752917718311055", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
@@ -89,6 +90,7 @@
     {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Lu_ina_/status/2125400211191480493"},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
     {"name": "코모리 히나오", "date": "2027-01-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/29 글 \"1월 30일 저녁 8시에 정식 데뷔\" · 12/31 23:50 데뷔 전 라이브(유튜브·치지직) 예고 · 처음 날짜는 12/7 글 \"270130\" · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직", "source": "https://x.com/HinaoKomoli/status/2137787531815235860"},
+    {"name": "뮤리꽁", "date": "2027-02-06", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/29 \"치지직 2월 6일 데뷔\", 그림 \"데뷔 D-30\") · 시간 미발표", "source": "https://x.com/myuli_kkong/status/2137986461563760696", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
     {"name": "EP:R", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/eprerror/status/2135762100131918240", "channels": {"chzzk": "https://chzzk.naver.com/fb16dea63af218954fdd82a0897630ea"}},
     {"name": "노노코 노코", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_nonoko/status/2136821875494047947", "channels": {"chzzk": "https://chzzk.naver.com/cc32f4afd6eb6bfb587618080f511037"}},
     {"name": "치나미 이라기", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_iragii/status/2137096142802567199", "channels": {"chzzk": "https://chzzk.naver.com/9745c330b3c7e8792ddb3f5bf5e3f511"}},
@@ -101,7 +103,6 @@
   ],
   "undated": [
     {"name": "404 에라", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "팀 LUNEA 소속 · 날짜 미발표", "source": "https://x.com/notfound_404era/status/2137009008355770488", "channels": {"chzzk": "https://chzzk.naver.com/32ed423279e38162a01c1f043fc7667a"}},
-    {"name": "뮤리꽁", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글 · 날짜·플랫폼 미발표 · 플랫폼은 본인 프로필의 치지직 링크 기준", "source": "https://x.com/myuli_kkong/status/2135269497020055777", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
     {"name": "아리스가와 린네", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/14): 2027년 2월 중 데뷔 확정 · 날짜 미발표 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/ArisugawaRinne/status/2132381919971258800", "channels": {"chzzk": "https://chzzk.naver.com/f6e83df3cd1a5d985aaa0722308e5ba3"}},
     {"name": "민또먀", "when": "2027년 2월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/26): \"다가오는 2월, 치지직에서 만나요\" · 프로필에 \"27년 2월 데뷔 예정\" · 날짜·시간 미발표 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/min_ttomya/status/2136673357303329090", "channels": {"chzzk": "https://chzzk.naver.com/17b74e4251880287276090abe0d40993"}},
     {"name": "호디에", "when": "2027년 1월", "platforms": ["chzzk"], "debut_kind": "new", "note": "호타루 프로젝트 레버리 소속 · 본인 글(12/27): \"27년 1월 데뷔 예정\", #신인버튜버 · 날짜 미발표", "source": "https://x.com/Hodie_Hotaru/status/2137152660675424317", "channels": {"chzzk": "https://chzzk.naver.com/ebf2fbd00daa85ce99a590b3487a33e8"}},
@@ -341,6 +342,8 @@
   {"date": "2026-12-29", "name": "이초", "kind": "added", "note": "X 검색으로 새로 찾음 (2.0/재데뷔)"},
   {"date": "2026-12-29", "name": "백소향", "kind": "added", "note": "X 검색으로 새로 찾음 (2.0/재데뷔)"},
   {"date": "2026-12-29", "name": "이복순", "kind": "added", "note": "X 검색으로 새로 찾음 (날짜 미정)"},
-  {"date": "2026-12-30", "name": "바니반희진", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "바니반희진", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "이혜인", "kind": "added", "note": "X 검색으로 새로 찾음"},
+  {"date": "2026-12-30", "name": "뮤리꽁", "kind": "changed", "note": "본인 공지로 날짜 확인 (2월 6일)"}
   ]
 }
