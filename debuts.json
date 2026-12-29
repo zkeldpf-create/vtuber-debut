@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T12:15:00+09:00",
+  "updated": "2026-12-29T12:20:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -23,7 +23,7 @@
     {"name": "유지해", "date": "2027-01-01", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"2027.01.01 오후 9시 유지해 2.0 버츄얼 공개\" · 헤스티아 소속 · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/Yo0_Jihae/status/2137518933607653645"},
     {"name": "노아르 니아", "date": "2027-01-02", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/NoirNia_/status/2134144106012275109", "channels": {"chzzk": "https://chzzk.naver.com/4177fdb3f9273d2c9eb23fc25ca59fe6"}},
     {"name": "김어츄", "date": "2027-01-02", "time": "14:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "본인 SOOP 방송국 공지", "source": "https://www.sooplive.com/station/chuchuchu20/post/215886747", "channels": {"soop": "https://www.sooplive.com/station/chuchuchu20"}},
-    {"name": "쵸꾸미", "date": "2027-01-02", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"데뷔함니다\" · 공지 그림 \"1월 2일 오후 2시 오리지널 3D 데뷔\" · 플랫폼은 본인 글의 \"치지직 스트리머\" 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/chyokkumi/status/2137518690598056158"},
+    {"name": "쵸꾸미", "date": "2027-01-02", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"데뷔함니다\" · 공지 그림 \"1월 2일 오후 2시 오리지널 3D 데뷔\" · 플랫폼은 본인 글의 \"치지직 스트리머\" 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/chyokkumi/status/2137518690598056158", "channels": {"chzzk": "https://chzzk.naver.com/f61107c04a4ae129873da5a5a25e2527"}},
     {"name": "엔피", "date": "2027-01-02", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 공지 그림엔 1.1로 적힘", "source": "https://x.com/0enpi/status/2137110173873275372", "channels": {"chzzk": "https://chzzk.naver.com/9d9f895255d77a088c87537c1bd645f2"}},
     {"name": "뱁새랑", "date": "2027-01-02", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/28 글에서 오후 7시로 확정) · 종류는 캘린더 운영자 확인", "source": "https://x.com/bebserang/status/2137429025291432407", "channels": {"chzzk": "https://chzzk.naver.com/1761e3c1478391dfe94cdce450d6fa03"}},
     {"name": "요나가 야야", "date": "2027-01-02", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 오후 9시는 본인 프로필 소개 기준", "source": "https://x.com/bbreadsj/status/2134651896942256175", "channels": {"chzzk": "https://chzzk.naver.com/e5aefb485f5f05071b20e3401787d375"}},
@@ -295,6 +295,7 @@
   {"date": "2026-12-29", "name": "메로로", "kind": "added", "note": "보내 주신 공지로 추가"},
   {"date": "2026-12-29", "name": "메로로", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
   {"date": "2026-12-29", "name": "유지해", "kind": "added", "note": "보내 주신 공지로 추가"},
-  {"date": "2026-12-29", "name": "새콤소년 아몽", "kind": "changed", "note": "본인 글로 데뷔일 확인 (1월 14일, 시간 미정)"}
+  {"date": "2026-12-29", "name": "새콤소년 아몽", "kind": "changed", "note": "본인 글로 데뷔일 확인 (1월 14일, 시간 미정)"},
+  {"date": "2026-12-29", "name": "쵸꾸미", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
   ]
 }
