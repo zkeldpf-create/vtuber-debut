@@ -268,7 +268,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <h2>날짜별 목록</h2>
 <div class="filters" role="group" aria-label="플랫폼으로 거르기">
 <span class="flab" aria-hidden="true">플랫폼</span>
-<button type="button" class="fb pfb pf-chzzk" data-fp="chzzk" aria-pressed="false"><span class="ck" aria-hidden="true"></span>치지직</button>
+<button type="button" class="fb pfb pf-chzzk" data-fp="chzzk" aria-pressed="true"><span class="ck" aria-hidden="true"></span>치지직</button>
 <button type="button" class="fb pfb pf-youtube" data-fp="youtube" aria-pressed="false"><span class="ck" aria-hidden="true"></span>유튜브</button>
 <button type="button" class="fb pfb pf-soop" data-fp="soop" aria-pressed="false"><span class="ck" aria-hidden="true"></span>SOOP</button>
 <button type="button" class="fb pfb pf-cime" data-fp="cime" aria-pressed="false"><span class="ck" aria-hidden="true"></span>씨미</button>
@@ -366,7 +366,7 @@ const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
 let data=[],postponed=[],undated=[],view=null;
-const fP=new Set(),fK=new Set();
+const fP=new Set(['chzzk']),fK=new Set();
 const fOn=()=>fP.size>0||fK.size>0||favOnly||!!qStr;
 let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
 
@@ -632,7 +632,9 @@ function openShared(){
   if(sharedDone)return;sharedDone=true;
   let nm='';try{nm=new URLSearchParams(location.search).get('v')||''}catch(e){}
   if(!nm)return;
-  const it=[...document.querySelectorAll('#list .item,#past .item,#ud .item,#pp .item')].find(x=>x.dataset.nm===nm);
+  const fnd=()=>[...document.querySelectorAll('#list .item,#past .item,#ud .item,#pp .item')].find(x=>x.dataset.nm===nm);
+  let it=fnd();
+  if(!it&&fOn()){clearF();it=fnd()}
   if(!it){$('fCount').textContent='링크의 버튜버를 찾지 못했어요. 이름이 바뀌었거나 목록에서 빠졌을 수 있어요.';$('fCount').scrollIntoView({block:'center'});return}
   if(it.closest('#panPast')){setTab('past');pastOpen=true;foldPast()}
   else if(it.closest('#panUd')){setTab('ud');udOpen=true;foldUd()}
