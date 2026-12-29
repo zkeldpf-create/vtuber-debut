@@ -370,7 +370,7 @@ const fP=new Set(['chzzk']),fK=new Set();
 const fOn=()=>fP.size>0||fK.size>0||favOnly||!!qStr;
 let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
 
-const match=r=>(!favOnly||favs.has(r.name))&&(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind))&&(!qStr||norm(r.name).includes(qStr));
+const match=r=>qStr?norm(r.name).includes(qStr):(!favOnly||favs.has(r.name))&&(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind));
 const isOk=r=>r.status==='confirmed';
 /* 지난 데뷔 = 날짜가 지난 것만. 오늘 데뷔는 자정(한국 시간)까지 데뷔 예정 맨 위 "오늘 데뷔"에 남음 */
 const isPast=(r,now)=>r.date<now.date;
@@ -461,8 +461,8 @@ function groupHtml(rows,pre){pre=pre||'d-';
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
-  $('list').innerHTML=up.length?groupHtml(up):(favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
-  $('fCount').innerHTML=fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
+  $('list').innerHTML=up.length?groupHtml(up):(!qStr&&favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
+  $('fCount').innerHTML=qStr?`검색 결과 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''} · 필터와 상관없이 전체에서 찾았어요`:fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
   $('fClear').hidden=!fOn();
   foldList();
   renderPast(now);
