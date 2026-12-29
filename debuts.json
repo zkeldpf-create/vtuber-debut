@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:18:00+09:00",
+  "updated": "2026-12-29T17:20:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -12,7 +12,7 @@
     {"name": "키오에아", "date": "2026-12-28", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"오늘 드디어 두근두근 데뷔날 … 오늘 오후9시에 만나요\" · 종류는 캘린더 운영자 확인", "source": "https://x.com/_Kioea/status/2137420026991034782", "channels": {"chzzk": "https://chzzk.naver.com/01349f4496556d795623e234dfe02228"}},
     {"name": "미나모토히나", "date": "2026-12-29", "time": "17:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 SOOP 방송국 공지(12/15) · SOOP 웰컴버추얼 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://www.sooplive.com/station/a229jnbg2p7/post/215397009", "channels": {"soop": "https://www.sooplive.com/station/a229jnbg2p7"}},
     {"name": "용 비단", "date": "2026-12-29", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "소속사(라이브루리) 공지", "source": "https://x.com/LiveRuli_Ofcl/status/2135691901399654602", "channels": {"chzzk": "https://chzzk.naver.com/f342529ab6aa7ee843cd4de1fdd5c84e"}},
-    {"name": "문상만", "date": "2026-12-29", "time": "20:40", "status": "unconfirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "지인 X 글(12/29 \"『문상만』 DEBUT LIVE 12월 29일(화) 오후 8시 40분 치지직\") 기준, 본인 공지는 못 찾음 · 캘린더 운영자가 글을 보고 넣기로 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/hwangseonu19/status/2137792298528436251"},
+    {"name": "문상만", "date": "2026-12-29", "time": "20:40", "status": "unconfirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "지인 X 글(12/29 \"『문상만』 DEBUT LIVE 12월 29일(화) 오후 8시 40분 치지직\") 기준, 본인 공지는 못 찾음 · 캘린더 운영자가 글을 보고 넣기로 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/hwangseonu19/status/2137792298528436251", "channels": {"chzzk": "https://chzzk.naver.com/33166f8269aa5614a96913a53021fb29"}},
     {"name": "나냐코", "date": "2026-12-31", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 플랫폼은 본인 프로필 기준(치지직) · 시간(오후 9시)과 종류는 캘린더 운영자 확인", "source": "https://x.com/nanyako0101/status/2125451385965851000", "channels": {"chzzk": "https://chzzk.naver.com/805ee8985522a2a8a42f2abbc31f3634"}},
     {"name": "샤묘", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/sineco_chu7/status/2135752917718311055", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
     {"name": "Nox", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/17 \"최초 동기화(데뷔): 27년 01월 01일 00:00\", #신입버튜버) · 플랫폼은 본인 글의 \"치지직 / 유튜브\" 기준", "source": "https://x.com/Nox_01_/status/2133481444962136524", "channels": {"chzzk": "https://chzzk.naver.com/68920ed58511c3b222056ab743b150d1"}},
@@ -320,6 +320,7 @@
   {"date": "2026-12-29", "name": "연습생 A", "kind": "changed", "note": "이적으로 바꿈(캘린더 운영자 확인)"},
   {"date": "2026-12-29", "name": "고고 유바리", "kind": "added", "note": "보내 주신 공지로 추가"},
   {"date": "2026-12-29", "name": "수별", "kind": "added", "note": "SOOP 웰컴 버추얼 캘린더에서 찾음"},
-  {"date": "2026-12-29", "name": "문상만", "kind": "added", "note": "캘린더 운영자 확인으로 추가"}
+  {"date": "2026-12-29", "name": "문상만", "kind": "added", "note": "캘린더 운영자 확인으로 추가"},
+  {"date": "2026-12-29", "name": "문상만", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
   ]
 }
