@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T05:31:00+09:00",
+  "updated": "2026-12-30T05:33:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -44,7 +44,6 @@
     {"name": "잠자라", "date": "2027-01-04", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/jamjarasleep/status/2134860066930962938", "channels": {"chzzk": "https://chzzk.naver.com/1b924c8a780d6d6b06046fc13873ae55"}},
     {"name": "온유_", "date": "2027-01-04", "time": "14:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/onlyou0258"}},
     {"name": "예 진", "date": "2027-01-04", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ktuber_yejin/status/2132999815571378329", "channels": {"chzzk": "https://chzzk.naver.com/1859312e289bdfa4ecd9f15c3ae5cb58"}},
-    {"name": "옹이쿤", "date": "2027-01-04", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/13 \"2027년 1월 4일 PM.8시! 새로운 옹이쿤의 산죠!!\", 치지직 링크, #3D공개, 그림 \"1월4일 월요일 공개 · 리뉴얼 이벤트\") · 캘린더 운영자 요청으로 넣음 · 종류(재데뷔)는 캘린더 운영자 기준", "source": "https://x.com/kaong91929526/status/2132106997051068632", "channels": {}},
     {"name": "첼린", "date": "2027-01-05", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지 · SOOP 웰컴버추얼 · 본인 글의 #신인버튜버 태그로 신규", "source": "https://x.com/cellin_soop/status/2134987873812193305", "channels": {"soop": "https://www.sooplive.com/station/chuchuu030"}},
     {"name": "마토라 MATORA", "date": "2027-01-06", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 종류는 캘린더 운영자 확인", "source": "https://x.com/ma_tora75/status/2136728574312988942", "channels": {"chzzk": "https://chzzk.naver.com/f95b8bb47c03b72c558f68c484786707"}},
     {"name": "시라카 히묘", "date": "2027-01-07", "time": "23:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Shiraka_hmyo/status/2134698616505901562", "channels": {"chzzk": "https://chzzk.naver.com/538ba4567f7f97275b0eb27ccb03a047"}},
@@ -342,7 +341,6 @@
   {"date": "2026-12-29", "name": "이초", "kind": "added", "note": "X 검색으로 새로 찾음 (2.0/재데뷔)"},
   {"date": "2026-12-29", "name": "백소향", "kind": "added", "note": "X 검색으로 새로 찾음 (2.0/재데뷔)"},
   {"date": "2026-12-29", "name": "이복순", "kind": "added", "note": "X 검색으로 새로 찾음 (날짜 미정)"},
-  {"date": "2026-12-30", "name": "옹이쿤", "kind": "added", "note": "캘린더 운영자 요청으로 추가"},
   {"date": "2026-12-30", "name": "바니반희진", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
   ]
 }
