@@ -54,8 +54,7 @@ header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 .tipbtn:hover{background:var(--tint)}
 .tipbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .tip span{font-size:14px;color:var(--soft)}
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cal cal" "list list" "hist hist" "notice info";gap:28px;align-items:start}
-main .wrap:has(.notice[hidden]){grid-template-areas:"cal cal" "list list" "hist hist" "info info"}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "hist" "notice" "info";gap:28px;align-items:start}
 .cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}.notice{grid-area:notice}.info{grid-area:info}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -215,7 +214,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .notice[hidden]{display:none}.notice{border-color:var(--pinkd)}
 .notice h2,.info h2{font:400 26px/1.1 Jua,sans-serif;margin:0 0 6px}
 .notice p{margin:0;font-size:16px;overflow-wrap:anywhere}#nDate{font-weight:700;margin-right:8px;color:var(--pinkd)}#nDate:empty{display:none}
-.info ul{margin:0;padding-left:20px;font-size:15px;color:var(--ink)}.info li{margin:4px 0}.info li[hidden]{display:none}
+.info ul{margin:0;padding-left:20px;font-size:15px;color:var(--ink)}.info li{margin:4px 0}.info li b{color:var(--pinkd)}.info li[hidden]{display:none}
 .hist .lead{margin:0 0 6px;font-size:14px;color:var(--soft)}
 .hday{border-top:1px dashed var(--line);padding:12px 0 4px}
 .hday:first-of-type{border-top:0}
@@ -237,7 +236,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .hist details{margin-top:8px}
 footer{background:light-dark(#2b2830,#0f0e12);color:#ece9ee;font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
-@media(max-width:900px){main .wrap,main .wrap:has(.notice[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "hist" "notice" "info"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "hist" "notice" "info"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
 @media(max-width:600px){.day{min-height:56px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -364,6 +363,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <li>내 캘린더에 담은 일정은 나중에 바뀌어도 자동으로 고쳐지지 않아요.</li>
 <li id="footVisit" hidden>방문자 수만 세고, 이름이나 IP는 저장하지 않아요.</li>
 <li id="footX" hidden>오늘 데뷔하는 버튜버의 X 공지는 데뷔가 끝나기 전까지 목록에서 자동으로 펼쳐져요. 이때와 "공지 보기"를 누를 때만 X에 연결해서 글을 불러와요.</li>
+<li><b>무공지 데뷔 버튜버</b> 탭은 치지직 방송에 붙은 버튜버 태그(버추얼·VTuber 등)와 '1일차' 표시를 기준으로 자동으로 모으고 있어요. 버튜버 태그가 없는 방송은 빠질 수 있어요.</li>
 </ul>
 </section>
 </div>
