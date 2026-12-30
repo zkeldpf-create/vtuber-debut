@@ -206,12 +206,12 @@ header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
 #ud [hidden],#past [hidden]{display:none}
 .tablead{margin:6px 0 0;font-size:14px;color:var(--soft)}
 body[data-tab=ng] .list .filters,body[data-tab=ng] .list .srch,body[data-tab=ng] .list .fstat{display:none}
-.ngi{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
-.ngi a{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.ngi a:hover{text-decoration:underline}
-.ngi a.ngu{color:var(--soft);font-weight:600}
-.ngi .ngt{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ngi .ngm{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.nggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:10px}
+.ngi{background:var(--card);border-radius:14px;padding:10px 12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ngi .ngn{font-weight:800;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.ngi .ngn.ngu{color:var(--soft);font-weight:600}
+.ngi a.ngl{font-size:14px;font-weight:700;color:var(--pinkd);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.ngi a.ngl:hover{text-decoration:underline}
 @media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
 details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
@@ -837,20 +837,15 @@ function renderNg(){
   if(!items.length)return msg(ngData.items&&ngData.items.length?'최근 1일차 버튜버는 모두 데뷔 캘린더에 있는 분이에요.':'아직 모인 방송이 없어요. 치지직에서 1일차 버튜버 방송이 잡히면 여기에 데뷔한 날짜별로 쌓여요.');
   cnt.textContent=items.length;
   const fmtDay=new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',month:'long',day:'numeric',weekday:'short'});
-  const fmtT=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'});
-  const frag=document.createDocumentFragment();let cur='';
+    const frag=document.createDocumentFragment();let cur='',grid=null;
   items.sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:(a.first||0)-(b.first||0));
   for(const x of items){
-    if(x.day!==cur){cur=x.day;const h=document.createElement('h3');h.className='mon';h.textContent=fmtDay.format(new Date(x.day+'T00:00:00Z'));frag.appendChild(h)}
+    if(x.day!==cur){cur=x.day;const h=document.createElement('h3');h.className='mon';h.textContent=fmtDay.format(new Date(x.day+'T00:00:00Z'));frag.appendChild(h);grid=document.createElement('div');grid.className='nggrid';frag.appendChild(grid)}
     const d=document.createElement('div');d.className='ngi';
-    const a=document.createElement('a');a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name||'이름 확인 전';if(!x.name)a.className='ngu';d.appendChild(a);
-    if(x.title){const t=document.createElement('p');t.className='ngt';t.textContent=x.title;d.appendChild(t)}
-    const m=document.createElement('p');m.className='ngm';
-    if(x.manual)m.textContent='캘린더 운영자가 직접 더했어요';
-    else if(x.first){const fd=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date(x.first));const n=Math.round((Date.parse(fd+'T00:00:00Z')-Date.parse(x.day+'T00:00:00Z'))/864e5)+1;
-      m.textContent=n<=1?fmtT.format(new Date(x.first))+'에 1일차 표시를 봤어요':fmtDay.format(new Date(fd+'T00:00:00Z'))+' '+n+'일차 방송에서 봤어요'}
-    if(m.textContent)d.appendChild(m);
-    frag.appendChild(d);
+    const nm=x.name||'이름 확인 전';
+    const n=document.createElement('span');n.className='ngn'+(x.name?'':' ngu');n.textContent=nm;d.appendChild(n);
+    const a=document.createElement('a');a.className='ngl';a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent='치지직 채널 ↗';a.setAttribute('aria-label',nm+' 치지직 채널 (새 탭)');d.appendChild(a);
+    grid.appendChild(d);
   }
   box.replaceChildren(frag);
 }
