@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T08:20:00+09:00",
+  "updated": "2026-12-31T08:15:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -15,6 +15,7 @@
     {"name": "문상만", "date": "2026-12-29", "time": "20:40", "status": "unconfirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "지인 X 글(12/29 \"『문상만』 DEBUT LIVE 12월 29일(화) 오후 8시 40분 치지직\") 기준, 본인 공지는 못 찾음 · 캘린더 운영자가 글을 보고 넣기로 함 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/hwangseonu19/status/2137792298528436251", "channels": {"chzzk": "https://chzzk.naver.com/33166f8269aa5614a96913a53021fb29"}},
     {"name": "이혜인", "date": "2026-12-30", "time": "16:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/28 \"2026년 12월 30일 (수요일) 오후 4시 치지직 파트너!\", 12/29 \"드디어 오늘이 데뷔날\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Lucerna_hyein/status/2137444603842413010", "channels": {"chzzk": "https://chzzk.naver.com/4c5029ab3a5f0c6f3845e74fc053b102"}},
     {"name": "체리코", "date": "2026-12-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/29 \"수요일에 8시 오리지널 3D 처음 보여줄건데용\", 그림 \"오리지널 3D 방송 수요일 오후 8시 · 치지직에서 만나\") · 종류(재데뷔)와 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/cheriko444/status/2137842314089275774", "channels": {"chzzk": "https://chzzk.naver.com/a1fe75200d17b1c47c4d4f6d337717f8"}},
+    {"name": "개굴씨", "date": "2026-12-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/30 데뷔 뒤 \"12월 30일자 치지직 데뷔한 신입\") · 시간 미공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/gaeguri0_0/status/2138309992134615066", "channels": {"chzzk": "https://chzzk.naver.com/810eaea959233ad7b361c883257f4891"}},
     {"name": "나냐코", "date": "2026-12-31", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 플랫폼은 본인 프로필 기준(치지직) · 시간(오후 9시)과 종류는 캘린더 운영자 확인", "source": "https://x.com/nanyako0101/status/2125451385965851000", "channels": {"chzzk": "https://chzzk.naver.com/805ee8985522a2a8a42f2abbc31f3634"}},
     {"name": "샤묘", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/sineco_chu7/status/2135752917718311055", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
     {"name": "Nox", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/17 \"최초 동기화(데뷔): 27년 01월 01일 00:00\", #신입버튜버) · 플랫폼은 본인 글의 \"치지직 / 유튜브\" 기준 · 유튜브 채널은 캘린더 운영자 확인", "source": "https://x.com/Nox_01_/status/2133481444962136524", "channels": {"chzzk": "https://chzzk.naver.com/68920ed58511c3b222056ab743b150d1", "youtube": "https://www.youtube.com/@Nox-astarium"}},
@@ -394,6 +395,7 @@
   {"date": "2026-12-31", "name": "르안 (TR:NYX)", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "Nox", "kind": "changed", "note": "유튜브 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "베니 리리스", "kind": "changed", "note": "유튜브 채널 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-31", "name": "단영식 Danii", "kind": "added", "note": "X 순회에서 새로 찾음(2027년 1월 치지직, 날짜 미정)"}
+  {"date": "2026-12-31", "name": "단영식 Danii", "kind": "added", "note": "X 순회에서 새로 찾음(2027년 1월 치지직, 날짜 미정)"},
+  {"date": "2026-12-31", "name": "개굴씨", "kind": "added", "note": "캘린더 운영자 요청으로 추가(12/30 치지직 데뷔)"}
   ]
 }
