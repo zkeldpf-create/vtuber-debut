@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T02:35:00+09:00",
+  "updated": "2026-12-31T03:24:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -99,7 +99,7 @@
     {"name": "시로바케 냐", "date": "2027-02-19", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 1월 19일에서 연기 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/shirobake_nya/status/2135862680246476839", "channels": {"chzzk": "https://chzzk.naver.com/3786ad21ff9cc55243fcb5746d3a0560"}},
     {"name": "백소향", "date": "2027-02-28", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/18 \"백소향 2.0 재데뷔 … 데뷔일 27년 2월 28일\", 치지직, \"정확한 시간은 추후 공지\") · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/baegso_/status/2133815180500881892", "channels": {"chzzk": "https://chzzk.naver.com/9378b95be6ed37af0b457e6790cd2de6"}},
     {"name": "키사라기 인 치", "date": "2027-05-05", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)", "source": "https://x.com/in_chi_chi/status/2135056417531027880", "channels": {"chzzk": "https://chzzk.naver.com/3b86e7c22636383d47923dd9a9569767"}},
-    {"name": "이 신", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(2027.01.01 오후 6시, 치지직) · 새해 첫날 신의상 공개", "source": "https://x.com/_Shin_0405/status/2135621204375642524"},
+    {"name": "이 신", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(2027.01.01 오후 6시, 치지직) · 새해 첫날 신의상 공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/_Shin_0405/status/2135621204375642524", "channels": {"chzzk": "https://chzzk.naver.com/8775b3047a658f3f637797c244ba4b34"}},
     {"name": "깅효린", "date": "2027-01-01", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 1일 금요일 저녁 7시, 치지직) · 신의상 공개 방송", "source": "https://x.com/Hxlyn_10/status/2133181126902706468"},
     {"name": "말리히니", "date": "2027-01-23", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(27년 1월 23일 토요일 오후 1시, 치지직) · 신의상 공개 방송", "source": "https://x.com/aumoe_malihini/status/2138260001332531521"},
     {"name": "감라빛", "date": "2027-01-03", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 3일 일요일 오전 11시) · 3주년 기념 신의상 공개 · 플랫폼은 공지 그림 기준", "source": "https://x.com/rabbitishot_123/status/2138315426472047095"},
@@ -377,6 +377,7 @@
   {"date": "2026-12-31", "name": "감라빛", "kind": "added", "debut_kind": "new_outfit", "note": "신의상 공개 일정 추가(X 검색)"},
   {"date": "2026-12-31", "name": "히나 코모리", "kind": "added", "note": "재데뷔, 날짜 미정 칸에 추가(X 검색)"},
   {"date": "2026-12-31", "name": "야시로", "kind": "added", "debut_kind": "new_outfit", "note": "신의상 공개 일정 추가"},
-  {"date": "2026-12-31", "name": "쉐다르", "kind": "added", "note": "재데뷔, 날짜 미정 칸에 추가"}
+  {"date": "2026-12-31", "name": "쉐다르", "kind": "added", "note": "재데뷔, 날짜 미정 칸에 추가"},
+  {"date": "2026-12-31", "name": "이 신", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
   ]
 }
