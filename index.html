@@ -370,7 +370,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <li>이름 옆 ☆를 누르면 찜할 수 있어요. 찜은 로그인 없이 지금 쓰는 기기와 브라우저에만 저장돼요.</li>
 <li>내 캘린더에 담은 일정은 나중에 바뀌어도 자동으로 고쳐지지 않아요.</li>
 <li id="footVisit" hidden>방문자 수만 세고, 이름이나 IP는 저장하지 않아요.</li>
-<li id="footX" hidden>오늘 데뷔하는 버튜버의 X 공지는 데뷔가 끝나기 전까지 목록에서 자동으로 펼쳐져요. 이때와 "공지 보기"를 누를 때만 X에 연결해서 글을 불러와요.</li>
+<li id="footX" hidden>X 공지는 "공지 보기"를 누를 때만 펼쳐지고, 이때만 X에 연결해서 글을 불러와요.</li>
 <li><b>무공지 데뷔 버튜버</b> 탭은 치지직 방송에 붙은 버튜버 태그(버추얼·VTuber 등)와 '1일차' 표시를 기준으로 자동으로 모으고 있어요. 버튜버 태그가 없는 방송은 빠질 수 있고, 태그를 잘못 단 방송이나 1일차에 놓친 방송은 운영자가 직접 더하거나 빼요.</li>
 </ul>
 </section>
@@ -760,7 +760,7 @@ async function load(){
 load();
 /* 1분마다: 지난 데뷔가 바뀌었을 때만 다시 그림(펼친 X 글이 닫히지 않게) */
 setInterval(()=>{if(data.length&&pastSig(kstNow())!==lastSig)renderAll()},60000);
-/* 공지 보기: vtdb.co.kr에서만. 누르거나 오늘 데뷔가 화면에 가까워질 때 처음으로 X 공식 위젯(platform.x.com/widgets.js)을 불러와 그 자리에 글을 펼침 */
+/* 공지 보기: vtdb.co.kr에서만. 누를 때 처음으로 X 공식 위젯(platform.x.com/widgets.js)을 불러와 그 자리에 글을 펼침 */
 let xP=null;const xCache=new Map();
 const loadX=()=>xP||(xP=new Promise((res,rej)=>{if(window.twttr&&window.twttr.widgets)return res(window.twttr);const sc=document.createElement('script');sc.src='https://platform.x.com/widgets.js';sc.async=true;sc.charset='utf-8';sc.onload=()=>{const t=window.twttr;if(t&&t.ready)t.ready(res);else{xP=null;rej()}};sc.onerror=()=>{xP=null;sc.remove();rej()};document.head.appendChild(sc)}));
 const xTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -773,13 +773,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.xbtn');if
  if(b.getAttribute('aria-expanded')==='true'){b.setAttribute('aria-expanded','false');b.textContent='공지 보기';box.hidden=true;xCache.delete(src);xShut.add(src);return}
  xShut.delete(src);openX(b,box)});
 function openX(b,box){const src=b.dataset.src;b.setAttribute('aria-expanded','true');b.textContent='공지 접기';box.hidden=false;xCache.set(src,box);if(!box.dataset.st||box.dataset.st==='fail')fillX(box,src)}
-/* 오늘 데뷔(끝난 사람 제외)의 X 공지는 화면에 가까워지면 자동으로 펼침. 방문자가 접은 글은 다시 펼치지 않음 */
 const xShut=new Set();let xIO=null;
-function autoX(now){if(xIO){xIO.disconnect();xIO=null}if(!XEMB||!('IntersectionObserver' in window))return;
- xIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;xIO.unobserve(e.target);const b=e.target.querySelector('button.xbtn'),box=e.target.querySelector('.xemb');if(b&&box&&b.getAttribute('aria-expanded')!=='true'&&!xShut.has(b.dataset.src)&&!xCache.has(b.dataset.src))openX(b,box)}),{rootMargin:'0px 0px 300px 0px'});
- /* 공유 링크로 온 사람이 오늘 데뷔면 그 사람 것만 펼침(위쪽 글에 밀려나지 않게) */
- let its=[...document.querySelectorAll('#list .item')].filter(it=>it.dataset.date===now.date),v='';try{v=new URLSearchParams(location.search).get('v')||''}catch(e){}
- const me=its.filter(it=>v&&it.dataset.nm===v);its=me.length?me:its.filter(it=>{const r=recOf(it);return r&&!started(r,now)});its.forEach(it=>xIO.observe(it))}
+/* 오늘 데뷔 공지 자동 펼침은 운영자 요청으로 끔(12/30). 공지는 "공지 보기"를 누를 때만 펼침 */
+function autoX(now){if(xIO){xIO.disconnect();xIO=null}}
 if(XEMB){const f=document.getElementById('footX');if(f)f.hidden=false}
 }
 
