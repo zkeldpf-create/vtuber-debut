@@ -57,6 +57,13 @@ header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "hist" "notice" "info";gap:28px;align-items:start}
 .cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}.notice{grid-area:notice}.info{grid-area:info}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.calhint{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 16px;border-radius:16px;background:light-dark(#f6e8ee,#33242c);border:2px solid var(--pink)}
+.calhint .chi{font-size:26px;line-height:1;flex:none}
+.calhint p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.calhint b{font:400 22px/1.3 Jua,sans-serif;color:var(--pinkd)}
+.calhint span{font-size:15px;color:var(--ink)}
+.calhint .narrow{display:none}
+@media(max-width:600px){.calhint .wide{display:none}.calhint .narrow{display:inline}.calhint b{font-size:19px}.calhint{padding:10px 12px;gap:10px}.calhint .chi{font-size:22px}}
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .calhead h2{font:400 30px/1.1 Jua,sans-serif;margin:0;flex:1;text-align:center}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -270,6 +277,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <main class="band">
 <div class="wrap">
 <section class="cal" aria-label="월별 달력">
+<div class="calhint" id="calHint"><span class="chi" aria-hidden="true">👆</span><p><b class="wide">캘린더에서 버튜버 이름을 눌러 보세요!</b><b class="narrow">캘린더에서 날짜를 눌러 보세요!</b><span>데뷔 시간과 공지, 방송 채널을 바로 볼 수 있어요.</span></p></div>
 <div class="calhead">
 <button class="nav" id="prev" aria-label="이전 달">‹</button>
 <h2 id="mTitle">달력</h2>
