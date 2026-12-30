@@ -169,6 +169,12 @@ header.band{padding-top:max(64px,clamp(24px,4vw,52px))}
 .mon{margin:20px 0 2px;font:400 24px/1.2 Jua,sans-serif;color:var(--ink)}
 #ud [hidden],#past [hidden]{display:none}
 .tablead{margin:6px 0 0;font-size:14px;color:var(--soft)}
+body[data-tab=ng] .list .filters,body[data-tab=ng] .list .srch,body[data-tab=ng] .list .fstat{display:none}
+.ngi{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
+.ngi a{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.ngi a:hover{text-decoration:underline}
+.ngi .ngt{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ngi .ngm{margin:2px 0 0;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
 details{margin-top:22px;background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
@@ -289,6 +295,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button type="button" role="tab" class="tab" id="tabUp" aria-selected="true" aria-controls="panUp">데뷔 예정</button>
 <button type="button" role="tab" class="tab" id="tabUd" aria-selected="false" aria-controls="panUd" tabindex="-1">날짜 미정 <span id="udN" class="tabn"></span></button>
 <button type="button" role="tab" class="tab" id="tabPast" aria-selected="false" aria-controls="panPast" tabindex="-1">지난 데뷔 <span id="pastN" class="tabn"></span></button>
+<button type="button" role="tab" class="tab" id="tabNg" aria-selected="false" aria-controls="panNg" tabindex="-1">무공지 데뷔 버튜버 <span id="ngN" class="tabn"></span></button>
 </div>
 <div role="tabpanel" id="panUp" aria-labelledby="tabUp" tabindex="-1">
 <div id="list"><p class="empty-msg">일정을 불러오는 중이에요.</p></div>
@@ -303,6 +310,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div role="tabpanel" id="panPast" aria-labelledby="tabPast" tabindex="-1" hidden>
 <div id="past"></div>
 <button type="button" class="morebtn" id="pastMore" aria-controls="past" aria-expanded="false" hidden></button>
+</div>
+<div role="tabpanel" id="panNg" aria-labelledby="tabNg" tabindex="-1" hidden>
+<p class="tablead">치지직에서 '1일차' 표시가 붙은 버튜버 방송을 자동으로 모은 목록이에요. 데뷔 공지가 없었는지 하나씩 확인한 건 아니에요. 데뷔 캘린더에 있는 분은 빼고, 데뷔한 날짜별로 최근 45일까지 보여 줘요.</p>
+<p class="tablead" id="ngUpd" hidden></p>
+<div id="ng"><p class="empty-msg">목록을 불러오는 중이에요.</p></div>
 </div>
 </section>
 <section class="hist" id="histBox" aria-label="추가 기록" hidden>
@@ -574,8 +586,8 @@ function foldUd(){
   b.hidden=false;b.setAttribute('aria-expanded',String(udOpen));b.textContent=udOpen?'접기':`더보기 · ${hid}명 더`;
 }
 $('udMore').addEventListener('click',()=>{udOpen=!udOpen;foldUd();if(!udOpen)$('tabUd').scrollIntoView({block:'nearest'})});
-const TABS={up:['tabUp','panUp'],ud:['tabUd','panUd'],past:['tabPast','panPast']};
-const HASH={past:'#past',ud:'#undated',up:''};const fromHash=()=>location.hash==='#past'?'past':location.hash==='#undated'?'ud':'up';
+const TABS={up:['tabUp','panUp'],ud:['tabUd','panUd'],past:['tabPast','panPast'],ng:['tabNg','panNg']};
+const HASH={past:'#past',ud:'#undated',up:'',ng:'#nogongji'};const fromHash=()=>location.hash==='#past'?'past':location.hash==='#undated'?'ud':location.hash==='#nogongji'?'ng':'up';
 function setTab(k,focus,noHash){
   Object.entries(TABS).forEach(([n,[t,p]])=>{const on=n===k;$(t).setAttribute('aria-selected',String(on));$(t).tabIndex=on?0:-1;$(p).hidden=!on});
   document.body.dataset.tab=k;
@@ -585,7 +597,8 @@ function setTab(k,focus,noHash){
 $('tabUp').addEventListener('click',()=>setTab('up'));
 $('tabPast').addEventListener('click',()=>setTab('past'));
 $('tabUd').addEventListener('click',()=>setTab('ud'));
-document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','ud','past'];const cur=ks.findIndex(k=>$(TABS[k][0]).getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(cur+1)%3;else if(e.key==='ArrowLeft')n=(cur+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
+$('tabNg').addEventListener('click',()=>setTab('ng'));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const ks=['up','ud','past','ng'];const L=ks.length;const cur=ks.findIndex(k=>$(TABS[k][0]).getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(cur+1)%L;else if(e.key==='ArrowLeft')n=(cur+L-1)%L;else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;if(n===null)return;e.preventDefault();setTab(ks[n],true)});
 window.addEventListener('hashchange',()=>setTab(fromHash(),false,true));
 setTab(fromHash(),false,true);
 let lastSig='';
@@ -660,6 +673,7 @@ async function load(){
     if(j.updated){const d=new Date(j.updated);$('sUpd').textContent=isNaN(d)?String(j.updated):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
     if(!view){const n=kstNow().date.split('-').map(Number);view=[n[0],n[1]]}
     favLab();renderAll();openShared();
+    ngSetCal([...data,...undated,...postponed]);
   }catch(e){
     $('list').innerHTML='<p class="empty-msg">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>';
     $('next').textContent='일정을 불러오지 못했어요';
@@ -707,6 +721,47 @@ const VISIT_API='https://lucky-wind-2d26vtdb-visits.zkeldpf.workers.dev/';
     document.getElementById('vTotal').textContent=f(j.total);
     document.getElementById('visits').hidden=false;
   }).catch(()=>{});
+})();
+
+/* 무공지 데뷔 버튜버: 내 크롬 확장 프로그램이 치지직 화면의 '1일차' 표시를 읽어 Cloudflare Worker(VISIT_API 주소의 /day1)로 보낸 목록.
+   vtdb.co.kr에서만 불러오고, 캘린더(debuts.json)에 있는 채널은 치지직 주소와 이름으로 뺌. 받은 글자는 textContent로만 넣음 */
+let ngData=null,ngErr='',ngCal=null;
+function ngSetCal(list){ngCal=list;renderNg()}
+function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g,'')}
+function ngTokens(s){return String(s||'').toLowerCase().split(/[\s()\[\]|/·,]+/).map(ngKey).filter(t=>t.length>=2)}
+function renderNg(){
+  const g=id=>document.getElementById(id),box=g('ng'),cnt=g('ngN'),upd=g('ngUpd');
+  const msg=t=>{const p=document.createElement('p');p.className='empty-msg';p.textContent=t;box.replaceChildren(p);cnt.textContent=''};
+  if(ngErr==='host')return msg('이 목록은 vtdb.co.kr에서만 보여요.');
+  if(ngErr)return msg('목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.');
+  if(!ngData||!ngCal)return;
+  const ids=new Set(),names=new Set();
+  for(const r of ngCal){
+    const m=/chzzk\.naver\.com\/(?:live\/)?([0-9a-f]{32})/.exec((r&&r.channels&&r.channels.chzzk)||'');if(m)ids.add(m[1]);
+    const k=ngKey(r&&r.name);if(k.length>=2)names.add(k);ngTokens(String((r&&r.name)||'').replace(/\([^)]*\)/g,' ')).forEach(t=>names.add(t));
+  }
+  const items=(Array.isArray(ngData.items)?ngData.items:[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string'&&x.name)
+    .filter(x=>!ids.has(x.id)&&!names.has(ngKey(x.name))&&!ngTokens(x.name).some(t=>names.has(t)));
+  if(ngData.updated){upd.textContent='마지막으로 받은 시각: '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(ngData.updated));upd.hidden=false}else upd.hidden=true;
+  if(!items.length)return msg(ngData.items&&ngData.items.length?'최근 1일차 버튜버는 모두 데뷔 캘린더에 있는 분이에요.':'아직 모인 방송이 없어요. 치지직에서 1일차 버튜버 방송이 잡히면 여기에 데뷔한 날짜별로 쌓여요.');
+  cnt.textContent=items.length;
+  const fmtDay=new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',month:'long',day:'numeric',weekday:'short'});
+  const fmtT=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'numeric',minute:'2-digit'});
+  const frag=document.createDocumentFragment();let cur='';
+  items.sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:(a.first||0)-(b.first||0));
+  for(const x of items){
+    if(x.day!==cur){cur=x.day;const h=document.createElement('h3');h.className='mon';h.textContent=fmtDay.format(new Date(x.day+'T00:00:00Z'));frag.appendChild(h)}
+    const d=document.createElement('div');d.className='ngi';
+    const a=document.createElement('a');a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name;d.appendChild(a);
+    if(x.title){const t=document.createElement('p');t.className='ngt';t.textContent=x.title;d.appendChild(t)}
+    if(x.first){const m=document.createElement('p');m.className='ngm';m.textContent=fmtT.format(new Date(x.first))+'에 1일차 표시를 봤어요';d.appendChild(m)}
+    frag.appendChild(d);
+  }
+  box.replaceChildren(frag);
+}
+(function(){
+  if(!VISIT_API||!/(^|\.)vtdb\.co\.kr$/.test(location.hostname)){ngErr='host';renderNg();return}
+  fetch(VISIT_API.replace(/\/?$/,'/')+'day1',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{ngData=j&&typeof j==='object'?j:{items:[]};renderNg()}).catch(()=>{ngErr='load';renderNg()});
 })();
 
 /* 공지: notice.json의 {"date":"YYYY-MM-DD","text":"..."}. text가 비어 있거나 파일이 없으면 칸을 숨김 */
