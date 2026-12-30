@@ -312,22 +312,22 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div class="filters" role="group" aria-label="플랫폼으로 거르기">
 <span class="flab" aria-hidden="true">플랫폼</span>
 <button type="button" class="fb pfb pf-chzzk" data-fp="chzzk" aria-pressed="true"><span class="ck" aria-hidden="true"></span>치지직</button>
-<button type="button" class="fb pfb pf-youtube" data-fp="youtube" aria-pressed="false"><span class="ck" aria-hidden="true"></span>유튜브</button>
-<button type="button" class="fb pfb pf-soop" data-fp="soop" aria-pressed="false"><span class="ck" aria-hidden="true"></span>SOOP</button>
-<button type="button" class="fb pfb pf-cime" data-fp="cime" aria-pressed="false"><span class="ck" aria-hidden="true"></span>씨미</button>
+<button type="button" class="fb pfb pf-youtube" data-fp="youtube" aria-pressed="true"><span class="ck" aria-hidden="true"></span>유튜브</button>
+<button type="button" class="fb pfb pf-soop" data-fp="soop" aria-pressed="true"><span class="ck" aria-hidden="true"></span>SOOP</button>
+<button type="button" class="fb pfb pf-cime" data-fp="cime" aria-pressed="true"><span class="ck" aria-hidden="true"></span>씨미</button>
 </div>
 <div class="filters" role="group" aria-label="데뷔 종류로 거르기">
 <span class="flab" aria-hidden="true">종류</span>
-<button type="button" class="fb" data-fk="new" aria-pressed="false"><span class="ck" aria-hidden="true"></span>신규 데뷔</button>
-<button type="button" class="fb" data-fk="redebut" aria-pressed="false"><span class="ck" aria-hidden="true"></span>재데뷔</button>
-<button type="button" class="fb" data-fk="platform_move" aria-pressed="false"><span class="ck" aria-hidden="true"></span>이적</button>
+<button type="button" class="fb" data-fk="new" aria-pressed="true"><span class="ck" aria-hidden="true"></span>신규 데뷔</button>
+<button type="button" class="fb" data-fk="redebut" aria-pressed="true"><span class="ck" aria-hidden="true"></span>재데뷔</button>
+<button type="button" class="fb" data-fk="platform_move" aria-pressed="true"><span class="ck" aria-hidden="true"></span>이적</button>
 </div>
 <div class="filters" role="group" aria-label="찜으로 거르기">
 <span class="flab" aria-hidden="true">찜</span>
 <button type="button" class="fb fav" id="favBtn" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span id="favTxt">찜한 버튜버만</span></button>
 </div>
 <div class="srch"><label for="q" class="sr">이름으로 찾기</label><input type="search" id="q" placeholder="이름으로 찾기" autocomplete="off" spellcheck="false"></div>
-<div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 모두 끄기</button></div>
+<div class="fstat"><span id="fCount" aria-live="polite"></span><button type="button" class="fclear" id="fClear" hidden>필터 처음대로</button></div>
 <div class="tabs" role="tablist" aria-label="목록 고르기">
 <button type="button" role="tab" class="tab" id="tabUp" aria-selected="true" aria-controls="panUp">데뷔 예정</button>
 <button type="button" role="tab" class="tab" id="tabUd" aria-selected="false" aria-controls="panUd" tabindex="-1">날짜 미정 <span id="udN" class="tabn"></span></button>
@@ -417,11 +417,12 @@ const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
 let data=[],postponed=[],undated=[],view=null;
-const fP=new Set(['chzzk']),fK=new Set();
-const fOn=()=>fP.size>0||fK.size>0||favOnly||!!qStr;
+const ALLP=['chzzk','youtube','soop','cime'],ALLK=['new','redebut','platform_move'];const fP=new Set(ALLP),fK=new Set(ALLK);
+const pAll=()=>!fP.size||ALLP.every(x=>fP.has(x)),kAll=()=>!fK.size||ALLK.every(x=>fK.has(x));
+const fOn=()=>!pAll()||!kAll()||favOnly||!!qStr;
 let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
 
-const match=r=>qStr?norm(r.name).includes(qStr):(!favOnly||favs.has(r.name))&&(!fP.size||pfs(r).some(x=>fP.has(x)))&&(!fK.size||fK.has(r.debut_kind));
+const match=r=>qStr?norm(r.name).includes(qStr):(!favOnly||favs.has(r.name))&&(pAll()||pfs(r).some(x=>fP.has(x)))&&(kAll()||fK.has(r.debut_kind));
 const isOk=r=>r.status==='confirmed';
 /* 지난 데뷔 = 날짜가 지난 것만. 오늘 데뷔는 자정(한국 시간)까지 데뷔 예정 맨 위 "오늘 데뷔"에 남음 */
 const isPast=(r,now)=>r.date<now.date;
@@ -515,7 +516,7 @@ function groupHtml(rows,pre){pre=pre||'d-';
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
-  $('list').innerHTML=up.length?groupHtml(up):(!qStr&&favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 모두 꺼 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
+  $('list').innerHTML=up.length?groupHtml(up):(!qStr&&favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
   $('fCount').innerHTML=qStr?`검색 결과 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''} · 필터와 상관없이 전체에서 찾았어요`:fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
   $('fClear').hidden=!fOn();
   foldList();
@@ -594,7 +595,7 @@ const PAST_MAX=20;let pastOpen=false;
 function renderPast(now){
   const all=data.filter(r=>isPast(r,now)),past=all.filter(match);
   $('pastN').textContent=past.length?String(past.length):'';
-  if(!past.length){$('past').innerHTML=`<p class="empty-msg">${all.length?'고른 조건에 맞는 지난 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'아직 지난 데뷔가 없어요.'}</p>`;$('pastMore').hidden=true;return}
+  if(!past.length){$('past').innerHTML=`<p class="empty-msg">${all.length?'고른 조건에 맞는 지난 데뷔가 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.':'아직 지난 데뷔가 없어요.'}</p>`;$('pastMore').hidden=true;return}
   const rows=past.slice().sort((a,b)=>(b.date+(b.time||'99')).localeCompare(a.date+(a.time||'99')));
   const bm={};rows.forEach(r=>{const k=r.date.slice(0,7);(bm[k]=bm[k]||[]).push(r)});
   $('past').innerHTML=Object.keys(bm).sort().reverse().map(k=>{const [y,m]=k.split('-');const bd={};bm[k].forEach(r=>(bd[r.date]=bd[r.date]||[]).push(r));
@@ -616,7 +617,7 @@ const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}�
 const udShort=w=>{let s=String(w||'').replace(/\d{4}년\s*/g,'').trim();const m=s.match(/^(\d{1,2})월\s*(.*)$/);if(m&&!/~/.test(s))s=m[2];s=s.replace(/^\((.*)\)$/,'$1').replace(/^시기\s*미정$/,'').trim();return s||'미정'};
 function renderUd(ud,ppn=0){
   $('udN').textContent=(ud.length+ppn)?String(ud.length+ppn):'';
-  if(!ud.length){$('ud').innerHTML=ppn?'':`<p class="empty-msg">${(undated.length||postponed.length)?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 모두 꺼 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
+  if(!ud.length){$('ud').innerHTML=ppn?'':`<p class="empty-msg">${(undated.length||postponed.length)?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
   let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,udShort(u.when),'tbd',` data-nm="${esc(u.name)}"`)}).join('');
   foldUd();
 }
@@ -652,7 +653,7 @@ $('nextM').addEventListener('click',()=>{const ms=monthsRange(kstNow());const i=
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('nextM').click()});
 const syncF=()=>{favLab();document.querySelectorAll('.fb[data-fp]').forEach(b=>b.setAttribute('aria-pressed',String(fP.has(b.dataset.fp))));document.querySelectorAll('.fb[data-fk]').forEach(b=>b.setAttribute('aria-pressed',String(fK.has(b.dataset.fk))));renderAll()};
 const favLab=()=>{$('favBtn').setAttribute('aria-pressed',String(favOnly));const n=[...data,...undated,...postponed].filter(r=>favs.has(r.name)).length;$('favTxt').textContent='찜한 버튜버만'+(n?` · ${n}명`:'')};
-const clearF=()=>{favOnly=false;fP.clear();fK.clear();const hadQ=!!qStr;qStr='';$('q').value='';syncF();if(hadQ)qAuto()};
+const clearF=()=>{favOnly=false;fP.clear();fK.clear();ALLP.forEach(x=>fP.add(x));ALLK.forEach(x=>fK.add(x));const hadQ=!!qStr;qStr='';$('q').value='';syncF();if(hadQ)qAuto()};
 let qT=0,qPrev=null;
 const curTab=()=>document.body.dataset.tab||'up';
 const tabHits=()=>({up:$('list').querySelectorAll('.item').length,ud:$('ud').querySelectorAll('.item').length+$('pp').querySelectorAll('.item').length,past:$('past').querySelectorAll('.item').length});
