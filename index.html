@@ -148,6 +148,11 @@ dialog.pop::backdrop{background:rgba(20,16,24,.45)}
 .dk{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.2px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;line-height:1.5}
 .dk.dk-redebut{border-style:double;border-width:3px;padding:0 5px;line-height:1.3}
 .dk.dk-platform_move{border-style:dashed}
+.dk.dk-new{border-color:var(--soft);color:var(--soft)}
+.chip .kt{display:inline-block;font-size:9.5px;font-weight:800;line-height:12px;padding:0 3px;margin-left:3px;border:1.2px solid var(--ink);border-radius:3px;color:var(--ink);vertical-align:1px;white-space:nowrap}
+.chip .kt-new{border-color:var(--soft);color:var(--soft)}
+.chip .kt-redebut{border-style:double;border-width:3px;line-height:8px;padding:0 2px}
+.chip .kt-platform_move{border-style:dashed}
 .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
 .badge.confirmed{background:light-dark(#eeeaed,#302d35);color:var(--ink)}
 .badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
@@ -300,7 +305,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </div>
 <div class="legend" aria-label="데뷔 종류 표시">
 <b>데뷔 종류</b>
-<span>표시 없음: 신규 데뷔(처음 데뷔)</span>
+<span><span class="dk dk-new">신규</span> 처음 데뷔 (날짜별 목록에선 표시 생략)</span>
 <span><span class="dk dk-redebut">재데뷔</span> 전에 데뷔한 적이 있음</span>
 <span><span class="dk dk-platform_move">이적</span> 방송 플랫폼을 옮김</span>
 </div>
@@ -401,6 +406,8 @@ const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p
 const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
 const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
 const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
+const ktTag=r=>{const k=r&&r.debut_kind;return DK[k]?`<span class="kt kt-${k}">${k==='new'?'신규':DK[k]}</span>`:''};
+const dkAll=r=>{const k=r&&r.debut_kind;return DK[k]?`<span class="dk dk-${k}">${k==='new'?'신규':DK[k]}</span>`:''};
 const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
 const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
 const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
@@ -455,7 +462,7 @@ function renderCal(now){
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
     const CM=its.length>4?3:4;
-    const chips=its.slice(0,CM).map(r=>`<button type="button" class="chip ${esc(r.status)}" data-nm="${esc(r.name)}" data-d="${ds}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}" aria-label="${esc((r.time?r.time+' ':'시간 미정 ')+r.name+', 공지와 채널 보기')}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</button>`).join('');
+    const chips=its.slice(0,CM).map(r=>`<button type="button" class="chip ${esc(r.status)}" data-nm="${esc(r.name)}" data-d="${ds}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}" aria-label="${esc((r.time?r.time+' ':'시간 미정 ')+r.name+(DK[r.debut_kind]?' '+DK[r.debut_kind]:'')+', 공지와 채널 보기')}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}${ktTag(r)}</button>`).join('');
     const more=its.length>CM?`<div class="more">외 ${its.length-CM}명</div>`:'';
     const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
@@ -713,7 +720,7 @@ function popPerson(r){
   for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))bt.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`);else if(ps.includes(k))no.push(`${lab} 채널 주소 아직 없음`)}
   if(!ps.length)no.push('플랫폼 확인 전');
   const tm=r.time?`<span class="tm">${esc(r.time)}</span>`:'<span class="tm tbd">시간 미정</span>';
-  return `<div class="pp1" data-nm="${esc(r.name)}"><div class="ph">${tm}<span>${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</span>${pfMini(r)}</div>${bt.length?`<div class="pl">${bt.join('')}</div>`:''}${xs&&XEMB?'<div class="xemb" hidden></div>':''}${no.length?`<p class="pno">${no.join(' · ')}</p>`:''}</div>`;
+  return `<div class="pp1" data-nm="${esc(r.name)}"><div class="ph">${tm}<span>${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</span>${pfMini(r)}${dkAll(r)}</div>${bt.length?`<div class="pl">${bt.join('')}</div>`:''}${xs&&XEMB?'<div class="xemb" hidden></div>':''}${no.length?`<p class="pno">${no.join(' · ')}</p>`:''}</div>`;
 }
 function popOpen(ds,nm,from){
   const all=data.filter(x=>x.date===ds&&match(x)),one=nm?all.filter(x=>x.name===nm):[],list=one.length?one:all;if(!list.length)return;
