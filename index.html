@@ -173,6 +173,7 @@ body[data-tab=ng] .list .filters,body[data-tab=ng] .list .srch,body[data-tab=ng]
 .ngi{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
 .ngi a{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .ngi a:hover{text-decoration:underline}
+.ngi a.ngu{color:var(--soft);font-weight:600}
 .ngi .ngt{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ngi .ngm{margin:2px 0 0;font-size:13px;color:var(--soft)}
 @media(max-width:600px){.tabs{gap:2px}.tab{font-size:17px;padding:8px 4px}.tabn{font-size:13px}}
@@ -728,6 +729,10 @@ const VISIT_API='https://lucky-wind-2d26vtdb-visits.zkeldpf.workers.dev/';
 let ngData=null,ngErr='',ngCal=null;
 function ngSetCal(list){ngCal=list;renderNg()}
 function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g,'')}
+/* 치지직 링크의 숨은 안내 글자를 떼고, 이름으로 쓸 수 없는 글자("x" 등)는 "이름 확인 전"으로 */
+const NG_NAMES={'760b72aeb60246ec54009bc2dc45634f':'아시로 링'}; /* 사용자가 알려 준 진짜 이름 */
+const ngClean=s=>String(s||'').replace(/(채널로|채널 홈으로|라이브 엔드로|라이브로|방송으로)\s*이동/g,' ').replace(/\s+/g,' ').trim();
+function ngName(x){if(NG_NAMES[x.id])return NG_NAMES[x.id];const t=ngClean(x.name);if(!t||t==='이름 확인 전'||(t.length<2&&/^[\x00-\x7f]*$/.test(t))||/^(x|close|닫기|프로필|썸네일|profile|thumbnail|image|이미지)$/i.test(t))return '';return t}
 function ngTokens(s){return String(s||'').toLowerCase().split(/[\s()\[\]|/·,]+/).map(ngKey).filter(t=>t.length>=2)}
 function renderNg(){
   const g=id=>document.getElementById(id),box=g('ng'),cnt=g('ngN'),upd=g('ngUpd');
@@ -740,8 +745,9 @@ function renderNg(){
     const m=/chzzk\.naver\.com\/(?:live\/)?([0-9a-f]{32})/.exec((r&&r.channels&&r.channels.chzzk)||'');if(m)ids.add(m[1]);
     const k=ngKey(r&&r.name);if(k.length>=2)names.add(k);ngTokens(String((r&&r.name)||'').replace(/\([^)]*\)/g,' ')).forEach(t=>names.add(t));
   }
-  const items=(Array.isArray(ngData.items)?ngData.items:[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string'&&x.name)
-    .filter(x=>!ids.has(x.id)&&!names.has(ngKey(x.name))&&!ngTokens(x.name).some(t=>names.has(t)));
+  const items=(Array.isArray(ngData.items)?ngData.items:[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string')
+    .map(x=>Object.assign({},x,{name:ngName(x),title:ngClean(x.title)}))
+    .filter(x=>!ids.has(x.id)&&!(x.name&&(names.has(ngKey(x.name))||ngTokens(x.name).some(t=>names.has(t)))));
   if(ngData.updated){upd.textContent='마지막으로 받은 시각: '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(ngData.updated));upd.hidden=false}else upd.hidden=true;
   if(!items.length)return msg(ngData.items&&ngData.items.length?'최근 1일차 버튜버는 모두 데뷔 캘린더에 있는 분이에요.':'아직 모인 방송이 없어요. 치지직에서 1일차 버튜버 방송이 잡히면 여기에 데뷔한 날짜별로 쌓여요.');
   cnt.textContent=items.length;
@@ -752,7 +758,7 @@ function renderNg(){
   for(const x of items){
     if(x.day!==cur){cur=x.day;const h=document.createElement('h3');h.className='mon';h.textContent=fmtDay.format(new Date(x.day+'T00:00:00Z'));frag.appendChild(h)}
     const d=document.createElement('div');d.className='ngi';
-    const a=document.createElement('a');a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name;d.appendChild(a);
+    const a=document.createElement('a');a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name||'이름 확인 전';if(!x.name)a.className='ngu';d.appendChild(a);
     if(x.title){const t=document.createElement('p');t.className='ngt';t.textContent=x.title;d.appendChild(t)}
     if(x.first){const m=document.createElement('p');m.className='ngm';m.textContent=fmtT.format(new Date(x.first))+'에 1일차 표시를 봤어요';d.appendChild(m)}
     frag.appendChild(d);
