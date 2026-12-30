@@ -810,6 +810,8 @@ function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').r
 const NG_NAMES={'760b72aeb60246ec54009bc2dc45634f':'아시로 링'}; /* 사용자가 알려 준 진짜 이름 */
 const ngClean=s=>String(s||'').replace(/(채널로|채널 홈으로|라이브 엔드로|라이브로|방송으로)\s*이동/g,' ').replace(/\s+/g,' ').trim();
 function ngName(x){if(NG_NAMES[x.id])return NG_NAMES[x.id];const t=ngClean(x.name);if(!t||t==='이름 확인 전'||(t.length<2&&/^[\x00-\x7f]*$/.test(t))||/^(x|close|닫기|프로필|썸네일|profile|thumbnail|image|이미지)$/i.test(t))return '';return t}
+/* 치지직 화면 아래 회사 정보를 제목으로 잘못 읽은 글자는 숨김 */
+function ngTitle(s){const t=ngClean(s);return /(주소\s*:|NAVER\s*1784|정자일로|사업자\s*등록|통신판매업|대표이사|고객센터|이용약관|개인정보\s*처리방침|copyright|©)/i.test(t)?'':t}
 function ngTokens(s){return String(s||'').toLowerCase().split(/[\s()\[\]|/·,]+/).map(ngKey).filter(t=>t.length>=2)}
 function renderNg(){
   const g=id=>document.getElementById(id),box=g('ng'),cnt=g('ngN'),upd=g('ngUpd');
@@ -824,7 +826,7 @@ function renderNg(){
   }
   const okX=x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string';
   const byId=new Map();
-  for(const x of (Array.isArray(ngData.items)?ngData.items:[]))if(okX(x))byId.set(x.id,Object.assign({},x,{name:ngName(x),title:ngClean(x.title)}));
+  for(const x of (Array.isArray(ngData.items)?ngData.items:[]))if(okX(x))byId.set(x.id,Object.assign({},x,{name:ngName(x),title:ngTitle(x.title)}));
   /* ng-extra.json: 운영자가 손으로 더한 사람. 같은 채널이 확장 프로그램으로도 오면 한 번만, 이름·날짜는 손으로 적은 것 */
   const exMin=new Date(Date.now()+9*36e5-45*864e5).toISOString().slice(0,10);
   for(const e of ngExtra){if(!okX(e)||e.day<exMin)continue;const w=byId.get(e.id);const nm=ngClean(e.name);
