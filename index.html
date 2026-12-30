@@ -297,7 +297,6 @@ footer p{margin:0 0 6px;max-width:80ch}
 <b>확인 상태</b>
 <span>표시 없음: 본인 공지로 확인</span>
 <span><span class="mk">◐</span> 날짜만 확인, 시간은 확인 전</span>
-<span><span class="mk">※</span> 확인 전 (다른 정리 목록만 근거)</span>
 </div>
 <div class="legend" aria-label="데뷔 종류 표시">
 <b>데뷔 종류</b>
@@ -396,7 +395,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
 const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
-const MARK={partial:'◐',unconfirmed:'※'};
+const MARK={partial:'◐'};
 const PF={chzzk:['치지직','치'],youtube:['유튜브','유'],soop:['SOOP','숲'],cime:['씨미','씨']};
 const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i);
 const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
