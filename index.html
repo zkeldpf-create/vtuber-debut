@@ -153,6 +153,7 @@ dialog.pop::backdrop{background:rgba(20,16,24,.45)}
 .chip .kt-new{border-color:var(--soft);color:var(--soft)}
 .chip .kt-redebut{border-style:double;border-width:3px;line-height:11px;padding:0 2px;vertical-align:0}
 .chip .kt-platform_move{border-style:dashed}
+.dk.dk-new_outfit,.chip .kt-new_outfit{border-color:var(--pink);background:var(--pink);color:var(--p-ink)}
 .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
 .badge.confirmed{background:light-dark(#eeeaed,#302d35);color:var(--ink)}
 .badge.partial{border:1px dashed var(--soft);color:var(--soft);padding:0 7px}
@@ -308,6 +309,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <span><span class="dk dk-new">신규</span> 처음 데뷔 (날짜별 목록에선 표시 생략)</span>
 <span><span class="dk dk-redebut">재데뷔</span> 전에 데뷔한 적이 있음</span>
 <span><span class="dk dk-platform_move">이적</span> 방송 플랫폼을 옮김</span>
+<span><span class="dk dk-new_outfit">신의상</span> 이미 활동 중인 버튜버의 새 의상 공개 (데뷔 수에는 안 셈)</span>
 </div>
 </section>
 
@@ -325,6 +327,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button type="button" class="fb" data-fk="new" aria-pressed="true"><span class="ck" aria-hidden="true"></span>신규 데뷔</button>
 <button type="button" class="fb" data-fk="redebut" aria-pressed="true"><span class="ck" aria-hidden="true"></span>재데뷔</button>
 <button type="button" class="fb" data-fk="platform_move" aria-pressed="true"><span class="ck" aria-hidden="true"></span>이적</button>
+<button type="button" class="fb" data-fk="new_outfit" aria-pressed="true"><span class="ck" aria-hidden="true"></span>신의상</button>
 </div>
 <div class="filters" role="group" aria-label="찜으로 거르기">
 <span class="flab" aria-hidden="true">찜</span>
@@ -405,17 +408,21 @@ const PF={chzzk:['치지직','치'],youtube:['유튜브','유'],soop:['SOOP','�
 const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i);
 const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
 const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
-const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적'};
+const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적',new_outfit:'신의상'};
+/* 신의상 공개는 데뷔가 아니라서 데뷔 수에 넣지 않음 */
+const isOut=r=>!!r&&r.debut_kind==='new_outfit';
+const cntTxt=(a,w)=>{const o=a.filter(isOut).length,d=a.length-o;return [d?`${d}명${w||''}`:'',o?`신의상 ${o}건`:''].filter(Boolean).join(' · ')||'0명'};
+const oAttr=r=>isOut(r)?' data-o="1"':'';
 const ktTag=r=>{const k=r&&r.debut_kind;return DK[k]?`<span class="kt kt-${k}">${k==='new'?'신규':DK[k]}</span>`:''};
 const dkAll=r=>{const k=r&&r.debut_kind;return DK[k]?`<span class="dk dk-${k}">${k==='new'?'신규':DK[k]}</span>`:''};
-const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
+const dkTag=r=>{const k=r&&r.debut_kind;return (k==='redebut'||k==='platform_move'||k==='new_outfit')?`<span class="dk dk-${k}">${DK[k]}</span>`:''};
 const stTag=r=>(r&&(r.status==='partial'||r.status==='unconfirmed'))?`<span class="badge ${r.status}">${LABEL[r.status]}</span>`:'';
 const noteHtml=r=>r&&r.note?`<details class="nt"><summary>설명</summary><p>${esc(r.note)}</p></details>`:'';
 /* 찜: 이 브라우저에만 이름으로 저장 */
 const favs=new Set();try{const a=JSON.parse(localStorage.getItem('vtdb-fav')||'[]');if(Array.isArray(a))a.forEach(x=>typeof x==='string'&&favs.add(x))}catch(e){}
 let favOnly=false;
 const starHtml=r=>`<button type="button" class="star" data-star="${esc(r.name)}" aria-pressed="${favs.has(r.name)}" aria-label="${esc(r.name)} 찜하기"></button>`;
-const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}>${starHtml(r)}<div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?'<span class="badge passed">데뷔 종료</span>':''}</div>${links(r)}${noteHtml(r)}</div></div>`;
+const row=(r,tTxt,tCls,attrs)=>`<div class="item"${attrs||''}>${starHtml(r)}<div class="t ${tCls||''}">${esc(tTxt)}</div><div><div class="nm"><span class="nmt">${esc(r.name)}</span>${pfFull(r)}${dkTag(r)}${stTag(r)}${r&&r.date&&started(r,kstNow())?`<span class="badge passed">${isOut(r)?'공개 종료':'데뷔 종료'}</span>`:''}</div>${links(r)}${noteHtml(r)}</div></div>`;
 const pfFull=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pfl pf-${x}">${PF[x][0]}</span>`).join(''):'<span class="pfl pf-none">플랫폼 확인 전</span>'};
 const pcVar=r=>{const p=pfs(r);const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);return p.length?v(p[0]):'var(--p-none)'};
 const dotBg=r=>{const p=pfs(r);if(p.length<2)return `--pc:${pcVar(r)}`;const v=x=>({chzzk:'var(--p-chzzk)',youtube:'var(--p-yt)',soop:'var(--p-soop)',cime:'var(--p-cime)'}[x]);const st=100/p.length;return 'background:linear-gradient(90deg,'+p.map((x,i)=>`${v(x)} ${i*st}% ${(i+1)*st}%`).join(',')+')'};
@@ -423,7 +430,7 @@ const kstNow=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'
 const dowOf=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)).getUTCDay()};
 const fmtDate=d=>{const[,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일`};
 let data=[],postponed=[],undated=[],view=null;
-const ALLP=['chzzk','youtube','soop','cime'],ALLK=['new','redebut','platform_move'];const fP=new Set(ALLP),fK=new Set(ALLK);
+const ALLP=['chzzk','youtube','soop','cime'],ALLK=['new','redebut','platform_move','new_outfit'];const fP=new Set(ALLP),fK=new Set(ALLK);
 const pAll=()=>!fP.size||ALLP.every(x=>fP.has(x)),kAll=()=>!fK.size||ALLK.every(x=>fK.has(x));
 const fOn=()=>!pAll()||!kAll()||favOnly||!!qStr;
 let qStr='';const norm=s=>String(s||'').toLowerCase().replace(/[\s·._\-()]/g,'');
@@ -440,9 +447,9 @@ const upcoming=now=>data.filter(r=>!isPast(r,now));
 $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
 
 function renderStats(now){
-  const up=upcoming(now);
+  const up=upcoming(now).filter(r=>!isOut(r));
   /* "데뷔 예정" 탭 + "날짜 미정" 탭(데뷔 연기 포함)에 있는 사람만. 지난 데뷔·무공지 데뷔는 세지 않음(날짜가 지나면 저절로 빠짐) */
-  const un=undated.length+postponed.length;
+  const un=undated.filter(r=>!isOut(r)).length+postponed.filter(r=>!isOut(r)).length;
   $('sTotal').textContent=(up.length+un)+'명';
   $('sTotalSub').textContent=un?`날짜 미정 ${un}명 포함`:'';
   const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
@@ -462,11 +469,11 @@ function renderCal(now){
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
     const CM=its.length>4?3:4;
-    const chips=its.slice(0,CM).map(r=>`<button type="button" class="chip ${esc(r.status)}" data-nm="${esc(r.name)}" data-d="${ds}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}" aria-label="${esc((r.time?r.time+' ':'시간 미정 ')+r.name+(DK[r.debut_kind]?' '+DK[r.debut_kind]:'')+', 공지와 채널 보기')}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}${ktTag(r)}</button>`).join('');
+    const chips=its.slice(0,CM).map(r=>`<button type="button" class="chip ${esc(r.status)}" data-nm="${esc(r.name)}" data-d="${ds}"${oAttr(r)} style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}" aria-label="${esc((r.time?r.time+' ':'시간 미정 ')+r.name+(DK[r.debut_kind]?' '+DK[r.debut_kind]:'')+', 공지와 채널 보기')}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}${ktTag(r)}</button>`).join('');
     const more=its.length>CM?`<div class="more">외 ${its.length-CM}명</div>`:'';
     const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
-      ?`<div class="${cls}" data-d="${ds}"><button type="button" class="dcov" data-d="${ds}" aria-haspopup="dialog" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}. 모두 보기"></button><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></div>`
+      ?`<div class="${cls}" data-d="${ds}"><button type="button" class="dcov" data-d="${ds}" aria-haspopup="dialog" aria-label="${m}월 ${d}일, ${cntTxt(its,' 데뷔')}: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}. 모두 보기"></button><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></div>`
       :`<div class="${cls}" data-ds="${ds}"><span class="n">${d}</span></div>`;
   }
   {const tmp=document.createElement('div');tmp.innerHTML=h;const cells=[...tmp.children];const isCur=now.date.slice(0,7)===`${y}-${String(m).padStart(2,'0')}`;let hideN=0;
@@ -493,12 +500,12 @@ const XEMB=/^(www\.)?vtdb\.co\.kr$/.test(location.hostname);
 /* 내 캘린더에 담기: 시간이 있으면 1시간 일정, 없으면 종일 일정 */
 const hasT=r=>/^\d{2}:\d{2}$/.test(r.time||'');
 const canCal=r=>{if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date||''))return false;const n=kstNow();return !isPast(r,n)&&!started(r,n)};
-const shareUrl=nm=>'https://vtdb.co.kr/?v='+encodeURIComponent(nm);
+const shareUrl=(nm,o)=>'https://vtdb.co.kr/?v='+encodeURIComponent(nm)+(o?'&k=o':'');
 const zt=ms=>new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
 const calTimes=r=>{if(hasT(r)){const s=Date.parse(`${r.date}T${r.time}:00+09:00`);return[zt(s),zt(s+36e5)]}const s=Date.parse(r.date+'T00:00:00Z'),d=ms=>new Date(ms).toISOString().slice(0,10).replace(/-/g,'');return[d(s),d(s+864e5)]};
 const chUrl=r=>{const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,,re] of CH)if(typeof c[k]==='string'&&re.test(c[k]))return c[k];return ''};
-const calTitle=r=>`${r.name} ${DK[r.debut_kind]||'데뷔'}${r.status==='unconfirmed'?' (확인 전)':''}`;
-const calDesc=r=>[pfName(r),hasT(r)?'':'시작 시간 미정',okSrc(r.source)?'공지: '+r.source:'','버튜버 데뷔 캘린더: '+shareUrl(r.name),'일정은 바뀔 수 있어요.'].filter(Boolean).join('\n');
+const calTitle=r=>`${r.name} ${isOut(r)?'신의상 공개':DK[r.debut_kind]||'데뷔'}${r.status==='unconfirmed'?' (확인 전)':''}`;
+const calDesc=r=>[pfName(r),hasT(r)?'':'시작 시간 미정',okSrc(r.source)?'공지: '+r.source:'','버튜버 데뷔 캘린더: '+shareUrl(r.name,isOut(r)),'일정은 바뀔 수 있어요.'].filter(Boolean).join('\n');
 const gcal=r=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(r))+'&dates='+calTimes(r).join('/')+'&details='+encodeURIComponent(calDesc(r))+'&location='+encodeURIComponent(chUrl(r));
 const calBox=r=>`<div class="calbox" hidden><a class="lnk" href="${esc(gcal(r))}" target="_blank" rel="noopener noreferrer">구글 캘린더</a>${XEMB?'<button type="button" class="lnk abtn" data-ics>아이폰·다른 캘린더</button>':''}</div>`;
 function icsOf(r){
@@ -506,30 +513,31 @@ function icsOf(r){
   /* 한 줄은 75바이트까지: 넘으면 다음 줄로 접음 */
   const fold=l=>{let o='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b}return o};
   const [a,b]=calTimes(r),v=hasT(r)?'':';VALUE=DATE';
-  let h=0;for(const ch of r.name)h=(h*31+ch.codePointAt(0))>>>0;
+  let h=0;for(const ch of r.name+(isOut(r)?'|o':''))h=(h*31+ch.codePointAt(0))>>>0;
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vtdb.co.kr//debut calendar//KO','METHOD:PUBLISH','BEGIN:VEVENT',`UID:debut-${h.toString(36)}@vtdb.co.kr`,'DTSTAMP:'+zt(Date.now()),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+x(calTitle(r)),'DESCRIPTION:'+x(calDesc(r)),...(chUrl(r)?['LOCATION:'+x(chUrl(r))]:[]),...(hasT(r)?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(calTitle(r)),'TRIGGER:-PT10M','END:VALARM']:[]),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
 }
 const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}const cal=canCal(r);if(cal)a.push('<button type="button" class="lnk abtn" data-cal aria-expanded="false">캘린더에 담기</button>');a.push('<button type="button" class="lnk abtn" data-share>공유</button>');return `<span class="lks">${a.join('')}</span>`+(cal?calBox(r):'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
 function item(r){
-  return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"`);
+  return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"${oAttr(r)}`);
 }
 function groupHtml(rows,pre){pre=pre||'d-';
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
   const nw=kstNow(),td=nw.date;
   /* 오늘 데뷔 중 끝난 사람은 아래로 */
   if(pre==='d-'&&by[td])by[td]=[...by[td].filter(r=>!started(r,nw)),...by[td].filter(r=>started(r,nw))];
-  return Object.keys(by).sort().map(d=>(d===td&&pre==='d-')?`<h3 class="date today-h" id="${pre}${esc(d)}">오늘 데뷔<small>${esc(fmtDate(d))} ${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`:`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${by[d].length}명</small></h3>${by[d].map(item).join('')}`).join('');
+  return Object.keys(by).sort().map(d=>(d===td&&pre==='d-')?`<h3 class="date today-h" id="${pre}${esc(d)}">오늘 데뷔<small>${esc(fmtDate(d))} ${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small></h3>${by[d].map(item).join('')}`:`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small></h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
-  const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match),un=ud.length+pp.length;
+  const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match);
+  const fc=a=>a.filter(r=>!isOut(r)).length,uo=a=>a.filter(isOut).length,n=fc(up)+fc(ud)+fc(pp),un=fc(ud)+fc(pp),on=uo(up)+uo(ud)+uo(pp),ot=on?` · 신의상 ${on}건`:'';
   $('list').innerHTML=up.length?groupHtml(up):(!qStr&&favOnly&&!favs.size)?'<p class="empty-msg">아직 찜한 버튜버가 없어요. 이름 옆 ☆를 눌러 보세요.</p>':(fOn()?'<p class="empty-msg">고른 조건에 맞는 데뷔 예정이 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.</p>':'<p class="empty-msg">예정된 데뷔가 없어요.</p>');
-  $('fCount').innerHTML=qStr?`검색 결과 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''} · 필터와 상관없이 전체에서 찾았어요`:fOn()?`조건에 맞는 데뷔 <b>${up.length+un}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}`:`전체 <b>${up.length+un}명</b> 보는 중`;
+  $('fCount').innerHTML=qStr?`검색 결과 <b>${n}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}${ot} · 필터와 상관없이 전체에서 찾았어요`:fOn()?`조건에 맞는 데뷔 <b>${n}명</b>${un?` (날짜 미정 ${un}명 포함)`:''}${ot}`:`전체 <b>${n}명</b> 보는 중${ot}`;
   $('fClear').hidden=!fOn();
   foldList();
   renderPast(now);
-  renderUd(ud,pp.length);
+  renderUd(ud,fc(pp));
   $('ppWrap').hidden=!pp.length;
-  $('pp').innerHTML=pp.map(p=>row(p,'연기','tbd',` data-nm="${esc(p.name)}"`)).join('');
+  $('pp').innerHTML=pp.map(p=>row(p,'연기','tbd',` data-nm="${esc(p.name)}"${oAttr(p)}`)).join('');
   restoreX();
   autoX(now);
 }
@@ -568,10 +576,11 @@ $('histMoreBtn').addEventListener('click',()=>{histOpen=!histOpen;foldHist();if(
 function histDay(d,its){
   const rev=its.slice().reverse();
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
-  const cnt=[add.length?`추가 ${add.length}명`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
-  const chip=h=>{const r=data.find(x=>x.name===h.name);
-    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}">${pfMini(r)}${esc(h.name)}<small>${esc(fmtDate(r.date))}</small></button>`;
-    const u=undated.find(x=>x.name===h.name)||postponed.find(x=>x.name===h.name);
+  const ho=h=>h.debut_kind==='new_outfit',ao=add.filter(ho).length,ad=add.length-ao,hm=h=>x=>x.name===h.name&&isOut(x)===ho(h);
+  const cnt=[ad?`추가 ${ad}명`:'',ao?`신의상 ${ao}건`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
+  const chip=h=>{const r=data.find(hm(h));
+    if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}"${oAttr(r)}>${pfMini(r)}${esc(h.name)}${isOut(r)?'<span class="kt kt-new_outfit">신의상</span>':''}<small>${esc(fmtDate(r.date))}</small></button>`;
+    const u=undated.find(hm(h))||postponed.find(hm(h));
     return u?`<button class="hchip" data-ud="1" data-nm="${esc(h.name)}">${pfMini(u)}${esc(h.name)}<small>${esc(u.when||(undated.includes(u)?'날짜 미정':'데뷔 연기'))}</small></button>`:`<span class="hchip gone">${esc(h.name)}</span>`};
   return `<div class="hday"><h3>${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${esc(cnt)}</small></h3>`
     +(add.length?`<div class="hchips">${add.map(chip).join('')}</div>`:'')
@@ -586,7 +595,7 @@ function renderHist(){
   foldHist();
 }
 function goDate(ds,nm){
-  const fid=()=>{const r=nm&&data.find(x=>x.name===nm);if(r)return document.getElementById((isPast(r,kstNow())?'p-':'d-')+ds);return document.getElementById('d-'+ds)||document.getElementById('p-'+ds)};
+  const fid=()=>{const r=nm&&(data.find(x=>x.name===nm&&x.date===ds)||data.find(x=>x.name===nm));if(r)return document.getElementById((isPast(r,kstNow())?'p-':'d-')+ds);return document.getElementById('d-'+ds)||document.getElementById('p-'+ds)};
   let t=fid();
   if(!t&&fOn()){clearF();t=fid()}
   if(!t)return;
@@ -600,12 +609,12 @@ $('histBox').addEventListener('click',e=>{const b=e.target.closest('button.hchip
 const PAST_MAX=20;let pastOpen=false;
 function renderPast(now){
   const all=data.filter(r=>isPast(r,now)),past=all.filter(match);
-  $('pastN').textContent=past.length?String(past.length):'';
+  const pdn=past.filter(r=>!isOut(r)).length;$('pastN').textContent=pdn?String(pdn):'';
   if(!past.length){$('past').innerHTML=`<p class="empty-msg">${all.length?'고른 조건에 맞는 지난 데뷔가 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.':'아직 지난 데뷔가 없어요.'}</p>`;$('pastMore').hidden=true;return}
   const rows=past.slice().sort((a,b)=>(b.date+(b.time||'99')).localeCompare(a.date+(a.time||'99')));
   const bm={};rows.forEach(r=>{const k=r.date.slice(0,7);(bm[k]=bm[k]||[]).push(r)});
   $('past').innerHTML=Object.keys(bm).sort().reverse().map(k=>{const [y,m]=k.split('-');const bd={};bm[k].forEach(r=>(bd[r.date]=bd[r.date]||[]).push(r));
-    return `<h3 class="mon">${y}년 ${Number(m)}월</h3>`+Object.keys(bd).sort().reverse().map(d=>`<h4 class="date" id="p-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${bd[d].length}명</small></h4>${bd[d].map(item).join('')}`).join('')}).join('');
+    return `<h3 class="mon">${y}년 ${Number(m)}월</h3>`+Object.keys(bd).sort().reverse().map(d=>`<h4 class="date" id="p-${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${cntTxt(bd[d])}</small></h4>${bd[d].map(item).join('')}`).join('')}).join('');
   foldPast();
 }
 function foldPast(){
@@ -622,9 +631,9 @@ const udKey=u=>{const w=String(u.when||'');const m=w.match(/(\d{4})년\s*(\d{1,2
 const udLabel=k=>k==='999999'?'시기 미정':k.endsWith('99')?`${k.slice(0,4)}년 (달 미정)`:`${k.slice(0,4)}년 ${Number(k.slice(4))}월`;
 const udShort=w=>{let s=String(w||'').replace(/\d{4}년\s*/g,'').trim();const m=s.match(/^(\d{1,2})월\s*(.*)$/);if(m&&!/~/.test(s))s=m[2];s=s.replace(/^\((.*)\)$/,'$1').replace(/^시기\s*미정$/,'').trim();return s||'미정'};
 function renderUd(ud,ppn=0){
-  $('udN').textContent=(ud.length+ppn)?String(ud.length+ppn):'';
+  const udn=ud.filter(r=>!isOut(r)).length+ppn;$('udN').textContent=udn?String(udn):'';
   if(!ud.length){$('ud').innerHTML=ppn?'':`<p class="empty-msg">${(undated.length||postponed.length)?'고른 조건에 맞는 날짜 미정 데뷔가 없어요. 필터를 바꾸거나 “필터 처음대로”를 눌러 보세요.':'날짜 미정인 데뷔가 없어요.'}</p>`;$('udMore').hidden=true;return}
-  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,udShort(u.when),'tbd',` data-nm="${esc(u.name)}"`)}).join('');
+  let last='';$('ud').innerHTML=ud.map(u=>{const k=udKey(u);const h=k!==last?`<h3 class="mon">${esc(udLabel(k))}</h3>`:'';last=k;return h+row(u,udShort(u.when),'tbd',` data-nm="${esc(u.name)}"${oAttr(u)}`)}).join('');
   foldUd();
 }
 function foldUd(){
@@ -674,7 +683,7 @@ $('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{qStr=no
 document.querySelectorAll('.fb[data-fp],.fb[data-fk]').forEach(b=>b.addEventListener('click',()=>{const set=b.dataset.fp?fP:fK,k=b.dataset.fp||b.dataset.fk;set.has(k)?set.delete(k):set.add(k);syncF()}));
 $('fClear').addEventListener('click',()=>{clearF();const f=document.querySelector('.fb');if(f)f.focus()});
 $('favBtn').addEventListener('click',()=>{favOnly=!favOnly;syncF()});
-const recOf=el=>{const it=el.closest('.item'),nm=it&&it.dataset.nm,same=x=>x.name===nm;return it&&(data.find(x=>same(x)&&x.date===it.dataset.date)||data.find(same)||undated.find(same)||postponed.find(same))};
+const recOf=el=>{const it=el.closest('.item'),nm=it&&it.dataset.nm,same=x=>x.name===nm&&isOut(x)===(it.dataset.o==='1');return it&&(data.find(x=>same(x)&&x.date===it.dataset.date)||data.find(same)||undated.find(same)||postponed.find(same))};
 const flashTxt=(b,t)=>{b.textContent=t;setTimeout(()=>{b.textContent='공유'},1800)};
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-star],[data-cal],[data-ics],[data-share]');if(!b)return;
@@ -683,7 +692,7 @@ document.addEventListener('click',async e=>{
   const r=recOf(b);if(!r)return;
   if(b.dataset.cal!==undefined){const x=b.closest('.item').querySelector('.calbox');x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));return}
   if(b.dataset.ics!==undefined){const u=URL.createObjectURL(new Blob([icsOf(r)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='debut.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
-  const url=shareUrl(r.name),text=r.date?`${r.name} · ${fmtDate(r.date)} ${hasT(r)?r.time:'시간 미정'} ${DK[r.debut_kind]||'데뷔'}`:`${r.name} · ${r.when||'데뷔 연기'}`;
+  const url=shareUrl(r.name,isOut(r)),text=r.date?`${r.name} · ${fmtDate(r.date)} ${hasT(r)?r.time:'시간 미정'} ${isOut(r)?'신의상 공개':DK[r.debut_kind]||'데뷔'}`:`${r.name} · ${r.when||'데뷔 연기'}`;
   if(XEMB&&navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'버튜버 데뷔 캘린더',text,url});return}catch(x){if(x&&x.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+'\n'+url);flashTxt(b,'링크 복사됨')}
   catch(x){const it=b.closest('.item');let i=it.querySelector('.shurl');if(!i){i=document.createElement('input');i.className='shurl';i.readOnly=true;i.setAttribute('aria-label','공유 링크');b.closest('.lks').after(i)}i.value=url;i.focus();i.select()}
@@ -692,9 +701,9 @@ document.addEventListener('click',async e=>{
 let sharedDone=false;
 function openShared(){
   if(sharedDone)return;sharedDone=true;
-  let nm='';try{nm=new URLSearchParams(location.search).get('v')||''}catch(e){}
+  let nm='',ko=false;try{const q=new URLSearchParams(location.search);nm=q.get('v')||'';ko=q.get('k')==='o'}catch(e){}
   if(!nm)return;
-  const fnd=()=>[...document.querySelectorAll('#list .item,#past .item,#ud .item,#pp .item')].find(x=>x.dataset.nm===nm);
+  const fnd=()=>[...document.querySelectorAll('#list .item,#past .item,#ud .item,#pp .item')].find(x=>x.dataset.nm===nm&&(x.dataset.o==='1')===ko);
   let it=fnd();
   if(!it&&fOn()){clearF();it=fnd()}
   if(!it){$('fCount').textContent='링크의 버튜버를 찾지 못했어요. 이름이 바뀌었거나 목록에서 빠졌을 수 있어요.';$('fCount').scrollIntoView({block:'center'});return}
@@ -723,10 +732,10 @@ function popPerson(r){
   return `<div class="pp1" data-nm="${esc(r.name)}"><div class="ph">${tm}<span>${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</span>${pfMini(r)}${dkAll(r)}</div>${bt.length?`<div class="pl">${bt.join('')}</div>`:''}${xs&&XEMB?'<div class="xemb" hidden></div>':''}${no.length?`<p class="pno">${no.join(' · ')}</p>`:''}</div>`;
 }
 function popOpen(ds,nm,from){
-  const all=data.filter(x=>x.date===ds&&match(x)),one=nm?all.filter(x=>x.name===nm):[],list=one.length?one:all;if(!list.length)return;
+  const all=data.filter(x=>x.date===ds&&match(x)),one=nm?all.filter(x=>x.name===nm&&(!from||!from.dataset||isOut(x)===(from.dataset.o==='1'))):[],list=one.length?one:all;if(!list.length)return;
   const [y,mo,d]=ds.split('-').map(Number),dl=`${mo}월 ${d}일 ${DOW[dowOf(ds)]}요일`;
   const dg=$('pop');popBack=from||null;
-  $('popT').textContent=one.length?one[0].name:`${dl} 데뷔 ${list.length}명`;
+  $('popT').textContent=one.length?one[0].name:`${dl} ${list.some(isOut)?cntTxt(list,' 데뷔'):'데뷔 '+list.length+'명'}`;
   $('popB').innerHTML=(one.length?`<p class="pno" style="margin:0 0 4px">${esc(dl)}</p>`:'')+list.map(popPerson).join('');
   const g=$('popGo');g.dataset.d=ds;g.dataset.nm=one.length?one[0].name:'';g.textContent=one.length?'날짜별 목록에서 보기':'날짜별 목록에서 그날 보기';
   if(dg.open){$('popX').focus();return}
