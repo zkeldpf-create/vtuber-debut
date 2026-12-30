@@ -120,7 +120,7 @@
     {"name": "레블 로엔", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/22 데뷔 RT 이벤트 글 \"우리 곧 봐요\" #신인버튜버 · 날짜 미발표 · 플랫폼은 본인 프로필 기준(\"치지직에서 방송 예정\")", "source": "https://x.com/reble2438/status/2135490152340599174", "channels": {"chzzk": "https://chzzk.naver.com/fe29758506e5255dd9a5452d3f838d41"}},
     {"name": "아오 AO", "when": "2027년 2월 초", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 X 프로필 \"2월초 데뷔 예정\"(지금 프로필), 본인 12/1 글 \"2027년 신년 초\" · 날짜·시간 미발표 · 플랫폼과 채널은 본인 프로필·11/25 글의 치지직 링크 기준 · 방문자 제보로 확인", "source": "https://x.com/Ao_0fficial/status/2127686201545298134", "channels": {"chzzk": "https://chzzk.naver.com/74a673eaa76af046ccdbd5c8fe45cdb1"}},
     {"name": "유네리 세루", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/27 글 \"27년 상반기 데뷔 예정\"(12/26 글도 같음) · 날짜·시간 미발표 · 플랫폼은 본인 글의 치지직 링크 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/use_ru/status/2137045859804291448", "channels": {"chzzk": "https://chzzk.naver.com/7c912a581a605c50b5f02eb575d4d821"}},
-    {"name": "이복순", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/25 \"2027년 상반기 치지직 데뷔 예정\"), 날짜·시간 없음", "source": "https://x.com/kettle0109/status/2136424282205139220", "channels": {}}
+    {"name": "이복순", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/25 \"2027년 상반기 치지직 데뷔 예정\"), 날짜·시간 없음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/kettle0109/status/2136424282205139220", "channels": {"chzzk": "https://chzzk.naver.com/3e1998ce8f2d72bca536adf608d636a4"}}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -356,6 +356,7 @@
   {"date": "2026-12-30", "name": "코모리 히나오", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "미즈카미 리츠", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "백소향", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-30", "name": "유네리 세루", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "유네리 세루", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "이복순", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
   ]
 }
