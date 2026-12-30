@@ -349,7 +349,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button type="button" class="morebtn" id="pastMore" aria-controls="past" aria-expanded="false" hidden></button>
 </div>
 <div role="tabpanel" id="panNg" aria-labelledby="tabNg" tabindex="-1" hidden>
-<p class="tablead">치지직에서 '1일차' 표시가 붙은 버튜버 방송을 자동으로 모은 목록이에요. 데뷔 공지가 없었는지 하나씩 확인한 건 아니에요. 데뷔 캘린더에 있는 분은 빼고, 데뷔한 날짜별로 최근 45일까지 보여 줘요.</p>
+<p class="tablead">치지직에서 '1일차' 표시가 붙은 버튜버 방송을 자동으로 모은 목록이에요. 1일차에 놓친 방송은 운영자가 직접 더하기도 해요. 데뷔 공지가 없었는지 하나씩 확인한 건 아니에요. 데뷔 캘린더에 있는 분은 빼고, 데뷔한 날짜별로 최근 45일까지 보여 줘요.</p>
 <p class="tablead" id="ngUpd" hidden></p>
 <div id="ng"><p class="empty-msg">목록을 불러오는 중이에요.</p></div>
 </div>
@@ -371,7 +371,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <li>내 캘린더에 담은 일정은 나중에 바뀌어도 자동으로 고쳐지지 않아요.</li>
 <li id="footVisit" hidden>방문자 수만 세고, 이름이나 IP는 저장하지 않아요.</li>
 <li id="footX" hidden>오늘 데뷔하는 버튜버의 X 공지는 데뷔가 끝나기 전까지 목록에서 자동으로 펼쳐져요. 이때와 "공지 보기"를 누를 때만 X에 연결해서 글을 불러와요.</li>
-<li><b>무공지 데뷔 버튜버</b> 탭은 치지직 방송에 붙은 버튜버 태그(버추얼·VTuber 등)와 '1일차' 표시를 기준으로 자동으로 모으고 있어요. 버튜버 태그가 없는 방송은 빠질 수 있고, 태그를 잘못 단 방송은 운영자가 직접 더하거나 빼요.</li>
+<li><b>무공지 데뷔 버튜버</b> 탭은 치지직 방송에 붙은 버튜버 태그(버추얼·VTuber 등)와 '1일차' 표시를 기준으로 자동으로 모으고 있어요. 버튜버 태그가 없는 방송은 빠질 수 있고, 태그를 잘못 단 방송이나 1일차에 놓친 방송은 운영자가 직접 더하거나 빼요.</li>
 </ul>
 </section>
 </div>
@@ -803,7 +803,7 @@ const VISIT_API='https://lucky-wind-2d26vtdb-visits.zkeldpf.workers.dev/';
 
 /* 무공지 데뷔 버튜버: 내 크롬 확장 프로그램이 치지직 화면의 '1일차' 표시를 읽어 Cloudflare Worker(VISIT_API 주소의 /day1)로 보낸 목록.
    vtdb.co.kr에서만 불러오고, 캘린더(debuts.json)에 있는 채널은 치지직 주소와 이름으로 뺌. 받은 글자는 textContent로만 넣음 */
-let ngData=null,ngErr='',ngCal=null;
+let ngData=null,ngErr='',ngCal=null,ngExtra=[];
 function ngSetCal(list){ngCal=list;renderNg()}
 function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g,'')}
 /* 치지직 링크의 숨은 안내 글자를 떼고, 이름으로 쓸 수 없는 글자("x" 등)는 "이름 확인 전"으로 */
@@ -822,8 +822,14 @@ function renderNg(){
     const m=/chzzk\.naver\.com\/(?:live\/)?([0-9a-f]{32})/.exec((r&&r.channels&&r.channels.chzzk)||'');if(m)ids.add(m[1]);
     const k=ngKey(r&&r.name);if(k.length>=2)names.add(k);ngTokens(String((r&&r.name)||'').replace(/\([^)]*\)/g,' ')).forEach(t=>names.add(t));
   }
-  const items=(Array.isArray(ngData.items)?ngData.items:[]).filter(x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string')
-    .map(x=>Object.assign({},x,{name:ngName(x),title:ngClean(x.title)}))
+  const okX=x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string';
+  const byId=new Map();
+  for(const x of (Array.isArray(ngData.items)?ngData.items:[]))if(okX(x))byId.set(x.id,Object.assign({},x,{name:ngName(x),title:ngClean(x.title)}));
+  /* ng-extra.json: 운영자가 손으로 더한 사람. 같은 채널이 확장 프로그램으로도 오면 한 번만, 이름·날짜는 손으로 적은 것 */
+  const exMin=new Date(Date.now()+9*36e5-45*864e5).toISOString().slice(0,10);
+  for(const e of ngExtra){if(!okX(e)||e.day<exMin)continue;const w=byId.get(e.id);const nm=ngClean(e.name);
+    byId.set(e.id,Object.assign({},w||{title:'',first:0},{id:e.id,day:e.day,name:nm||(w&&w.name)||'',manual:!w}))}
+  const items=[...byId.values()]
     .filter(x=>!ids.has(x.id)&&!(x.name&&(names.has(ngKey(x.name))||ngTokens(x.name).some(t=>names.has(t)))));
   if(ngData.updated){upd.textContent='마지막으로 받은 시각: '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(ngData.updated));upd.hidden=false}else upd.hidden=true;
   if(!items.length)return msg(ngData.items&&ngData.items.length?'최근 1일차 버튜버는 모두 데뷔 캘린더에 있는 분이에요.':'아직 모인 방송이 없어요. 치지직에서 1일차 버튜버 방송이 잡히면 여기에 데뷔한 날짜별로 쌓여요.');
@@ -837,14 +843,19 @@ function renderNg(){
     const d=document.createElement('div');d.className='ngi';
     const a=document.createElement('a');a.href='https://chzzk.naver.com/'+x.id;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.name||'이름 확인 전';if(!x.name)a.className='ngu';d.appendChild(a);
     if(x.title){const t=document.createElement('p');t.className='ngt';t.textContent=x.title;d.appendChild(t)}
-    if(x.first){const m=document.createElement('p');m.className='ngm';m.textContent=fmtT.format(new Date(x.first))+'에 1일차 표시를 봤어요';d.appendChild(m)}
+    const m=document.createElement('p');m.className='ngm';
+    if(x.manual)m.textContent='캘린더 운영자가 직접 더했어요';
+    else if(x.first){const fd=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date(x.first));const n=Math.round((Date.parse(fd+'T00:00:00Z')-Date.parse(x.day+'T00:00:00Z'))/864e5)+1;
+      m.textContent=n<=1?fmtT.format(new Date(x.first))+'에 1일차 표시를 봤어요':fmtDay.format(new Date(fd+'T00:00:00Z'))+' '+n+'일차 방송에서 봤어요'}
+    if(m.textContent)d.appendChild(m);
     frag.appendChild(d);
   }
   box.replaceChildren(frag);
 }
 (function(){
   if(!VISIT_API||!/(^|\.)vtdb\.co\.kr$/.test(location.hostname)){ngErr='host';renderNg();return}
-  fetch(VISIT_API.replace(/\/?$/,'/')+'day1',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{ngData=j&&typeof j==='object'?j:{items:[]};renderNg()}).catch(()=>{ngErr='load';renderNg()});
+  const ex=fetch('ng-extra.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ngExtra=j&&Array.isArray(j.items)?j.items:[]}).catch(()=>{});
+  fetch(VISIT_API.replace(/\/?$/,'/')+'day1',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>ex.then(()=>{ngData=j&&typeof j==='object'?j:{items:[]};renderNg()})).catch(()=>{ngErr='load';renderNg()});
 })();
 
 /* 공지: notice.json의 {"date":"YYYY-MM-DD","text":"..."}. text가 비어 있거나 파일이 없으면 칸을 숨김 */
