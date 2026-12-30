@@ -25,7 +25,7 @@
     {"name": "쿠로사키 아리아", "date": "2027-01-01", "time": "19:00", "status": "partial", "platforms": ["youtube"], "debut_kind": "new", "note": "본인 공지엔 '1월 1일 7시'로만 적힘, 오후 7시는 리스트 기준 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/Kurosaki_aria/status/2133934705657721291", "channels": {"youtube": "https://www.youtube.com/channel/UCaKRr83BI-UVFici54nP3Xw"}},
     {"name": "정미카", "date": "2027-01-01", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/25 \"Live2D Re:Debut\", \"2027.01.01 PM 7:00 치지직 | 정미카\", #재데뷔) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/jungmika_/status/2136327976707145844", "channels": {"chzzk": "https://chzzk.naver.com/12cb5b777f06094b6b513a7f9dc93fdf"}},
     {"name": "천일소", "date": "2027-01-01", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/Cheon1so/status/2136415863607799968", "channels": {"chzzk": "https://chzzk.naver.com/ed3737bcce55796ff6900f45d195f588"}},
-    {"name": "이초", "date": "2027-01-01", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/27 \"더욱 새로워진 2.0 이초의 모습을 오후 8시, 치지직\", 그림 \"NEW 2.0 2027.01.01\") · 2.0 공개라 재데뷔로 넣음", "source": "https://x.com/2_sec_/status/2137168957992022446", "channels": {}},
+    {"name": "이초", "date": "2027-01-01", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/27 \"더욱 새로워진 2.0 이초의 모습을 오후 8시, 치지직\", 그림 \"NEW 2.0 2027.01.01\") · 2.0 공개라 재데뷔로 넣음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/2_sec_/status/2137168957992022446", "channels": {"chzzk": "https://chzzk.naver.com/4bcb3049a43af1f57332622935f036ae"}},
     {"name": "코코 로티", "date": "2027-01-01", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Coco_Roti/status/2136339596636270808", "channels": {"chzzk": "https://chzzk.naver.com/963d1791066a3c021aebf372ef1ae3a5"}},
     {"name": "유지해", "date": "2027-01-01", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"2027.01.01 오후 9시 유지해 2.0 버츄얼 공개\" · 헤스티아 소속 · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/Yo0_Jihae/status/2137518933607653645", "channels": {"chzzk": "https://chzzk.naver.com/674f82169df928bfd9246d134ea4d9ed"}},
     {"name": "얏하무", "date": "2027-01-02", "time": "10:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/yathamu"}},
@@ -348,6 +348,7 @@
   {"date": "2026-12-30", "name": "뮤리꽁", "kind": "changed", "note": "본인 공지로 날짜 확인 (2월 6일)"},
   {"date": "2026-12-30", "name": "이혜인", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "미즈카미 리츠", "kind": "added", "note": "X 검색으로 새로 찾음 (날짜 미정)"},
-  {"date": "2026-12-30", "name": "정미카", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "정미카", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "이초", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
   ]
 }
