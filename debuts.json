@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:42:00+09:00",
+  "updated": "2026-12-30T23:08:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -98,7 +98,10 @@
     {"name": "치나미 이라기", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_iragii/status/2137096142802567199", "channels": {"chzzk": "https://chzzk.naver.com/9745c330b3c7e8792ddb3f5bf5e3f511"}},
     {"name": "시로바케 냐", "date": "2027-02-19", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 1월 19일에서 연기 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/shirobake_nya/status/2135862680246476839", "channels": {"chzzk": "https://chzzk.naver.com/3786ad21ff9cc55243fcb5746d3a0560"}},
     {"name": "백소향", "date": "2027-02-28", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/18 \"백소향 2.0 재데뷔 … 데뷔일 27년 2월 28일\", 치지직, \"정확한 시간은 추후 공지\") · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/baegso_/status/2133815180500881892", "channels": {"chzzk": "https://chzzk.naver.com/9378b95be6ed37af0b457e6790cd2de6"}},
-    {"name": "키사라기 인 치", "date": "2027-05-05", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)", "source": "https://x.com/in_chi_chi/status/2135056417531027880", "channels": {"chzzk": "https://chzzk.naver.com/3b86e7c22636383d47923dd9a9569767"}}
+    {"name": "키사라기 인 치", "date": "2027-05-05", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)", "source": "https://x.com/in_chi_chi/status/2135056417531027880", "channels": {"chzzk": "https://chzzk.naver.com/3b86e7c22636383d47923dd9a9569767"}},
+    {"name": "이 신", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(2027.01.01 오후 6시, 치지직) · 새해 첫날 신의상 공개", "source": "https://x.com/_Shin_0405/status/2135621204375642524"},
+    {"name": "깅효린", "date": "2027-01-01", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 1일 금요일 저녁 7시, 치지직) · 신의상 공개 방송", "source": "https://x.com/Hxlyn_10/status/2133181126902706468"},
+    {"name": "말리히니", "date": "2027-01-23", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(27년 1월 23일 토요일 오후 1시, 치지직) · 신의상 공개 방송", "source": "https://x.com/aumoe_malihini/status/2138260001332531521"}
   ],
   "postponed": [
     {"name": "아르네시아 루", "platforms": ["chzzk"], "debut_kind": "new", "note": "12/30 데뷔 예정이었으나 연기, 2027년 초 목표 · 정확한 날짜는 확정되면 공지 예정 (본인 12/28 공지)", "source": "https://x.com/arnesia_lu/status/2137313026017747159", "channels": {"chzzk": "https://chzzk.naver.com/10ef4fda7724506abcf20e3aac8e1ff6"}}
@@ -363,6 +366,9 @@
   {"date": "2026-12-30", "name": "남궁 하랑", "kind": "added", "note": "X 검색으로 새로 찾음"},
   {"date": "2026-12-30", "name": "세란", "kind": "added", "note": "X 검색으로 새로 찾음"},
   {"date": "2026-12-30", "name": "세란", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-30", "name": "남궁 하랑", "kind": "changed", "note": "SOOP 방송국 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "남궁 하랑", "kind": "changed", "note": "SOOP 방송국 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "이 신", "kind": "added", "debut_kind": "new_outfit", "note": "신의상 공개 일정 추가(X 검색)"},
+  {"date": "2026-12-30", "name": "깅효린", "kind": "added", "debut_kind": "new_outfit", "note": "신의상 공개 일정 추가(X 검색)"},
+  {"date": "2026-12-30", "name": "말리히니", "kind": "added", "debut_kind": "new_outfit", "note": "신의상 공개 일정 추가(X 검색)"}
   ]
 }
