@@ -102,7 +102,7 @@
     {"name": "이 신", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(2027.01.01 오후 6시, 치지직) · 새해 첫날 신의상 공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/_Shin_0405/status/2135621204375642524", "channels": {"chzzk": "https://chzzk.naver.com/8775b3047a658f3f637797c244ba4b34"}},
     {"name": "깅효린", "date": "2027-01-01", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 1일 금요일 저녁 7시, 치지직) · 신의상 공개 방송 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Hxlyn_10/status/2133181126902706468", "channels": {"chzzk": "https://chzzk.naver.com/ead308a8c25ff029890e3694e43c20f0"}},
     {"name": "말리히니", "date": "2027-01-23", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(27년 1월 23일 토요일 오후 1시, 치지직) · 신의상 공개 방송", "source": "https://x.com/aumoe_malihini/status/2138260001332531521"},
-    {"name": "감라빛", "date": "2027-01-03", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 3일 일요일 오전 11시) · 3주년 기념 신의상 공개 · 플랫폼은 공지 그림 기준", "source": "https://x.com/rabbitishot_123/status/2138315426472047095"},
+    {"name": "감라빛", "date": "2027-01-03", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(1월 3일 일요일 오전 11시) · 3주년 기념 신의상 공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/rabbitishot_123/status/2138315426472047095", "channels": {"chzzk": "https://chzzk.naver.com/8c10d0b3eca53a19d8396e276bed1e17"}},
     {"name": "야시로", "date": "2027-01-02", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(12/26 \"2027년 1월 2일 오후 12시, 새로운 의상 공개\") · 데뷔 3주년 기념 신의상 공개 · 치지직(본인 글 기준) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/yasiro__/status/2136717285532578263", "channels": {"chzzk": "https://chzzk.naver.com/d6e680f5b17eba0b078f978dd722c0f3"}}
   ],
   "postponed": [
@@ -380,6 +380,7 @@
   {"date": "2026-12-31", "name": "쉐다르", "kind": "added", "note": "재데뷔, 날짜 미정 칸에 추가"},
   {"date": "2026-12-31", "name": "이 신", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "깅효린", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-31", "name": "야시로", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-31", "name": "야시로", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "감라빛", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
   ]
 }
