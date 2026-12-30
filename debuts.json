@@ -89,7 +89,7 @@
     {"name": "옹식", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/lllow0lll/status/2135333562459345129", "channels": {"chzzk": "https://chzzk.naver.com/32bd2a04ee4e0d020ca79dac53f09888"}},
     {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Lu_ina_/status/2125400211191480493"},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
-    {"name": "코모리 히나오", "date": "2027-01-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/29 글 \"1월 30일 저녁 8시에 정식 데뷔\" · 12/31 23:50 데뷔 전 라이브(유튜브·치지직) 예고 · 처음 날짜는 12/7 글 \"270130\" · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직", "source": "https://x.com/HinaoKomoli/status/2137787531815235860"},
+    {"name": "코모리 히나오", "date": "2027-01-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/29 글 \"1월 30일 저녁 8시에 정식 데뷔\" · 12/31 23:50 데뷔 전 라이브(유튜브·치지직) 예고 · 처음 날짜는 12/7 글 \"270130\" · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/HinaoKomoli/status/2137787531815235860", "channels": {"chzzk": "https://chzzk.naver.com/7a29a492c5b17ddf85f6d81d62e7b556"}},
     {"name": "뮤리꽁", "date": "2027-02-06", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/29 \"치지직 2월 6일 데뷔\", 그림 \"데뷔 D-30\") · 시간 미발표", "source": "https://x.com/myuli_kkong/status/2137986461563760696", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
     {"name": "EP:R", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/eprerror/status/2135762100131918240", "channels": {"chzzk": "https://chzzk.naver.com/fb16dea63af218954fdd82a0897630ea"}},
     {"name": "노노코 노코", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_nonoko/status/2136821875494047947", "channels": {"chzzk": "https://chzzk.naver.com/cc32f4afd6eb6bfb587618080f511037"}},
@@ -352,6 +352,7 @@
   {"date": "2026-12-30", "name": "이초", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "휘령", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-30", "name": "유묘린", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-30", "name": "아키쿤", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-30", "name": "아키쿤", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-30", "name": "코모리 히나오", "kind": "changed", "note": "치지직 채널 링크 추가(캘린더 운영자 확인)"}
   ]
 }
