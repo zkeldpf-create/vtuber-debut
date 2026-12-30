@@ -44,6 +44,7 @@ header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 .stat{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 16px;min-width:110px}
 .stat b{display:block;font:400 34px/1 Jua,sans-serif;color:var(--pinkd)}
 .stat span{font-size:13px}
+.stat .ssub{display:block;font-size:12px;color:var(--soft);margin-top:2px}
 .visits{flex-basis:100%;margin:2px 2px 0;font-size:13px;color:var(--soft);text-align:right}.visits b{color:var(--ink);font-weight:700}.visits[hidden]{display:none}
 @media(max-width:900px){.visits{text-align:left}}
 .next{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 18px;display:inline-block;font-weight:600}
@@ -231,8 +232,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 <div class="tip"><a class="tipbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfUwVC7VfRmT6hnbLqwZ4-lbQXcSfzAEl_dAzS55gA7eIFbPA/viewform" target="_blank" rel="noopener noreferrer">데뷔 제보하기 ↗</a><span>빠진 데뷔가 있으면 X 공지 링크로 알려 주세요. 확인한 뒤에 캘린더에 올려요.</span></div>
 </div>
 <div class="stats">
-<div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span></div>
-<div class="stat"><b id="sOk">–</b><span>본인 공지 확인</span></div>
+<div class="stat"><b id="sTotal">–</b><span>데뷔 예정</span><small id="sTotalSub" class="ssub"></small></div>
 <div class="stat"><b id="sUpd" style="font-size:20px;line-height:1.7">–</b><span>마지막 갱신</span></div>
 <p class="visits" id="visits" hidden>오늘 방문 <b id="vToday">0</b>명 · 누적 <b id="vTotal">0</b>명</p>
 </div>
@@ -396,8 +396,10 @@ $('dows').innerHTML=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
 
 function renderStats(now){
   const up=upcoming(now);
-  $('sTotal').textContent=(up.length+undated.length+postponed.length)+'명';
-  $('sOk').textContent=(up.filter(isOk).length+undated.filter(u=>okSrc(u&&u.source)).length+postponed.filter(u=>okSrc(u&&u.source)).length)+'명';
+  /* "데뷔 예정" 탭 + "날짜 미정" 탭(데뷔 연기 포함)에 있는 사람만. 지난 데뷔·무공지 데뷔는 세지 않음(날짜가 지나면 저절로 빠짐) */
+  const un=undated.length+postponed.length;
+  $('sTotal').textContent=(up.length+un)+'명';
+  $('sTotalSub').textContent=un?`날짜 미정 ${un}명 포함`:'';
   const nx=up.find(r=>r.date>now.date||(r.time&&r.time>=now.time)||(!r.time&&r.date===now.date));
   $('next').innerHTML=nx?`다음 데뷔 · <b>${esc(nx.name)}</b> ${esc(fmtDate(nx.date))} ${esc(nx.time||'시간 미정')}`:'예정된 데뷔가 아직 없어요';
 }
