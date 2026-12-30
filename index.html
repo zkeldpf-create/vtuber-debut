@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>버튜버 데뷔 캘린더</title>
-<meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 날짜를 누르면 그날 데뷔하는 버튜버 목록으로 이동하고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
+<meta name="description" content="데뷔 예정인 한국 버튜버들의 첫 방송 날짜와 시간을 한국 시간으로 모아 보여 주는 달력 페이지입니다. 월별 달력에서 이름이나 날짜를 누르면 그 버튜버의 X 공지와 방송 채널을 바로 열 수 있고, 본인 공지로 확인된 일정만 걸러 볼 수 있고, 확인된 일정마다 X 공지 링크가 붙어 있습니다. 분홍 무대 조명 같은 밝은 색에 큰 달력과 날짜별 목록이 있습니다. 신인 버튜버 데뷔 일정표, 버츄얼 스트리머 첫방 캘린더라고도 부릅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="버튜버 데뷔 캘린더">
@@ -54,7 +54,8 @@ header p{margin:0;font-size:16px;max-width:60ch;color:var(--soft)}
 .tipbtn:hover{background:var(--tint)}
 .tipbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .tip span{font-size:14px;color:var(--soft)}
-main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"cal list" "hist list" "notice list" "info list";gap:28px;align-items:start}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cal cal" "list list" "hist hist" "notice info";gap:28px;align-items:start}
+main .wrap:has(.notice[hidden]){grid-template-areas:"cal cal" "list list" "hist hist" "info info"}
 .cal{grid-area:cal}.list{grid-area:list}.hist{grid-area:hist}.notice{grid-area:notice}.info{grid-area:info}
 .cal{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -66,18 +67,41 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dow{text-align:center;font-size:13px;color:var(--soft);font-weight:600;padding:4px 0}
 .dow:first-child{color:var(--pinkd)}.dow:last-child{color:var(--sky)}
-.day{min-height:96px;border-radius:12px;padding:6px;background:transparent;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day{position:relative;min-height:132px;border-radius:12px;padding:8px;background:transparent;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .day.empty{border:0}
 .day.past{opacity:.45}
 .day.today{border:2px solid var(--pink)}
 .day.has{background:var(--tint)}
-.day .n{font-weight:800;font-size:14px}
-.chip{font-size:11.5px;line-height:1.25;border-radius:6px;padding:1px 3px 1px 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;background:var(--card)}
+.day .n{font-weight:800;font-size:15px;position:relative;z-index:1;pointer-events:none}
+.dcov{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;background:transparent;border-radius:inherit;z-index:0}
+.dcov:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.day .more,.day .dots{position:relative;z-index:1;pointer-events:none}
+button.chip{position:relative;z-index:1;width:100%;border:0;margin:0;text-align:left;color:var(--ink);font-family:inherit}
+button.chip:hover{outline:2px solid var(--pc,var(--line));outline-offset:-1px}
+button.chip:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.chip{font-size:13px;line-height:1.3;border-radius:6px;padding:2px 4px 2px 3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere;background:var(--card)}
 .chip .ct{color:var(--soft);font-weight:600}
 .chip .pf{min-width:14px;height:14px;padding:0 2px;font-size:9px;line-height:14px;margin-right:2px}
 .mk{font-weight:800;color:var(--soft);margin-left:2px}
-.more{font-size:12px;color:var(--soft)}
+.more{font-size:12.5px;color:var(--soft);font-weight:600}
 .dots{display:none;gap:3px;flex-wrap:wrap}
+dialog.pop{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 48px);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(20,16,24,.45)}
+.popin{padding:16px 18px 18px;overflow:auto;max-height:calc(100dvh - 50px)}
+.pophd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pophd h2{font:400 24px/1.2 Jua,sans-serif;margin:0;flex:1;word-break:keep-all}
+.popx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px;line-height:1;flex:none}
+.pp1{border-top:1px solid var(--line);padding:12px 0 10px}
+.pp1:first-of-type{border-top:0}
+.pp1 .ph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:17px}
+.pp1 .ph .tm{font:400 19px/1 Jua,sans-serif;color:var(--pinkd);min-width:48px}
+.pp1 .ph .tm.tbd{font:600 13px/1.3 "Gothic A1",sans-serif;color:var(--soft)}
+.pp1 .pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pp1 .pno{margin:6px 0 0;font-size:13px;color:var(--soft)}
+.pp1 .xemb{margin:8px 0 0}
+.popft{margin-top:6px;display:flex;justify-content:flex-end}
+.popgo{border:0;background:none;color:var(--soft);font-size:13px;font-weight:600;text-decoration:underline;padding:8px 2px;min-height:40px}
+@media(max-width:600px){.pp1 .xemb{margin-left:0}}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--p-none))}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:13px;color:var(--soft)}
 .legend b{color:var(--ink);font-weight:800}
@@ -105,6 +129,7 @@ button:focus-visible,.day:focus-visible{outline:3px solid var(--sky);outline-off
 .fclear[hidden]{display:none}
 .date{margin:18px 0 6px;font:400 20px/1.2 Jua,sans-serif;color:var(--pinkd)}
 .date small{font:600 13px "Gothic A1",sans-serif;color:var(--soft);margin-left:6px}
+@media(min-width:1000px){#list,#past,#ud,#pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}#list>:not(.item),#past>:not(.item),#ud>:not(.item),#pp>:not(.item){grid-column:1/-1}}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line)}
 .item .t{font:400 22px/1 Jua,sans-serif;text-align:center}
 .item .t.tbd{font:600 14px/1.3 "Gothic A1",sans-serif;color:var(--soft);word-break:keep-all}
@@ -208,8 +233,8 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .hist details{margin-top:8px}
 footer{background:light-dark(#2b2830,#0f0e12);color:#ece9ee;font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
-@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cal" "notice" "list" "hist" "info"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
-@media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
+@media(max-width:900px){main .wrap,main .wrap:has(.notice[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "list" "hist" "notice" "info"}header .wrap{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.day{min-height:56px;padding:4px;align-items:center}.chip,.more{display:none}.dots{display:flex;justify-content:center}.day .n{font-size:13px}.cal{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(t!=='dark'&&t!=='light'){try{t=localStorage.getItem('vtdb-theme')}catch(e){t=null}}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t})();</script>
@@ -339,6 +364,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </section>
 </div>
 </main>
+<dialog class="pop" id="pop" aria-labelledby="popT"><div class="popin"><div class="pophd"><h2 id="popT"></h2><button type="button" class="popx" id="popX" aria-label="닫기">×</button></div><div id="popB"></div><div class="popft"><button type="button" class="popgo" id="popGo"></button></div></div></dialog>
 
 <footer class="band">
 <div class="wrap">
@@ -416,11 +442,12 @@ function renderCal(now){
     const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const its=rows.filter(r=>r.date===ds);
     const cls=['day',its.length?'has':'',ds<now.date?'past':'',ds===now.date?'today':''].join(' ');
-    const chips=its.slice(0,3).map(r=>`<div class="chip ${esc(r.status)}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</div>`).join('');
-    const more=its.length>3?`<div class="more">외 ${its.length-3}명</div>`:'';
+    const CM=its.length>4?3:4;
+    const chips=its.slice(0,CM).map(r=>`<button type="button" class="chip ${esc(r.status)}" data-nm="${esc(r.name)}" data-d="${ds}" style="--pc:${pcVar(r)}" title="${esc((r.time?r.time+' ':'')+r.name+' · '+pfName(r))}" aria-label="${esc((r.time?r.time+' ':'시간 미정 ')+r.name+', 공지와 채널 보기')}">${pfMini(r)}${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</button>`).join('');
+    const more=its.length>CM?`<div class="more">외 ${its.length-CM}명</div>`:'';
     const dots=its.map(r=>`<span class="dot" style="${dotBg(r)}"></span>`).join('');
     h+=its.length
-      ?`<button class="${cls}" data-d="${ds}" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}"><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></button>`
+      ?`<div class="${cls}" data-d="${ds}"><button type="button" class="dcov" data-d="${ds}" aria-haspopup="dialog" aria-label="${m}월 ${d}일, ${its.length}명 데뷔: ${esc(its.map(r=>r.name+' '+pfName(r)).join(', '))}. 모두 보기"></button><span class="n">${d}</span>${chips}${more}<span class="dots">${dots}</span></div>`
       :`<div class="${cls}" data-ds="${ds}"><span class="n">${d}</span></div>`;
   }
   {const tmp=document.createElement('div');tmp.innerHTML=h;const cells=[...tmp.children];const isCur=now.date.slice(0,7)===`${y}-${String(m).padStart(2,'0')}`;let hideN=0;
@@ -660,9 +687,44 @@ function openShared(){
 }
 $('grid').addEventListener('click',e=>{
   if(e.target.closest('#pwkBtn')){calWeeksOpen=!calWeeksOpen;renderCal(kstNow());const nb=$('pwkBtn');if(nb)nb.focus();return}
-  const b=e.target.closest('button.day');if(!b)return;
-  goDate(b.dataset.d);
+  const c=e.target.closest('button.chip');if(c){popOpen(c.dataset.d,c.dataset.nm,c);return}
+  const b=e.target.closest('button.dcov');if(b)popOpen(b.dataset.d,'',b);
 });
+/* 달력 작은 창: 이름을 누르면 그 사람, 날짜 칸(폰의 점·빈 곳·"외 N명")을 누르면 그날 모두. 공지 보기와 채널을 바로 열기 */
+let popBack=null;
+function popPerson(r){
+  const xs=okSrc(r.source),c=(r.channels&&typeof r.channels==='object')?r.channels:{},bt=[],no=[];
+  if(xs&&XEMB){bt.push(`<button type="button" class="lnk pxbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`,`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X에서 열기</a>`)}
+  else if(xs)bt.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);
+  else no.push('X 공지 링크 없음');
+  const ps=pfs(r);
+  for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))bt.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`);else if(ps.includes(k))no.push(`${lab} 채널 주소 아직 없음`)}
+  if(!ps.length)no.push('플랫폼 확인 전');
+  const tm=r.time?`<span class="tm">${esc(r.time)}</span>`:'<span class="tm tbd">시간 미정</span>';
+  return `<div class="pp1" data-nm="${esc(r.name)}"><div class="ph">${tm}<span>${esc(r.name)}${MARK[r.status]?`<span class="mk">${MARK[r.status]}</span>`:''}</span>${pfMini(r)}</div>${bt.length?`<div class="pl">${bt.join('')}</div>`:''}${xs&&XEMB?'<div class="xemb" hidden></div>':''}${no.length?`<p class="pno">${no.join(' · ')}</p>`:''}</div>`;
+}
+function popOpen(ds,nm,from){
+  const all=data.filter(x=>x.date===ds&&match(x)),one=nm?all.filter(x=>x.name===nm):[],list=one.length?one:all;if(!list.length)return;
+  const [y,mo,d]=ds.split('-').map(Number),dl=`${mo}월 ${d}일 ${DOW[dowOf(ds)]}요일`;
+  const dg=$('pop');popBack=from||null;
+  $('popT').textContent=one.length?one[0].name:`${dl} 데뷔 ${list.length}명`;
+  $('popB').innerHTML=(one.length?`<p class="pno" style="margin:0 0 4px">${esc(dl)}</p>`:'')+list.map(popPerson).join('');
+  const g=$('popGo');g.dataset.d=ds;g.dataset.nm=one.length?one[0].name:'';g.textContent=one.length?'날짜별 목록에서 보기':'날짜별 목록에서 그날 보기';
+  if(dg.open){$('popX').focus();return}
+  if(typeof dg.showModal==='function')dg.showModal();else dg.setAttribute('open','');
+  $('popX').focus();
+}
+function popClose(){const dg=$('pop');if(!dg.open)return;if(typeof dg.close==='function')dg.close();else dg.removeAttribute('open')}
+$('pop').addEventListener('close',()=>{$('popB').innerHTML='';const b=popBack;popBack=null;if(b&&b.isConnected)b.focus()});
+$('pop').addEventListener('click',e=>{
+  if(e.target===$('pop')){popClose();return}
+  if(e.target.closest('#popX')){popClose();return}
+  const go=e.target.closest('#popGo');if(go){const ds=go.dataset.d,nm=go.dataset.nm;popBack=null;popClose();goDate(ds,nm||undefined);return}
+  const xb=e.target.closest('button.pxbtn');if(xb){const box=xb.closest('.pp1').querySelector('.xemb');if(!box)return;
+    if(xb.getAttribute('aria-expanded')==='true'){xb.setAttribute('aria-expanded','false');xb.textContent='공지 보기';box.hidden=true;return}
+    xb.setAttribute('aria-expanded','true');xb.textContent='공지 접기';box.hidden=false;if(!box.dataset.st||box.dataset.st==='fail')fillX(box,xb.dataset.src)}
+});
+$('pop').addEventListener('keydown',e=>{if(e.key==='Escape'&&typeof $('pop').showModal!=='function'){e.preventDefault();popClose()}});
 
 async function load(){
   try{
