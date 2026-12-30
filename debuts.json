@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T03:36:00+09:00",
+  "updated": "2026-12-31T03:37:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
@@ -89,7 +89,7 @@
     {"name": "메로로", "date": "2027-01-24", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/25 글 \"2027년 1월 24일 일요일 오전 11시 치지직 <메로로딩>에서 오리지널 메로로 2.0 공개\" · 본인 글의 #버튜버재데뷔 태그로 재데뷔", "source": "https://x.com/mellomero_/status/2136478540162052248", "channels": {"chzzk": "https://chzzk.naver.com/6a5c9efa23f7f2b921f666ef736fd394"}},
     {"name": "아키쿤", "date": "2027-01-24", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/29 \"치지직 아키쿤 RE:DEBUT\", \"재데뷔 방송 : 2027. 01. 24 (일) 오후 7시\", 첫 오리지널 Live2D 공개) · 본인 글의 RE:DEBUT·#재데뷔로 재데뷔 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/chzzk_Aki/status/2137856404039848292", "channels": {"chzzk": "https://chzzk.naver.com/ff7161354eb00dde62a200a7e5c32f55"}},
     {"name": "옹식", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/lllow0lll/status/2135333562459345129", "channels": {"chzzk": "https://chzzk.naver.com/32bd2a04ee4e0d020ca79dac53f09888"}},
-    {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/Lu_ina_/status/2125400211191480493"},
+    {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Lu_ina_/status/2125400211191480493", "channels": {"chzzk": "https://chzzk.naver.com/d64e728b05cedd321c63a25eb984975d"}},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
     {"name": "코모리 히나오", "date": "2027-01-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/29 글 \"1월 30일 저녁 8시에 정식 데뷔\" · 12/31 23:50 데뷔 전 라이브(유튜브·치지직) 예고 · 처음 날짜는 12/7 글 \"270130\" · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/HinaoKomoli/status/2137787531815235860", "channels": {"chzzk": "https://chzzk.naver.com/7a29a492c5b17ddf85f6d81d62e7b556"}},
     {"name": "뮤리꽁", "date": "2027-02-06", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/29 \"치지직 2월 6일 데뷔\", 그림 \"데뷔 D-30\") · 시간 미발표", "source": "https://x.com/myuli_kkong/status/2137986461563760696", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
@@ -129,7 +129,7 @@
     {"name": "유네리 세루", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/27 글 \"27년 상반기 데뷔 예정\"(12/26 글도 같음) · 날짜·시간 미발표 · 플랫폼은 본인 글의 치지직 링크 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/use_ru/status/2137045859804291448", "channels": {"chzzk": "https://chzzk.naver.com/7c912a581a605c50b5f02eb575d4d821"}},
     {"name": "이복순", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/25 \"2027년 상반기 치지직 데뷔 예정\"), 날짜·시간 없음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/kettle0109/status/2136424282205139220", "channels": {"chzzk": "https://chzzk.naver.com/3e1998ce8f2d72bca536adf608d636a4"}},
     {"name": "히나 코모리", "when": "2027년 4~5월", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 X 프로필 \"27년 4~5월 재데뷔 예정\" · 본인 글(12/25): 재데뷔 기념 RT 이벤트, 모습 공개 · 날짜·시간 미발표 · 치지직 채널은 캘린더 운영자 확인 · 1월 30일 데뷔하는 코모리 히나오와 다른 계정", "source": "https://x.com/hinakxmxri/status/2136330065679949842", "channels": {"chzzk": "https://chzzk.naver.com/e8a38377cbcd6b64c9f9deb1c7e0eff2"}},
-    {"name": "쉐다르", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/1): \"쉐다르 3.0 재데뷔\" 준비 중, 새 모델은 2027년 1월 완성 목표, 재데뷔 일정은 추후 공지 · 날짜·시간 미발표 · 플랫폼은 본인 소개 글의 치지직 기준", "source": "https://x.com/shedar0/status/2116903621074059725"}
+    {"name": "쉐다르", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/1): \"쉐다르 3.0 재데뷔\" 준비 중, 새 모델은 2027년 1월 완성 목표, 재데뷔 일정은 추후 공지 · 날짜·시간 미발표 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/shedar0/status/2116903621074059725", "channels": {"chzzk": "https://chzzk.naver.com/d44e0ee22e283843ea90ea7d8036fb17"}}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -385,6 +385,8 @@
   {"date": "2026-12-31", "name": "말리히니", "kind": "changed", "debut_kind": "new_outfit", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "아야AHYA", "kind": "changed", "note": "이름을 아야AHYA로 고치고 치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "시로세 세이", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-31", "name": "히나 코모리", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-31", "name": "히나 코모리", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "쉐다르", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "루이나", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
   ]
 }
