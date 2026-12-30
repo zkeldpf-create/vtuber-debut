@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-31T03:37:00+09:00",
+  "updated": "2026-12-31T04:36:00+09:00",
   "debuts": [
-    {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany"}},
+    {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New"}},
     {"name": "르안 (TR:NYX)", "date": "2026-12-27", "time": "15:30", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Leanne"}},
     {"name": "세르 (TR:NYX)", "date": "2026-12-27", "time": "16:15", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 릴레이 데뷔 · 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/Serr_TRINYX/status/2134952020515889417", "channels": {"chzzk": "https://chzzk.naver.com/beb916024c201ee511efbfca3dd722a1"}},
@@ -387,6 +387,7 @@
   {"date": "2026-12-31", "name": "시로세 세이", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "히나 코모리", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "쉐다르", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
-  {"date": "2026-12-31", "name": "루이나", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
+  {"date": "2026-12-31", "name": "루이나", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "바니 (TR:NYX)", "kind": "changed", "note": "치지직 채널 추가(캘린더 운영자 확인)"}
   ]
 }
