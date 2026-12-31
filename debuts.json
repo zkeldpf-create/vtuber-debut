@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:25:00+09:00",
+  "updated": "2027-01-01T06:30:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -18,7 +18,7 @@
     {"name": "개굴씨", "date": "2026-12-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/30 데뷔 뒤 \"12월 30일자 치지직 데뷔한 신입\") · 시간 미공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/gaeguri0_0/status/2138309992134615066", "channels": {"chzzk": "https://chzzk.naver.com/810eaea959233ad7b361c883257f4891"}},
     {"name": "유묘린", "date": "2026-12-31", "time": "14:00", "status": "confirmed", "platforms": ["cime", "chzzk"], "debut_kind": "new", "note": "날짜·시간은 캘린더 운영자 기준(오늘 치지직 동시 송출 시작) · 본인 씨미 고정 글(12/28): \"12월31일 부터 치지직과 동시송출합니다!\" · 본인 씨미 글(12/22·12/27)엔 데뷔 방송을 1월 7일로 적음 · 플랫폼은 본인 프로필 기준 · 치지직 채널은 캘린더 운영자 확인", "source": "https://ci.me/@weapon_/posts/16369", "channels": {"cime": "https://ci.me/@weapon_", "chzzk": "https://chzzk.naver.com/01c7683dccbed0b4d4b6378306acca07"}},
     {"name": "나냐코", "date": "2026-12-31", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 플랫폼은 본인 프로필 기준(치지직) · 시간(오후 9시)과 종류는 캘린더 운영자 확인", "source": "https://x.com/nanyako0101/status/2125451385965851000", "channels": {"chzzk": "https://chzzk.naver.com/805ee8985522a2a8a42f2abbc31f3634"}},
-    {"name": "샤묘", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/sineco_chu7/status/2135752917718311055", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
+    {"name": "샤묘", "date": "2027-01-07", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(1/1 \"샤묘 정식 데뷔 일정 변경 안내\", \"정식 데뷔 예정일 : 2027년 1월 7일\") · 처음 1/1 00:00에서 미룸 · 시간 미발표 · 프로필 \"2027.1.7 데뷔!!\"", "source": "https://x.com/sineco_chu7/status/2138662791766536533", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
     {"name": "Nox", "date": "2027-01-01", "time": "01:01", "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/31 \"오늘 밤 11시 30분부터 방송 ON, 데뷔 방송 1월 1일 1시 1분\", 처음 12/17 공지는 00:00) · 플랫폼은 본인 글의 \"치지직 / 유튜브\" 기준 · 유튜브 채널은 캘린더 운영자 확인", "source": "https://x.com/Nox_01_/status/2138448614703899126", "channels": {"chzzk": "https://chzzk.naver.com/68920ed58511c3b222056ab743b150d1", "youtube": "https://www.youtube.com/@Nox-astarium"}},
     {"name": "취연", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/3 \"2027.01.01 DEBUT IN CHZZK\", 12/19 글 \"정월 초하룻날 자시\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/J4D3_VALE/status/2128307580351250509", "channels": {"chzzk": "https://chzzk.naver.com/3f1b73bedb57869b59d2151b552b0f4b"}},
     {"name": "바니반희진", "date": "2027-01-01", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/24 \"2027년 1월 1일 (금) 오후 1시\" 치지직, 그림 \"반희진 2.0 공개\"·3주년 신의상) · 2.0 공개라 재데뷔로 넣음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/rea1bunny/status/2136028364230250599", "channels": {"chzzk": "https://chzzk.naver.com/51d2b920e94da2731db5803d01b3c821"}},
@@ -432,6 +432,7 @@
   {"date": "2027-01-01", "name": "amasoraia", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "수별", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "취연", "kind": "changed", "note": "치지직 채널 링크 고침 (본인 X 글의 치지직 주소와 같음, 캘린더 운영자 확인)"},
-  {"date": "2027-01-01", "name": "문상만", "kind": "changed", "note": "이미 데뷔해서 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"}
+  {"date": "2027-01-01", "name": "문상만", "kind": "changed", "note": "이미 데뷔해서 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
+  {"date": "2027-01-01", "name": "샤묘", "kind": "changed", "note": "데뷔 연기: 1월 1일 0시 → 1월 7일(시간 미발표), 본인 1/1 공지"}
   ]
 }
