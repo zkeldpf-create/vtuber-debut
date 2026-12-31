@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:30:00+09:00",
+  "updated": "2027-01-01T06:55:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -37,6 +37,7 @@
     {"name": "엔피", "date": "2027-01-02", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 공지 그림엔 1.1로 적힘", "source": "https://x.com/0enpi/status/2137110173873275372", "channels": {"chzzk": "https://chzzk.naver.com/9d9f895255d77a088c87537c1bd645f2"}},
     {"name": "뱁새랑", "date": "2027-01-02", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/28 글에서 오후 7시로 확정) · 종류는 캘린더 운영자 확인", "source": "https://x.com/bebserang/status/2137429025291432407", "channels": {"chzzk": "https://chzzk.naver.com/1761e3c1478391dfe94cdce450d6fa03"}},
     {"name": "요나가 야야", "date": "2027-01-02", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 오후 9시는 본인 프로필 소개 기준", "source": "https://x.com/bbreadsj/status/2134651896942256175", "channels": {"chzzk": "https://chzzk.naver.com/e5aefb485f5f05071b20e3401787d375"}},
+    {"name": "마고", "date": "2027-01-02", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/31 \"갈 곳 잃은 대악마, 마고가 1월 2일 오후9시 치지직에 데뷔합니다\") · 종류는 본인 말이 없어 신규로 둠 · 치지직 채널은 줄임 주소만 있어 비움", "source": "https://x.com/mago_withyou/status/2138694622570520853"},
     {"name": "야무º", "date": "2027-01-03", "time": "14:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 SOOP 방송국 공지", "source": "https://www.sooplive.com/station/yam000/post/215899905", "channels": {"soop": "https://www.sooplive.com/station/yam000"}},
     {"name": "에드 로벨", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ED_LOVEL/status/2135661701752046056", "channels": {"chzzk": "https://chzzk.naver.com/3f22cc1db5738766477be7c5f86fe04b"}},
     {"name": "모리노 코즈키", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 (12/27 글 \"1월 3일 오후 8시 치지직 데뷔\") · 플랫폼은 본인 프로필 기준", "source": "https://x.com/morinokozuki/status/2137192606673371365", "channels": {"chzzk": "https://chzzk.naver.com/e08e039da9aa8f998f27fc1a69fe2ccf"}},
@@ -433,6 +434,7 @@
   {"date": "2027-01-01", "name": "수별", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "취연", "kind": "changed", "note": "치지직 채널 링크 고침 (본인 X 글의 치지직 주소와 같음, 캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "문상만", "kind": "changed", "note": "이미 데뷔해서 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
-  {"date": "2027-01-01", "name": "샤묘", "kind": "changed", "note": "데뷔 연기: 1월 1일 0시 → 1월 7일(시간 미발표), 본인 1/1 공지"}
+  {"date": "2027-01-01", "name": "샤묘", "kind": "changed", "note": "데뷔 연기: 1월 1일 0시 → 1월 7일(시간 미발표), 본인 1/1 공지"},
+  {"date": "2027-01-01", "name": "마고", "kind": "added", "note": "X 검색으로 새로 찾음 (본인 공지, 데뷔 태그 없는 글)"}
   ]
 }
