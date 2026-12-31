@@ -405,7 +405,11 @@ const DOW=['일','월','화','수','목','금','토'];
 const LABEL={confirmed:'✓ 확인',partial:'날짜 확인',unconfirmed:'확인 전'};
 const MARK={partial:'◐'};
 const PF={chzzk:['치지직','치'],youtube:['유튜브','유'],soop:['SOOP','숲'],cime:['씨미','씨']};
-const pfs=r=>(Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i);
+/* 치지직과 유튜브가 같이 있으면 화면에는 치지직만 보여 준다(데이터는 그대로). 치지직 주소가 없고 유튜브 주소만 있으면 유튜브를 남긴다 */
+const chRaw=r=>(r&&r.channels&&typeof r.channels==='object')?r.channels:{};
+const ytHide=r=>{const p=Array.isArray(r&&r.platforms)?r.platforms:[],c=chRaw(r);const cz=typeof c.chzzk==='string'&&/^https:\/\/chzzk\.naver\.com\/[0-9a-f]{32}$/.test(c.chzzk),yt=typeof c.youtube==='string'&&!!c.youtube;return (p.includes('chzzk')||cz)&&(p.includes('youtube')||yt)&&(cz||!yt)};
+const chOf=r=>{const c=Object.assign({},chRaw(r));if(ytHide(r))delete c.youtube;return c};
+const pfs=r=>{const h=ytHide(r);return (Array.isArray(r&&r.platforms)?r.platforms:[]).filter((p,i,a)=>PF[p]&&a.indexOf(p)===i&&!(h&&p==='youtube'))};
 const pfName=r=>{const p=pfs(r);return p.length?p.map(p=>PF[p][0]).join('·'):'플랫폼 확인 전'};
 const pfMini=r=>{const p=pfs(r);return p.length?p.map(x=>`<span class="pf pf-${x}" aria-hidden="true">${PF[x][1]}</span>`).join(''):'<span class="pf pf-none" aria-hidden="true">?</span>'};
 const DK={new:'신규 데뷔',redebut:'재데뷔',platform_move:'이적',new_outfit:'신의상'};
@@ -503,7 +507,7 @@ const canCal=r=>{if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date||''))return false;con
 const shareUrl=(nm,o)=>'https://vtdb.co.kr/?v='+encodeURIComponent(nm)+(o?'&k=o':'');
 const zt=ms=>new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
 const calTimes=r=>{if(hasT(r)){const s=Date.parse(`${r.date}T${r.time}:00+09:00`);return[zt(s),zt(s+36e5)]}const s=Date.parse(r.date+'T00:00:00Z'),d=ms=>new Date(ms).toISOString().slice(0,10).replace(/-/g,'');return[d(s),d(s+864e5)]};
-const chUrl=r=>{const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,,re] of CH)if(typeof c[k]==='string'&&re.test(c[k]))return c[k];return ''};
+const chUrl=r=>{const c=chOf(r);for(const [k,,re] of CH)if(typeof c[k]==='string'&&re.test(c[k]))return c[k];return ''};
 const calTitle=r=>`${r.name} ${isOut(r)?'신의상 공개':DK[r.debut_kind]||'데뷔'}${r.status==='unconfirmed'?' (확인 전)':''}`;
 const calDesc=r=>[pfName(r),hasT(r)?'':'시작 시간 미정',okSrc(r.source)?'공지: '+r.source:'','버튜버 데뷔 캘린더: '+shareUrl(r.name,isOut(r)),'일정은 바뀔 수 있어요.'].filter(Boolean).join('\n');
 const gcal=r=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(r))+'&dates='+calTimes(r).join('/')+'&details='+encodeURIComponent(calDesc(r))+'&location='+encodeURIComponent(chUrl(r));
@@ -516,7 +520,7 @@ function icsOf(r){
   let h=0;for(const ch of r.name+(isOut(r)?'|o':''))h=(h*31+ch.codePointAt(0))>>>0;
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vtdb.co.kr//debut calendar//KO','METHOD:PUBLISH','BEGIN:VEVENT',`UID:debut-${h.toString(36)}@vtdb.co.kr`,'DTSTAMP:'+zt(Date.now()),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+x(calTitle(r)),'DESCRIPTION:'+x(calDesc(r)),...(chUrl(r)?['LOCATION:'+x(chUrl(r))]:[]),...(hasT(r)?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(calTitle(r)),'TRIGGER:-PT10M','END:VALARM']:[]),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
 }
-const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=(r.channels&&typeof r.channels==='object')?r.channels:{};for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}const cal=canCal(r);if(cal)a.push('<button type="button" class="lnk abtn" data-cal aria-expanded="false">캘린더에 담기</button>');a.push('<button type="button" class="lnk abtn" data-share>공유</button>');return `<span class="lks">${a.join('')}</span>`+(cal?calBox(r):'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
+const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button type="button" class="lnk xbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`)}else if(xs)a.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);const c=chOf(r);for(const [k,lab,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))a.push(`<a class="lnk chl ch-${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${lab} 채널 (새 탭)">${lab} 채널</a>`)}const cal=canCal(r);if(cal)a.push('<button type="button" class="lnk abtn" data-cal aria-expanded="false">캘린더에 담기</button>');a.push('<button type="button" class="lnk abtn" data-share>공유</button>');return `<span class="lks">${a.join('')}</span>`+(cal?calBox(r):'')+(xs&&XEMB?'<div class="xemb" hidden></div>':'')};
 function item(r){
   return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"${oAttr(r)}`);
 }
@@ -721,7 +725,7 @@ $('grid').addEventListener('click',e=>{
 /* 달력 작은 창: 이름을 누르면 그 사람, 날짜 칸(폰의 점·빈 곳·"외 N명")을 누르면 그날 모두. 공지 보기와 채널을 바로 열기 */
 let popBack=null;
 function popPerson(r){
-  const xs=okSrc(r.source),c=(r.channels&&typeof r.channels==='object')?r.channels:{},bt=[],no=[];
+  const xs=okSrc(r.source),c=chOf(r),bt=[],no=[];
   if(xs&&XEMB){bt.push(`<button type="button" class="lnk pxbtn" data-src="${esc(r.source)}" aria-expanded="false">공지 보기</button>`,`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X에서 열기</a>`)}
   else if(xs)bt.push(`<a class="lnk" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">X 공지 보기</a>`);
   else no.push('X 공지 링크 없음');
