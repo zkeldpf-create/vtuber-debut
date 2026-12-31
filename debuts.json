@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:10:00+09:00",
+  "updated": "2027-01-01T06:20:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -20,7 +20,7 @@
     {"name": "나냐코", "date": "2026-12-31", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/25): \"12월 31일, 내 생일이자 Live2D 재데뷔일\" · 12/21 데뷔 PV 공개(#재데뷔) · 플랫폼은 본인 프로필 기준(치지직) · 시간(오후 9시)과 종류는 캘린더 운영자 확인", "source": "https://x.com/nanyako0101/status/2125451385965851000", "channels": {"chzzk": "https://chzzk.naver.com/805ee8985522a2a8a42f2abbc31f3634"}},
     {"name": "샤묘", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/sineco_chu7/status/2135752917718311055", "channels": {"chzzk": "https://chzzk.naver.com/a2d0f22800d1c95882c81a76ab832fce"}},
     {"name": "Nox", "date": "2027-01-01", "time": "01:01", "status": "confirmed", "platforms": ["chzzk", "youtube"], "debut_kind": "new", "note": "본인 공지(12/31 \"오늘 밤 11시 30분부터 방송 ON, 데뷔 방송 1월 1일 1시 1분\", 처음 12/17 공지는 00:00) · 플랫폼은 본인 글의 \"치지직 / 유튜브\" 기준 · 유튜브 채널은 캘린더 운영자 확인", "source": "https://x.com/Nox_01_/status/2138448614703899126", "channels": {"chzzk": "https://chzzk.naver.com/68920ed58511c3b222056ab743b150d1", "youtube": "https://www.youtube.com/@Nox-astarium"}},
-    {"name": "취연", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/3 \"2027.01.01 DEBUT IN CHZZK\", 12/19 글 \"정월 초하룻날 자시\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/J4D3_VALE/status/2128307580351250509", "channels": {"chzzk": "https://chzzk.naver.com/7c73f481f24c1632e00468515eb8ae10"}},
+    {"name": "취연", "date": "2027-01-01", "time": "00:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/3 \"2027.01.01 DEBUT IN CHZZK\", 12/19 글 \"정월 초하룻날 자시\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/J4D3_VALE/status/2128307580351250509", "channels": {"chzzk": "https://chzzk.naver.com/3f1b73bedb57869b59d2151b552b0f4b"}},
     {"name": "바니반희진", "date": "2027-01-01", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/24 \"2027년 1월 1일 (금) 오후 1시\" 치지직, 그림 \"반희진 2.0 공개\"·3주년 신의상) · 2.0 공개라 재데뷔로 넣음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/rea1bunny/status/2136028364230250599", "channels": {"chzzk": "https://chzzk.naver.com/51d2b920e94da2731db5803d01b3c821"}},
     {"name": "연습생 A", "date": "2027-01-01", "time": "17:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "본인 공지 · 12/19 글엔 오후 7시, 최신 12/21 글 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/Trainee_A_AAA/status/2135066633442148804", "channels": {"soop": "https://www.sooplive.com/station/traineea"}},
     {"name": "쩡슈.", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · SOOP 캘린더 표시 '이적'", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/chungshu"}},
@@ -430,6 +430,7 @@
   {"date": "2027-01-01", "name": "송아.", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "이케맨_08", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "amasoraia", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
-  {"date": "2027-01-01", "name": "수별", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"}
+  {"date": "2027-01-01", "name": "수별", "kind": "changed", "note": "SOOP 공식 캘린더 기준이라 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
+  {"date": "2027-01-01", "name": "취연", "kind": "changed", "note": "치지직 채널 링크 고침 (본인 X 글의 치지직 주소와 같음, 캘린더 운영자 확인)"}
   ]
 }
