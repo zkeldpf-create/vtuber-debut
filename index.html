@@ -599,7 +599,7 @@ $('histMoreBtn').addEventListener('click',()=>{histOpen=!histOpen;foldHist();if(
 function histDay(d,its){
   const rev=its.slice().reverse();
   const add=rev.filter(h=>h.kind!=='changed'),chg=rev.filter(h=>h.kind==='changed');
-  const ho=h=>h.debut_kind==='new_outfit',ao=add.filter(ho).length,ad=add.length-ao,hm=h=>x=>x.name===h.name&&isOut(x)===ho(h);
+  const ho=h=>h.debut_kind==='new_outfit',ao=add.filter(ho).length,ad=add.length-ao,hm=h=>x=>x.name===h.name&&isOut(x)===ho(h)&&(!h.debut_kind||ho(h)||x.debut_kind===h.debut_kind);
   const cnt=[ad?`추가 ${ad}명`:'',ao?`신의상 ${ao}건`:'',chg.length?`변경 ${chg.length}건`:''].filter(Boolean).join(' · ');
   const chip=h=>{const r=data.find(hm(h));
     if(r)return `<button class="hchip" data-d="${esc(r.date)}" data-nm="${esc(h.name)}"${oAttr(r)}>${pfMini(r)}${esc(h.name)}${isOut(r)?'<span class="kt kt-new_outfit">신의상</span>':''}<small>${esc(fmtDate(r.date))}</small></button>`;

@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T07:55:00+09:00",
+  "updated": "2027-01-01T08:10:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -55,6 +55,7 @@
     {"name": "마탑주 세화", "date": "2027-01-09", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/31 \"[중요 공지] DEBUT IN CHZZK 2027.01.09 14:00\") · 처음엔 1월 7일이었다가 12/31 본인 글로 9일로 옮김", "source": "https://x.com/SeHwa_The_Tower/status/2138562937455587448", "channels": {"chzzk": "https://chzzk.naver.com/1b414355867fa15bbcc33eb4c875c298"}},
     {"name": "미츠히메모코", "date": "2027-01-08", "time": "20:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · SOOP 캘린더 표시 '이적'", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/moko1228"}},
     {"name": "초바!", "date": "2027-01-07", "time": "14:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/riri22"}},
+    {"name": "유묘린", "date": "2027-01-07", "time": "17:00", "status": "confirmed", "platforms": ["cime", "chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/31 \"방송을 시작한 지 1년 만에 드디어 정식 데뷔합니다! 2027. 01. 07 (목) 오후 5시 씨미 & 치지직 동시 송출\") · 종류(재데뷔)는 캘린더 운영자 확인 · 12월 31일 동시 송출 시작 항목은 따로 둠", "source": "https://x.com/Yumyorin/status/2138649536080077296", "channels": {"cime": "https://ci.me/@weapon_", "chzzk": "https://chzzk.naver.com/01c7683dccbed0b4d4b6378306acca07"}},
     {"name": "유즈ㆍ", "date": "2027-01-08", "time": "11:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/uryuzu"}},
     {"name": "신서아", "date": "2027-01-08", "time": "20:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/sinseoa"}},
     {"name": "루셰", "date": "2027-01-08", "time": "22:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/rushe0"}},
@@ -436,6 +437,7 @@
   {"date": "2027-01-01", "name": "문상만", "kind": "changed", "note": "이미 데뷔해서 '확인 전' 표시를 뺌 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "샤묘", "kind": "changed", "note": "데뷔 연기: 1월 1일 0시 → 1월 7일(시간 미발표), 본인 1/1 공지"},
   {"date": "2027-01-01", "name": "마고", "kind": "added", "note": "X 검색으로 새로 찾음 (본인 공지, 데뷔 태그 없는 글)"},
-  {"date": "2027-01-01", "name": "마고", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"}
+  {"date": "2027-01-01", "name": "마고", "kind": "changed", "note": "치지직 채널 링크 추가 (캘린더 운영자 확인)"},
+  {"date": "2027-01-01", "name": "유묘린", "kind": "added", "debut_kind": "redebut", "note": "1월 7일 오후 5시 정식 데뷔를 재데뷔로 추가 (본인 공지 · 캘린더 운영자 확인)"}
   ]
 }
