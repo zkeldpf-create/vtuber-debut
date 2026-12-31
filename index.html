@@ -838,13 +838,13 @@ const VISIT_API='https://lucky-wind-2d26vtdb-visits.zkeldpf.workers.dev/';
 
 /* 무공지 데뷔 버튜버: 내 크롬 확장 프로그램이 치지직 화면의 '1일차' 표시를 읽어 Cloudflare Worker(VISIT_API 주소의 /day1)로 보낸 목록.
    vtdb.co.kr에서만 불러오고, 캘린더(debuts.json)에 있는 채널은 치지직 주소와 이름으로 뺌. 받은 글자는 textContent로만 넣음 */
-let ngData=null,ngErr='',ngCal=null,ngExtra=[];
+let ngData=null,ngErr='',ngCal=null,ngExtra=[],ngHide=new Set();
 function ngSetCal(list){ngCal=list;renderNg()}
 function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g,'')}
 /* 치지직 링크의 숨은 안내 글자를 떼고, 이름으로 쓸 수 없는 글자("x" 등)는 "이름 확인 전"으로 */
 const NG_NAMES={'760b72aeb60246ec54009bc2dc45634f':'아시로 링'}; /* 사용자가 알려 준 진짜 이름 */
 const ngClean=s=>String(s||'').replace(/(채널로|채널 홈으로|라이브 엔드로|라이브로|방송으로)\s*이동/g,' ').replace(/\s+/g,' ').trim();
-function ngName(x){if(NG_NAMES[x.id])return NG_NAMES[x.id];const t=ngClean(x.name);if(!t||t==='이름 확인 전'||(t.length<2&&/^[\x00-\x7f]*$/.test(t))||/^(x|close|닫기|프로필|썸네일|profile|thumbnail|image|이미지)$/i.test(t))return '';return t}
+function ngName(x){if(NG_NAMES[x.id])return NG_NAMES[x.id];const t=ngClean(x.name);if(!t||t==='이름 확인 전'||(t.length<2&&/^[\x00-\x7f]*$/.test(t))||/^(x|close|닫기|프로필|썸네일|profile|thumbnail|image|이미지|전체\s*보기|더\s*보기|전체|팔로우|팔로잉|구독|알림|공유|라이브|live|채널|홈|see\s*all|more)$/i.test(t))return '';return t}
 /* 치지직 화면 아래 회사 정보를 제목으로 잘못 읽은 글자는 숨김 */
 function ngTitle(s){const t=ngClean(s);return /(주소\s*:|NAVER\s*1784|정자일로|사업자\s*등록|통신판매업|대표이사|고객센터|이용약관|개인정보\s*처리방침|copyright|©)/i.test(t)?'':t}
 function ngTokens(s){return String(s||'').toLowerCase().split(/[\s()\[\]|/·,]+/).map(ngKey).filter(t=>t.length>=2)}
@@ -861,10 +861,10 @@ function renderNg(){
   }
   const okX=x=>x&&/^[0-9a-f]{32}$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&typeof x.name==='string';
   const byId=new Map();
-  for(const x of (Array.isArray(ngData.items)?ngData.items:[]))if(okX(x))byId.set(x.id,Object.assign({},x,{name:ngName(x),title:ngTitle(x.title)}));
-  /* ng-extra.json: 운영자가 손으로 더한 사람. 같은 채널이 확장 프로그램으로도 오면 한 번만, 이름·날짜는 손으로 적은 것 */
+  for(const x of (Array.isArray(ngData.items)?ngData.items:[]))if(okX(x)&&!ngHide.has(x.id))byId.set(x.id,Object.assign({},x,{name:ngName(x),title:ngTitle(x.title)}));
+  /* ng-extra.json의 hide: 운영자가 뺀 채널(확장 프로그램이 다시 보내도 안 보임). items: 운영자가 손으로 더한 사람. 같은 채널이 확장 프로그램으로도 오면 한 번만, 이름·날짜는 손으로 적은 것 */
   const exMin=new Date(Date.now()+9*36e5-45*864e5).toISOString().slice(0,10);
-  for(const e of ngExtra){if(!okX(e)||e.day<exMin)continue;const w=byId.get(e.id);const nm=ngClean(e.name);
+  for(const e of ngExtra){if(!okX(e)||e.day<exMin||ngHide.has(e.id))continue;const w=byId.get(e.id);const nm=ngClean(e.name);
     byId.set(e.id,Object.assign({},w||{title:'',first:0},{id:e.id,day:e.day,name:nm||(w&&w.name)||'',manual:!w}))}
   const items=[...byId.values()]
     .filter(x=>!ids.has(x.id)&&!(x.name&&(names.has(ngKey(x.name))||ngTokens(x.name).some(t=>names.has(t)))));
@@ -886,7 +886,7 @@ function renderNg(){
 }
 (function(){
   if(!VISIT_API||!/(^|\.)vtdb\.co\.kr$/.test(location.hostname)){ngErr='host';renderNg();return}
-  const ex=fetch('ng-extra.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ngExtra=j&&Array.isArray(j.items)?j.items:[]}).catch(()=>{});
+  const ex=fetch('ng-extra.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ngExtra=j&&Array.isArray(j.items)?j.items:[];ngHide=new Set((j&&Array.isArray(j.hide)?j.hide:[]).map(h=>h&&h.id).filter(id=>/^[0-9a-f]{32}$/.test(id||'')))}).catch(()=>{});
   fetch(VISIT_API.replace(/\/?$/,'/')+'day1',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>ex.then(()=>{ngData=j&&typeof j==='object'?j:{items:[]};renderNg()})).catch(()=>{ngErr='load';renderNg()});
 })();
 
