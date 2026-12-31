@@ -98,7 +98,7 @@
     {"name": "노노코 노코", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_nonoko/status/2136821875494047947", "channels": {"chzzk": "https://chzzk.naver.com/cc32f4afd6eb6bfb587618080f511037"}},
     {"name": "치나미 이라기", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_iragii/status/2137096142802567199", "channels": {"chzzk": "https://chzzk.naver.com/9745c330b3c7e8792ddb3f5bf5e3f511"}},
     {"name": "시로바케 냐", "date": "2027-02-19", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 1월 19일에서 연기 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/shirobake_nya/status/2135862680246476839", "channels": {"chzzk": "https://chzzk.naver.com/3786ad21ff9cc55243fcb5746d3a0560"}},
-    {"name": "사탕짱", "date": "2027-02-20", "time": null, "status": "confirmed", "platforms": [], "debut_kind": "new", "note": "본인 공지(12/29 \"데뷔일 정해졌어요, 바로 2월 20일\", #버츄얼_데뷔) · 시간·플랫폼 미발표", "source": "https://x.com/CanChan_0/status/2137788985728733291"},
+    {"name": "사탕짱", "date": "2027-02-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/29 \"데뷔일 정해졌어요, 바로 2월 20일\", #버츄얼_데뷔) · 시간 미발표 · 치지직 채널과 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/CanChan_0/status/2137788985728733291", "channels": {"chzzk": "https://chzzk.naver.com/07bf31378761ba437c7d382822b05b10"}},
     {"name": "백소향", "date": "2027-02-28", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/18 \"백소향 2.0 재데뷔 … 데뷔일 27년 2월 28일\", 치지직, \"정확한 시간은 추후 공지\") · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/baegso_/status/2133815180500881892", "channels": {"chzzk": "https://chzzk.naver.com/9378b95be6ed37af0b457e6790cd2de6"}},
     {"name": "키사라기 인 치", "date": "2027-05-05", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글 · 시간 미발표 · 스푼라디오에서 치지직으로 옮김(종류는 캘린더 운영자 확인)", "source": "https://x.com/in_chi_chi/status/2135056417531027880", "channels": {"chzzk": "https://chzzk.naver.com/3b86e7c22636383d47923dd9a9569767"}},
     {"name": "이 신", "date": "2027-01-01", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(2027.01.01 오후 6시, 치지직) · 새해 첫날 신의상 공개 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/_Shin_0405/status/2135621204375642524", "channels": {"chzzk": "https://chzzk.naver.com/8775b3047a658f3f637797c244ba4b34"}},
@@ -400,6 +400,7 @@
   {"date": "2026-12-31", "name": "개굴씨", "kind": "added", "note": "캘린더 운영자 요청으로 추가(12/30 치지직 데뷔)"},
   {"date": "2026-12-31", "name": "단영식 Danii", "kind": "changed", "note": "치지직 채널 넣음(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "Nox", "kind": "changed", "note": "데뷔 시간 00:00 → 01:01(12/31 본인 글)"},
-  {"date": "2026-12-31", "name": "사탕짱", "kind": "added", "note": "X 태그 검색으로 새로 찾음(2/20, 플랫폼 미발표)"}
+  {"date": "2026-12-31", "name": "사탕짱", "kind": "added", "note": "X 태그 검색으로 새로 찾음(2/20, 플랫폼 미발표)"},
+  {"date": "2026-12-31", "name": "사탕짱", "kind": "changed", "note": "치지직 채널 넣음(캘린더 운영자 확인)"}
   ]
 }
