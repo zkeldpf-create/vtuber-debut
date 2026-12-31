@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T21:10:00+09:00",
+  "updated": "2026-12-31T22:00:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -59,8 +59,10 @@
     {"name": "송아.", "date": "2027-01-09", "time": "15:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/lovesonglove"}},
     {"name": "이케맨_08", "date": "2027-01-09", "time": "16:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/psh980316"}},
     {"name": "유메미야 유레아", "date": "2027-01-09", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/YumemiyaYurea/status/2131042790293574076", "channels": {"chzzk": "https://chzzk.naver.com/73d7d4daa27548e597230724c0284c1d"}},
+    {"name": "카나츠키 지로", "date": "2027-01-09", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/28 \"1월 9일 19:00! 치지직에 큰 거 온다!\", 같은 글에 \"데뷔 방송\", 12/29 \"데뷔 전까지\") · 종류는 본인 말이 없어 신규로 둠 · 치지직 채널은 본인 글·프로필에 줄임 주소만 있어 비움", "source": "https://x.com/KanatsukiGiro/status/2137559855967969425"},
     {"name": "요호령", "date": "2027-01-09", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/yohoryeong/status/2126592873185661313", "channels": {"chzzk": "https://chzzk.naver.com/e2bf8f79dae5d788f783207ca8b67a2a"}},
     {"name": "amasoraia", "date": "2027-01-09", "time": "20:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · SOOP 캘린더 표시 '이적'", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/amasoraia"}},
+    {"name": "옥쌈무", "date": "2027-01-09", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 고정 글(12/26 \"2027.01.09 (토) 오후 8시 — NEW START. 오리지널 Live2D 공개\"), 12/31 \"데뷔PV 영상 나왔습니다\" · 프로필 \"치지직 안정형 버튜버\"로 이미 방송 중이라 새 모델 공개를 재데뷔로 넣음 · 치지직 채널은 줄임 주소만 있어 비움", "source": "https://x.com/ok33mu/status/2136740212697133072"},
     {"name": "카시스 벨누아르", "date": "2027-01-09", "time": "21:00", "status": "partial", "platforms": ["chzzk"], "debut_kind": "new", "note": "날짜는 본인 공지, 시간은 리스트", "source": "https://x.com/CassisBelnoir/status/2135286259455238225", "channels": {"chzzk": "https://chzzk.naver.com/65f69e36a0dd83792d323692cd754ac7"}},
     {"name": "세란", "date": "2027-01-09", "time": "22:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/30 \"1월 9일 오후 10시! 치지직에서 데뷔\", 그림 \"JAN 9 10PM CHZZK\") · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Siren_Ran/status/2138243726720073943", "channels": {"chzzk": "https://chzzk.naver.com/903678b947de4739030d6394f5c449d8"}},
     {"name": "루네마레 엘", "date": "2027-01-09", "time": "22:30", "status": "confirmed", "platforms": ["youtube"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/pereal59/status/2135871869840744658", "channels": {"youtube": "https://www.youtube.com/channel/UCAAt-6Epwjqz5r_IT6dmXwQ"}},
@@ -409,6 +411,8 @@
   {"date": "2026-12-31", "name": "마탑주 세화", "kind": "changed", "note": "시간 확정 (1월 9일 오후 2시, 본인 공지)"},
   {"date": "2026-12-31", "name": "카엘 하츠", "kind": "changed", "note": "시간 확정 (1월 10일 오후 8시, 본인 공지)"},
   {"date": "2026-12-31", "name": "악꼬", "kind": "added", "note": "1월 4일 오후 11시 치지직 신규 데뷔 (본인 공지, 캘린더 운영자가 알려 줌)"},
-  {"date": "2026-12-31", "name": "악꼬", "kind": "changed", "note": "치지직 채널 주소 추가 (캘린더 운영자 확인)"}
+  {"date": "2026-12-31", "name": "악꼬", "kind": "changed", "note": "치지직 채널 주소 추가 (캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "카나츠키 지로", "kind": "added", "note": "X 검색으로 새로 찾음 (데뷔 태그 없는 글)"},
+  {"date": "2026-12-31", "name": "옥쌈무", "kind": "added", "note": "X 검색으로 새로 찾음 (오리지널 Live2D 공개, 재데뷔)"}
   ]
 }
