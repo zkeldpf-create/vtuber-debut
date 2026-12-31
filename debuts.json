@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T14:23:52+09:00",
+  "updated": "2026-12-31T18:35:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -50,7 +50,7 @@
     {"name": "첼린", "date": "2027-01-05", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지 · SOOP 웰컴버추얼 · 본인 글의 #신인버튜버 태그로 신규", "source": "https://x.com/cellin_soop/status/2134987873812193305", "channels": {"soop": "https://www.sooplive.com/station/chuchuu030"}},
     {"name": "마토라 MATORA", "date": "2027-01-06", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 종류는 캘린더 운영자 확인", "source": "https://x.com/ma_tora75/status/2136728574312988942", "channels": {"chzzk": "https://chzzk.naver.com/f95b8bb47c03b72c558f68c484786707"}},
     {"name": "시라카 히묘", "date": "2027-01-07", "time": "23:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Shiraka_hmyo/status/2134698616505901562", "channels": {"chzzk": "https://chzzk.naver.com/538ba4567f7f97275b0eb27ccb03a047"}},
-    {"name": "마탑주 세화", "date": "2027-01-07", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/SeHwa_The_Tower/status/2130859781057585509", "channels": {"chzzk": "https://chzzk.naver.com/1b414355867fa15bbcc33eb4c875c298"}},
+    {"name": "마탑주 세화", "date": "2027-01-09", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 글(12/31 02:18) \"마탑주의 데뷔를 1월 7일 목요일이 아니라 1월 9일 토요일에 하는게 좋을 것 같단 생각\" · \"자세한 공지는 이번 주말에 데뷔시간과 함께\" · 시간 미발표", "source": "https://x.com/SeHwa_The_Tower/status/2138323877646492043", "channels": {"chzzk": "https://chzzk.naver.com/1b414355867fa15bbcc33eb4c875c298"}},
     {"name": "미츠히메모코", "date": "2027-01-08", "time": "20:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · SOOP 캘린더 표시 '이적'", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/moko1228"}},
     {"name": "따구°", "date": "2027-01-09", "time": "11:00", "status": "unconfirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 캘린더 기준(본인 공지는 아직 못 봄) · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/ddaguham"}},
     {"name": "소리베", "date": "2027-01-09", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/s3orrybe/status/2134231198000161060", "channels": {"chzzk": "https://chzzk.naver.com/38d7ccde73ccb147559abaaa5faec5d0"}},
@@ -403,6 +403,7 @@
   {"date": "2026-12-31", "name": "사탕짱", "kind": "added", "note": "X 태그 검색으로 새로 찾음(2/20, 플랫폼 미발표)"},
   {"date": "2026-12-31", "name": "사탕짱", "kind": "changed", "note": "치지직 채널 넣음(캘린더 운영자 확인)"},
   {"date": "2026-12-31", "name": "리벨", "kind": "changed", "note": "재데뷔로 바꿈(캘린더 운영자 확인)"},
-  {"date": "2026-12-31", "name": "유묘린", "kind": "changed", "note": "날짜·시간 변경 (1월 7일 → 12월 31일 14:00, 치지직 동시 송출 시작 · 캘린더 운영자 확인)"}
+  {"date": "2026-12-31", "name": "유묘린", "kind": "changed", "note": "날짜·시간 변경 (1월 7일 → 12월 31일 14:00, 치지직 동시 송출 시작 · 캘린더 운영자 확인)"},
+  {"date": "2026-12-31", "name": "마탑주 세화", "kind": "changed", "note": "날짜 변경 (1월 7일 → 1월 9일, 본인 글 · 시간은 주말에 공지 예정)"}
   ]
 }
