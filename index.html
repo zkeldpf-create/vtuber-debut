@@ -842,7 +842,7 @@ let ngData=null,ngErr='',ngCal=null,ngExtra=[],ngHide=new Set();
 function ngSetCal(list){ngCal=list;renderNg()}
 function ngKey(s){return String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^0-9a-z\u3131-\u318e\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g,'')}
 /* 치지직 링크의 숨은 안내 글자를 떼고, 이름으로 쓸 수 없는 글자("x" 등)는 "이름 확인 전"으로 */
-const NG_NAMES={'760b72aeb60246ec54009bc2dc45634f':'아시로 링','39adcdc90bcb31487eaaee9b26cbfff5':'델피나','c1f0e152dbc2615c68ae2a6ecd565488':'이루카카에'}; /* 사용자가 알려 준 진짜 이름 */
+const NG_NAMES={'760b72aeb60246ec54009bc2dc45634f':'아시로 링','39adcdc90bcb31487eaaee9b26cbfff5':'델피나','c1f0e152dbc2615c68ae2a6ecd565488':'이루카카에','3b19b5fd5cceabc361fcd970439ec3ce':'하나 I HANA'}; /* 사용자가 알려 준 진짜 이름 */
 const ngClean=s=>String(s||'').replace(/(채널로|채널 홈으로|라이브 엔드로|라이브로|방송으로)\s*이동/g,' ').replace(/\s+/g,' ').trim();
 function ngName(x){if(NG_NAMES[x.id])return NG_NAMES[x.id];const t=ngClean(x.name);if(!t||t==='이름 확인 전'||(t.length<2&&/^[\x00-\x7f]*$/.test(t))||/^(x|close|닫기|프로필|썸네일|profile|thumbnail|image|이미지|전체\s*보기|더\s*보기|전체|팔로우|팔로잉|구독|알림|공유|라이브|live|채널|홈|see\s*all|more)$/i.test(t))return '';return t}
 /* 치지직 화면 아래 회사 정보를 제목으로 잘못 읽은 글자는 숨김 */
