@@ -403,7 +403,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </section>
 </div>
 </main>
-<dialog class="pop" id="pop" aria-labelledby="popT"><div class="popin"><div class="pophd"><h2 id="popT"></h2><button type="button" class="popx" id="popX" aria-label="닫기">×</button></div><div id="popB"></div><div class="popft"><button type="button" class="cpday" id="popCp">그날 일정 복사</button><button type="button" class="popgo" id="popGo"></button></div></div></dialog>
+<dialog class="pop" id="pop" aria-labelledby="popT"><div class="popin"><div class="pophd"><h2 id="popT"></h2><button type="button" class="popx" id="popX" aria-label="닫기">×</button></div><div id="popB"></div><div class="popft"><button type="button" class="cpday" id="popCp">그날 전체 일정 복사</button><button type="button" class="popgo" id="popGo"></button></div></div></dialog>
 
 <footer class="band">
 <div class="wrap">
@@ -552,7 +552,7 @@ const cpSrc=u=>okSrc(u)||(typeof u==='string'&&/^https:\/\/(www\.sooplive\.com\/
 const cpCh=r=>{const c=chOf(r);for(const [k,,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))return u}return ''};
 const cpRows=ds=>data.filter(x=>x.date===ds).slice().sort((a,b)=>(hasT(a)?a.time:'99:99').localeCompare(hasT(b)?b.time:'99:99'));
 function cpText(ds){return cpRows(ds).map((r,i)=>{const l=[`${i+1}. ${hasT(r)?r.time:'시간 미정'} ${r.name} / ${CPK[r.debut_kind]||'신규'}`];if(cpSrc(r.source))l.push(r.source);const c=cpCh(r);if(c)l.push(c);return l.join('\n')}).join('\n\n')}
-const cpBtn=d=>data.some(x=>x.date===d)?`<button type="button" class="cpday" data-cpd="${esc(d)}" aria-label="${esc(fmtDate(d))} 데뷔 일정 복사">복사</button>`:'';
+const cpBtn=d=>data.some(x=>x.date===d)?`<button type="button" class="cpday" data-cpd="${esc(d)}" aria-label="${esc(fmtDate(d))} 전체 데뷔 일정 복사 (필터와 상관없이)">전체 복사</button>`:'';
 function cpShow(ds,t,b){const [,mo,d]=ds.split('-').map(Number),dg=$('pop');
   $('popT').textContent=`${mo}월 ${d}일 일정`;
   $('popB').innerHTML='<p class="cpnote">이 브라우저에선 바로 복사가 안 돼요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p><textarea class="cpta" readonly aria-label="그날 데뷔 일정 글"></textarea>';
