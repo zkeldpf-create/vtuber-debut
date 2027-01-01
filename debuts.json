@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T03:13:35+09:00",
+  "updated": "2027-01-02T03:14:57+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -114,6 +114,7 @@
     {"name": "리벨", "date": "2027-01-23", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 시간 미발표 · 종류는 캘린더 운영자 확인", "source": "https://x.com/Libelle_mermaid/status/2135291682862272563", "channels": {"chzzk": "https://chzzk.naver.com/2b794bddef5bf1fd8e69155121a0420f"}},
     {"name": "메로로", "date": "2027-01-24", "time": "11:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/25 글 \"2027년 1월 24일 일요일 오전 11시 치지직 <메로로딩>에서 오리지널 메로로 2.0 공개\" · 본인 글의 #버튜버재데뷔 태그로 재데뷔", "source": "https://x.com/mellomero_/status/2136478540162052248", "channels": {"chzzk": "https://chzzk.naver.com/6a5c9efa23f7f2b921f666ef736fd394"}},
     {"name": "아키쿤", "date": "2027-01-24", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/29 \"치지직 아키쿤 RE:DEBUT\", \"재데뷔 방송 : 2027. 01. 24 (일) 오후 7시\", 첫 오리지널 Live2D 공개) · 본인 글의 RE:DEBUT·#재데뷔로 재데뷔 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/chzzk_Aki/status/2137856404039848292", "channels": {"chzzk": "https://chzzk.naver.com/ff7161354eb00dde62a200a7e5c32f55"}},
+    {"name": "승돌", "date": "2027-01-24", "time": null, "status": "confirmed", "platforms": ["soop"], "debut_kind": "redebut", "note": "본인 1/1 글(\"2027.01.24 … 1월 24일 새로운 모습으로 재데뷔 합니다\", SOOP 방송국 링크, 그림 \"1주년 재데뷔\") · 시간 미발표 · 종류(재데뷔)는 캘린더 운영자 확인 · SOOP 방송국 주소는 글에 잘려 있어 비움", "source": "https://x.com/Seungdol_0429/status/2139054971584950711", "channels": {}},
     {"name": "모히찌", "date": "2027-01-25", "time": "13:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/hazz11"}},
     {"name": "옹식", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/lllow0lll/status/2135333562459345129", "channels": {"chzzk": "https://chzzk.naver.com/32bd2a04ee4e0d020ca79dac53f09888"}},
     {"name": "루이나", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Lu_ina_/status/2125400211191480493", "channels": {"chzzk": "https://chzzk.naver.com/d64e728b05cedd321c63a25eb984975d"}},
@@ -483,6 +484,7 @@
   {"date": "2027-01-02T00:30:00+09:00", "name": "모히찌", "kind": "added", "note": "SOOP 웰컴 버추얼 캘린더에서 찾음"},
   {"date": "2027-01-02T03:11:49+09:00", "name": "쿠로나 네로", "kind": "added", "debut_kind": "redebut", "note": "캘린더 운영자 요청으로 추가"},
   {"date": "2027-01-02T03:13:35+09:00", "name": "나유타", "kind": "added", "debut_kind": "redebut", "note": "캘린더 운영자 요청으로 추가"},
-  {"date": "2027-01-02T03:13:35+09:00", "name": "강소야", "kind": "changed", "note": "치지직 채널 캘린더 운영자 확인"}
+  {"date": "2027-01-02T03:13:35+09:00", "name": "강소야", "kind": "changed", "note": "치지직 채널 캘린더 운영자 확인"},
+  {"date": "2027-01-02T03:14:57+09:00", "name": "승돌", "kind": "added", "debut_kind": "redebut", "note": "캘린더 운영자 요청으로 추가"}
   ]
 }
