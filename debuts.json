@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:40:00+09:00",
+  "updated": "2027-01-01T15:46:17+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -31,6 +31,7 @@
     {"name": "이초", "date": "2027-01-01", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/27 \"더욱 새로워진 2.0 이초의 모습을 오후 8시, 치지직\", 그림 \"NEW 2.0 2027.01.01\") · 2.0 공개라 재데뷔로 넣음 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/2_sec_/status/2137168957992022446", "channels": {"chzzk": "https://chzzk.naver.com/4bcb3049a43af1f57332622935f036ae"}},
     {"name": "코코 로티", "date": "2027-01-01", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Coco_Roti/status/2136339596636270808", "channels": {"chzzk": "https://chzzk.naver.com/963d1791066a3c021aebf372ef1ae3a5"}},
     {"name": "유지해", "date": "2027-01-01", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/28 글 \"2027.01.01 오후 9시 유지해 2.0 버츄얼 공개\" · 헤스티아 소속 · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류는 캘린더 운영자 확인", "source": "https://x.com/Yo0_Jihae/status/2137518933607653645", "channels": {"chzzk": "https://chzzk.naver.com/674f82169df928bfd9246d134ea4d9ed"}},
+    {"name": "포치이잇", "date": "2027-01-01", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 12/31 밤 글 \"낼 새 아바타로 데뷔!!! … 첫 리뉴얼아바타를 버리고 두번째로 만들어서\" · 시간 미발표 · 종류(재데뷔)는 캘린더 운영자 확인 · 치지직 주소는 글·프로필에 잘려 있어 비움", "source": "https://x.com/pochii_33/status/2138624584631157057", "channels": {}},
     {"name": "얏하무", "date": "2027-01-02", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/yathamu"}},
     {"name": "야시로", "date": "2027-01-02", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(12/26 \"2027년 1월 2일 오후 12시, 새로운 의상 공개\") · 데뷔 3주년 기념 신의상 공개 · 치지직(본인 글 기준) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/yasiro__/status/2136717285532578263", "channels": {"chzzk": "https://chzzk.naver.com/d6e680f5b17eba0b078f978dd722c0f3"}},
     {"name": "노아르 니아", "date": "2027-01-02", "time": "14:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/NoirNia_/status/2134144106012275109", "channels": {"chzzk": "https://chzzk.naver.com/4177fdb3f9273d2c9eb23fc25ca59fe6"}},
@@ -455,6 +456,7 @@
   {"date": "2027-01-01", "name": "뮤리꽁", "kind": "changed", "note": "본인 데뷔 PV 글로 시간 오후 7시 확인"},
   {"date": "2027-01-01", "name": "셀레스 티아", "kind": "added", "debut_kind": "new", "note": "1/4 19:00 씨미 데뷔 (본인 공지)"},
   {"date": "2027-01-01", "name": "에피 파니", "kind": "added", "debut_kind": "new", "note": "씨미 데뷔 예정, 날짜 미정 (캘린더 운영자 요청)"},
-  {"date": "2027-01-01", "name": "세렌디 피아", "kind": "added", "debut_kind": "platform_move", "note": "치지직에서 씨미로 이적, 날짜 미정 (캘린더 운영자 요청)"}
+  {"date": "2027-01-01", "name": "세렌디 피아", "kind": "added", "debut_kind": "platform_move", "note": "치지직에서 씨미로 이적, 날짜 미정 (캘린더 운영자 요청)"},
+  {"date": "2027-01-01T15:46:17+09:00", "name": "포치이잇", "kind": "added", "debut_kind": "redebut", "note": "1/1 새 아바타 데뷔, 시간 미발표, 재데뷔(캘린더 운영자 확인)"}
   ]
 }
