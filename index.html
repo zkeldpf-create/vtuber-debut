@@ -551,7 +551,8 @@ const CPK={new:'신규',redebut:'재데뷔',platform_move:'이적',new_outfit:'�
 const cpSrc=u=>okSrc(u)||(typeof u==='string'&&/^https:\/\/(www\.sooplive\.com\/station\/[A-Za-z0-9_]{2,40}\/post\/\d+|welcomevirtual\.sooplive\.com\/|ci\.me\/@[A-Za-z0-9._-]{1,40}\/posts\/\d+)$/.test(u));
 const cpCh=r=>{const c=chOf(r);for(const [k,,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))return u}return ''};
 const cpRows=ds=>data.filter(x=>x.date===ds).slice().sort((a,b)=>(hasT(a)?a.time:'99:99').localeCompare(hasT(b)?b.time:'99:99'));
-function cpText(ds){return cpRows(ds).map((r,i)=>{const l=[`${i+1}. ${hasT(r)?r.time:'시간 미정'} ${r.name} / ${CPK[r.debut_kind]||'신규'}`];if(cpSrc(r.source))l.push(r.source);const c=cpCh(r);if(c)l.push(c);return l.join('\n')}).join('\n\n')}
+function cpText(ds){const rs=cpRows(ds);if(!rs.length)return '';const [,mo,d]=ds.split('-').map(Number);
+  return `${mo}월 ${d}일 (${DOW[dowOf(ds)]}) 버튜버 일정\n\n`+rs.map((r,i)=>{const pf=pfs(r).map(p=>PF[p][0]).join('·');const l=[`${i+1}. ${hasT(r)?r.time:'시간 미정'} ${r.name} / ${CPK[r.debut_kind]||'신규'}${pf?' / '+pf:''}`];if(cpSrc(r.source))l.push('공지: '+r.source);const c=cpCh(r);if(c)l.push('채널: '+c);return l.join('\n')}).join('\n\n')}
 const cpBtn=d=>data.some(x=>x.date===d)?`<button type="button" class="cpday" data-cpd="${esc(d)}" aria-label="${esc(fmtDate(d))} 전체 데뷔 일정 복사 (필터와 상관없이)">전체 복사</button>`:'';
 function cpShow(ds,t,b){const [,mo,d]=ds.split('-').map(Number),dg=$('pop');
   $('popT').textContent=`${mo}월 ${d}일 일정`;
