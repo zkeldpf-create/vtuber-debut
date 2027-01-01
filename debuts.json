@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:30:00+09:00",
+  "updated": "2027-01-01T15:35:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -145,7 +145,8 @@
     {"name": "히나 코모리", "when": "2027년 4~5월", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 X 프로필 \"27년 4~5월 재데뷔 예정\" · 본인 글(12/25): 재데뷔 기념 RT 이벤트, 모습 공개 · 날짜·시간 미발표 · 치지직 채널은 캘린더 운영자 확인 · 1월 30일 데뷔하는 코모리 히나오와 다른 계정", "source": "https://x.com/hinakxmxri/status/2136330065679949842", "channels": {"chzzk": "https://chzzk.naver.com/e8a38377cbcd6b64c9f9deb1c7e0eff2"}},
     {"name": "쉐다르", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(11/1): \"쉐다르 3.0 재데뷔\" 준비 중, 새 모델은 2027년 1월 완성 목표, 재데뷔 일정은 추후 공지 · 날짜·시간 미발표 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/shedar0/status/2116903621074059725", "channels": {"chzzk": "https://chzzk.naver.com/d44e0ee22e283843ea90ea7d8036fb17"}},
     {"name": "단영식 Danii", "when": "2027년 1월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/27 \"데뷔 2027. 01. XX, 플랫폼 치지직\") · 날짜·시간 미정 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/DaniiRhodes/status/2137072465843253685", "channels": {"chzzk": "https://chzzk.naver.com/f87bdb719b2804716f88464b8012abf4"}},
-    {"name": "이사화", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(12/4): \"이사화 2.0 데뷔 및 공개\" · 12/27 \"2.0 데뷔때는 보통 뭘 해야하죠..?\" · 날짜·시간 미발표 · RT 이벤트 마감(1월 8일)은 데뷔일이 아님 · 치지직 채널과 재데뷔 종류는 캘린더 운영자 확인", "source": "https://x.com/SaaHwaa_1109/status/2128712834121117940", "channels": {"chzzk": "https://chzzk.naver.com/49b4fd8557cbf1050b64f800dbea1e8a"}}
+    {"name": "이사화", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(12/4): \"이사화 2.0 데뷔 및 공개\" · 12/27 \"2.0 데뷔때는 보통 뭘 해야하죠..?\" · 날짜·시간 미발표 · RT 이벤트 마감(1월 8일)은 데뷔일이 아님 · 치지직 채널과 재데뷔 종류는 캘린더 운영자 확인", "source": "https://x.com/SaaHwaa_1109/status/2128712834121117940", "channels": {"chzzk": "https://chzzk.naver.com/49b4fd8557cbf1050b64f800dbea1e8a"}},
+    {"name": "에피 파니", "when": "시기 미정", "platforms": ["cime"], "debut_kind": "new", "note": "본인 X 프로필 \"씨미에서 데뷔 예정인 디프다 소속 에피 파니 입니다!\" · 씨미 채널 소개 \"디프다 소속 스트리머\" · 아직 본인 글·날짜 없음 · 씨미 채널은 캘린더 운영자 확인", "source": "https://x.com/Epiphany0924", "channels": {"cime": "https://ci.me/@epiphany"}}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -451,6 +452,7 @@
   {"date": "2027-01-01", "name": "5미호", "kind": "added", "debut_kind": "new", "note": "1/6 18:00 치지직 데뷔 (본인 공지)"},
   {"date": "2027-01-01", "name": "바니반희진", "kind": "changed", "note": "종류를 신의상에서 재데뷔로 다시 바꿈 (캘린더 운영자 확인)"},
   {"date": "2027-01-01", "name": "뮤리꽁", "kind": "changed", "note": "본인 데뷔 PV 글로 시간 오후 7시 확인"},
-  {"date": "2027-01-01", "name": "셀레스 티아", "kind": "added", "debut_kind": "new", "note": "1/4 19:00 씨미 데뷔 (본인 공지)"}
+  {"date": "2027-01-01", "name": "셀레스 티아", "kind": "added", "debut_kind": "new", "note": "1/4 19:00 씨미 데뷔 (본인 공지)"},
+  {"date": "2027-01-01", "name": "에피 파니", "kind": "added", "debut_kind": "new", "note": "씨미 데뷔 예정, 날짜 미정 (캘린더 운영자 요청)"}
   ]
 }
