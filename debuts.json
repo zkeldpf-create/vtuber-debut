@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T15:23:00+09:00",
+  "updated": "2027-01-01T15:30:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -51,6 +51,7 @@
     {"name": "잠자라", "date": "2027-01-04", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/jamjarasleep/status/2134860066930962938", "channels": {"chzzk": "https://chzzk.naver.com/1b924c8a780d6d6b06046fc13873ae55"}},
     {"name": "온유_", "date": "2027-01-04", "time": "14:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/onlyou0258"}},
     {"name": "예 진", "date": "2027-01-04", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ktuber_yejin/status/2132999815571378329", "channels": {"chzzk": "https://chzzk.naver.com/1859312e289bdfa4ecd9f15c3ae5cb58"}},
+    {"name": "셀레스 티아", "date": "2027-01-04", "time": "19:00", "status": "confirmed", "platforms": ["cime"], "debut_kind": "new", "note": "본인 12/31 글(\"CELESTIA DEBUT … DEBUT: 2027.01.04 19:00 (KST/JST), PLATFORM: CI.ME\", #신입버튜버) · 팀 DIPHDA · 씨미 채널은 본인 X 프로필에 적힌 주소", "source": "https://x.com/celestia_41/status/2138721899769471484", "channels": {"cime": "https://ci.me/@celestia"}},
     {"name": "악꼬", "date": "2027-01-04", "time": "23:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/26 \"신입 버튜버 악꼬\", \"1/4 오후 11시 첫 방송\", 치지직) · 프로필 \"2027.01.04 데뷔예정\" · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/ak_kko0/status/2136736153353261270", "channels": {"chzzk": "https://chzzk.naver.com/be4f2aa11dae4f765c2060b3c350f30d"}},
     {"name": "첼린", "date": "2027-01-05", "time": "10:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 공지 · SOOP 웰컴버추얼 · 본인 글의 #신인버튜버 태그로 신규", "source": "https://x.com/cellin_soop/status/2134987873812193305", "channels": {"soop": "https://www.sooplive.com/station/chuchuu030"}},
     {"name": "마토라 MATORA", "date": "2027-01-06", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 종류는 캘린더 운영자 확인", "source": "https://x.com/ma_tora75/status/2136728574312988942", "channels": {"chzzk": "https://chzzk.naver.com/f95b8bb47c03b72c558f68c484786707"}},
@@ -449,6 +450,7 @@
   {"date": "2027-01-01", "name": "쿠로사키 아리아", "kind": "changed", "note": "본인 글로 저녁 7시 확인, 치지직 동시 송출 추가"},
   {"date": "2027-01-01", "name": "5미호", "kind": "added", "debut_kind": "new", "note": "1/6 18:00 치지직 데뷔 (본인 공지)"},
   {"date": "2027-01-01", "name": "바니반희진", "kind": "changed", "note": "종류를 신의상에서 재데뷔로 다시 바꿈 (캘린더 운영자 확인)"},
-  {"date": "2027-01-01", "name": "뮤리꽁", "kind": "changed", "note": "본인 데뷔 PV 글로 시간 오후 7시 확인"}
+  {"date": "2027-01-01", "name": "뮤리꽁", "kind": "changed", "note": "본인 데뷔 PV 글로 시간 오후 7시 확인"},
+  {"date": "2027-01-01", "name": "셀레스 티아", "kind": "added", "debut_kind": "new", "note": "1/4 19:00 씨미 데뷔 (본인 공지)"}
   ]
 }
