@@ -109,7 +109,12 @@ dialog.pop::backdrop{background:rgba(20,16,24,.45)}
 .pp1 .pl .pxbtn{font-family:inherit}
 .pp1 .pl .pxbtn[aria-expanded=true]{background:var(--tint)}
 .pp1 .xemb{margin:8px 0 0}
-.popft{margin-top:6px;display:flex;justify-content:flex-end}
+.popft{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cpday{border:1px solid var(--line);background:var(--card);color:var(--pinkd);font:700 13px/1 inherit;font-family:inherit;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.cpday:hover{border-color:var(--pinkd)}
+h3.date .cpday{margin-left:8px;min-height:30px;padding:0 10px;font-size:12px;vertical-align:middle}
+.cpta{width:100%;box-sizing:border-box;min-height:220px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.cpnote{font-size:13px;color:var(--soft);margin:0 0 6px}
 .popgo{border:0;background:none;color:var(--soft);font-size:13px;font-weight:600;text-decoration:underline;padding:8px 2px;min-height:40px}
 @media(max-width:600px){.pp1 .xemb{margin-left:0}}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--p-none))}
@@ -398,7 +403,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </section>
 </div>
 </main>
-<dialog class="pop" id="pop" aria-labelledby="popT"><div class="popin"><div class="pophd"><h2 id="popT"></h2><button type="button" class="popx" id="popX" aria-label="닫기">×</button></div><div id="popB"></div><div class="popft"><button type="button" class="popgo" id="popGo"></button></div></div></dialog>
+<dialog class="pop" id="pop" aria-labelledby="popT"><div class="popin"><div class="pophd"><h2 id="popT"></h2><button type="button" class="popx" id="popX" aria-label="닫기">×</button></div><div id="popB"></div><div class="popft"><button type="button" class="cpday" id="popCp">그날 일정 복사</button><button type="button" class="popgo" id="popGo"></button></div></div></dialog>
 
 <footer class="band">
 <div class="wrap">
@@ -541,12 +546,32 @@ const links=r=>{const a=[];const xs=okSrc(r.source);if(xs&&XEMB){a.push(`<button
 function item(r){
   return row(r,r.time||'미정',r.time?'':'tbd',` data-date="${esc(r.date)}" data-nm="${esc(r.name)}"${oAttr(r)}`);
 }
+/* 그날 일정 한 번에 복사: 화면 필터와 상관없이 그날 모두, 시간순(시간 없는 사람은 뒤). 번호. 시간 이름 / 종류, 공지 링크, 채널 링크 */
+const CPK={new:'신규',redebut:'재데뷔',platform_move:'이적',new_outfit:'신의상'};
+const cpSrc=u=>okSrc(u)||(typeof u==='string'&&/^https:\/\/(www\.sooplive\.com\/station\/[A-Za-z0-9_]{2,40}\/post\/\d+|welcomevirtual\.sooplive\.com\/|ci\.me\/@[A-Za-z0-9._-]{1,40}\/posts\/\d+)$/.test(u));
+const cpCh=r=>{const c=chOf(r);for(const [k,,re] of CH){const u=c[k];if(typeof u==='string'&&re.test(u))return u}return ''};
+const cpRows=ds=>data.filter(x=>x.date===ds).slice().sort((a,b)=>(hasT(a)?a.time:'99:99').localeCompare(hasT(b)?b.time:'99:99'));
+function cpText(ds){return cpRows(ds).map((r,i)=>{const l=[`${i+1}. ${hasT(r)?r.time:'시간 미정'} ${r.name} / ${CPK[r.debut_kind]||'신규'}`];if(cpSrc(r.source))l.push(r.source);const c=cpCh(r);if(c)l.push(c);return l.join('\n')}).join('\n\n')}
+const cpBtn=d=>data.some(x=>x.date===d)?`<button type="button" class="cpday" data-cpd="${esc(d)}" aria-label="${esc(fmtDate(d))} 데뷔 일정 복사">복사</button>`:'';
+function cpShow(ds,t,b){const [,mo,d]=ds.split('-').map(Number),dg=$('pop');
+  $('popT').textContent=`${mo}월 ${d}일 일정`;
+  $('popB').innerHTML='<p class="cpnote">이 브라우저에선 바로 복사가 안 돼요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p><textarea class="cpta" readonly aria-label="그날 데뷔 일정 글"></textarea>';
+  const ta=$('popB').querySelector('textarea');ta.value=t;
+  const g=$('popGo');g.dataset.d=ds;g.dataset.nm='';g.textContent='날짜별 목록에서 그날 보기';$('popCp').dataset.d=ds;
+  if(!dg.open){popBack=b||null;if(typeof dg.showModal==='function')dg.showModal();else dg.setAttribute('open','')}
+  ta.focus();ta.select();try{if(document.execCommand&&document.execCommand('copy'))$('popB').querySelector('.cpnote').textContent='복사했어요. 안 됐으면 아래 글을 길게 눌러 복사해 주세요.'}catch(x){}
+}
+async function cpDay(ds,b){const t=cpText(ds);if(!t)return;const n=cpRows(ds).length;
+  try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent=`복사됨 (${n}개)`;b.disabled=true;setTimeout(()=>{b.textContent=o;b.disabled=false},1800)}
+  catch(x){cpShow(ds,t,b)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpd],#popCp');if(!b)return;e.preventDefault();e.stopPropagation();const ds=b.dataset.cpd||b.dataset.d;if(ds)cpDay(ds,b)},true);
 function groupHtml(rows,pre){pre=pre||'d-';
   const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
   const nw=kstNow(),td=nw.date;
   /* 오늘 데뷔 중 끝난 사람은 아래로 */
   if(pre==='d-'&&by[td])by[td]=[...by[td].filter(r=>!started(r,nw)),...by[td].filter(r=>started(r,nw))];
-  return Object.keys(by).sort().map(d=>(d===td&&pre==='d-')?`<h3 class="date today-h" id="${pre}${esc(d)}">오늘 데뷔<small>${esc(fmtDate(d))} ${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small></h3>${by[d].map(item).join('')}`:`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small></h3>${by[d].map(item).join('')}`).join('');
+  return Object.keys(by).sort().map(d=>(d===td&&pre==='d-')?`<h3 class="date today-h" id="${pre}${esc(d)}">오늘 데뷔<small>${esc(fmtDate(d))} ${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small>${cpBtn(d)}</h3>${by[d].map(item).join('')}`:`<h3 class="date" id="${pre}${esc(d)}">${esc(fmtDate(d))}<small>${DOW[dowOf(d)]}요일 · ${cntTxt(by[d])}</small>${cpBtn(d)}</h3>${by[d].map(item).join('')}`).join('');
 }
 function renderList(now){
   const up=upcoming(now).filter(match),ud=undated.filter(match),pp=postponed.filter(match);
@@ -761,7 +786,7 @@ function popOpen(ds,nm,from){
   const dg=$('pop');popBack=from||null;
   $('popT').textContent=one.length?one[0].name:`${dl} ${list.some(isOut)?cntTxt(list,' 데뷔'):'데뷔 '+list.length+'명'}`;
   $('popB').innerHTML=(one.length?`<p class="pno" style="margin:0 0 4px">${esc(dl)}</p>`:'')+list.map(popPerson).join('');
-  const g=$('popGo');g.dataset.d=ds;g.dataset.nm=one.length?one[0].name:'';g.textContent=one.length?'날짜별 목록에서 보기':'날짜별 목록에서 그날 보기';
+  $('popCp').dataset.d=ds;$('popCp').hidden=!data.some(x=>x.date===ds);const g=$('popGo');g.dataset.d=ds;g.dataset.nm=one.length?one[0].name:'';g.textContent=one.length?'날짜별 목록에서 보기':'날짜별 목록에서 그날 보기';
   if(dg.open){$('popX').focus();return}
   if(typeof dg.showModal==='function')dg.showModal();else dg.setAttribute('open','');
   $('popX').focus();
