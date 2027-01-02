@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-03T01:34:00+09:00",
+  "updated": "2027-01-03T01:35:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -124,7 +124,7 @@
     {"name": "강소요", "date": "2027-01-27", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/1 글(\"1월 27일 데뷔 기념 치지직 팔로우 & RT 이벤트\", \"~1.27 데뷔방송 전까지\", #데뷔예정 #신입) · 시간 미발표 · 치지직 주소는 글에 잘려 있어 비움 · 종류(재데뷔)는 캘린더 운영자 확인", "source": "https://x.com/_soyo1124_/status/2138908408111878326", "channels": {}},
     {"name": "코모리 히나오", "date": "2027-01-30", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/29 글 \"1월 30일 저녁 8시에 정식 데뷔\" · 12/31 23:50 데뷔 전 라이브(유튜브·치지직) 예고 · 처음 날짜는 12/7 글 \"270130\" · 플랫폼: 본인 12/14 글 \"치지직 단독 또는 치지직·유튜브 동시송출 고민 중\" 기준 치지직 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/HinaoKomoli/status/2137787531815235860", "channels": {"chzzk": "https://chzzk.naver.com/7a29a492c5b17ddf85f6d81d62e7b556"}},
     {"name": "나월하", "date": "2027-01-30", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/nawolha/status/2132151769241469329", "channels": {"chzzk": "https://chzzk.naver.com/2cf9b4e8ee4ea25b941abc0eee61ce89"}},
-    {"name": "이배비", "date": "2027-02-05", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/3 글(\"2월 5일 오후 8시에 제대로 인사 드릴게요\") · 프로필 \"2/5 RE-DEBUT\" · 플랫폼은 본인 프로필의 치지직 링크 기준 · 치지직 주소는 줄임 주소뿐이라 비움", "source": "https://x.com/2_baebie/status/2139386718105289098", "channels": {}},
+    {"name": "이배비", "date": "2027-02-05", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/3 글(\"2월 5일 오후 8시에 제대로 인사 드릴게요\") · 프로필 \"2/5 RE-DEBUT\" · 플랫폼은 본인 프로필의 치지직 링크 기준 · 종류(재데뷔)와 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/2_baebie/status/2139386718105289098", "channels": {"chzzk": "https://chzzk.naver.com/58fe7652cf664610e8e0154bb36b4542"}},
     {"name": "뮤리꽁", "date": "2027-02-06", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 1/1 글(\"데뷔 PV 공개 … 2027.02.06 토요일 19:00 치지직에서 만나요\") · 처음 12/29 글 \"치지직 2월 6일 데뷔\"", "source": "https://x.com/myuli_kkong/status/2138847960733811012", "channels": {"chzzk": "https://chzzk.naver.com/f701e5f00a6ac406bf84c8b04dc0cb75"}},
     {"name": "나유타", "date": "2027-02-10", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/1 글(\"2027년 2월 10일 오후 5시에 2주년 신모델을 공개합니다\", 치지직 링크, #버튜버_데뷔) · 버츄얼 웹툰작가 겸 일러스트레이터 · 2주년 신모델이라 2.0처럼 재데뷔로 넣음 · 치지직 주소는 글에 잘려 있어 비움", "source": "https://x.com/gnlvld_22/status/2138987037864968504", "channels": {}},
     {"name": "민므다요", "date": "2027-02-13", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/1 글(\"27년 2월 13일 오후 5시 재데뷔\", 치지직) · 치지직 주소는 글에 잘려 있어 비움", "source": "https://x.com/minm_1018/status/2138919048272384194", "channels": {}},
@@ -503,6 +503,7 @@
   {"date": "2027-01-02T19:58:00+09:00", "name": "긍라기 (Guek Rock)", "kind": "changed", "note": "시간 오후 9시(캘린더 운영자 확인)"},
   {"date": "2027-01-03T01:32:00+09:00", "name": "이배비", "kind": "added", "debut_kind": "redebut", "note": "2월 5일 오후 8시 재데뷔(본인 글)"},
   {"date": "2027-01-03T01:32:00+09:00", "name": "카미아토 벳토", "kind": "added", "debut_kind": "new", "note": "2월 14일 데뷔, Neetz 세 번째 멤버(본인 글)"},
-  {"date": "2027-01-03T01:34:00+09:00", "name": "쥬노링", "kind": "added", "debut_kind": "redebut", "note": "1월 13일 오후 6시 새 아바타 공개(본인 글)"}
+  {"date": "2027-01-03T01:34:00+09:00", "name": "쥬노링", "kind": "added", "debut_kind": "redebut", "note": "1월 13일 오후 6시 새 아바타 공개(본인 글)"},
+  {"date": "2027-01-03T01:35:00+09:00", "name": "이배비", "kind": "changed", "note": "치지직 채널 넣음, 재데뷔 확인(캘린더 운영자 확인)"}
   ]
 }
