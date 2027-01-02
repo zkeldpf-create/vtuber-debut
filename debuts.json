@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T12:10:00+09:00",
+  "updated": "2027-01-02T19:58:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -47,7 +47,7 @@
     {"name": "에드 로벨", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/ED_LOVEL/status/2135661701752046056", "channels": {"chzzk": "https://chzzk.naver.com/3f22cc1db5738766477be7c5f86fe04b"}},
     {"name": "모리노 코즈키", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 (12/27 글 \"1월 3일 오후 8시 치지직 데뷔\") · 플랫폼은 본인 프로필 기준", "source": "https://x.com/morinokozuki/status/2137192606673371365", "channels": {"chzzk": "https://chzzk.naver.com/e08e039da9aa8f998f27fc1a69fe2ccf"}},
     {"name": "휘령", "date": "2027-01-03", "time": "20:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/29 \"데뷔 : 2027년 1월 3일 (일) 저녁 8시 · 플랫폼: 치지직\", #신입버튜버) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/Hwi_Ryeong_/status/2137875664497954961", "channels": {"chzzk": "https://chzzk.naver.com/0ceaf57278a0b1ae0c081fb78423730d"}},
-    {"name": "긍라기 (Guek Rock)", "date": "2027-01-03", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글(12/28 \"2027.01.03 치지직 데뷔 확정\") · 시간 미발표 · 종류는 캘린더 운영자 확인", "source": "https://x.com/GuekRock/status/2137268741000102224", "channels": {"chzzk": "https://chzzk.naver.com/2cfa74325c63d52c2f7500c277d4dba1"}},
+    {"name": "긍라기 (Guek Rock)", "date": "2027-01-03", "time": "21:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 글(12/28 \"2027.01.03 치지직 데뷔 확정\") · 종류는 캘린더 운영자 확인 · 시간(오후 9시)은 캘린더 운영자 확인", "source": "https://x.com/GuekRock/status/2137268741000102224", "channels": {"chzzk": "https://chzzk.naver.com/2cfa74325c63d52c2f7500c277d4dba1"}},
     {"name": "유이잇", "date": "2027-01-04", "time": "09:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "redebut", "note": "본인 SOOP 방송국 공지 · 본인 글에 \"재데뷔\"", "source": "https://www.sooplive.com/station/dbzlll/post/216428375", "channels": {"soop": "https://www.sooplive.com/station/dbzlll"}},
     {"name": "코요!", "date": "2027-01-04", "time": "11:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "본인 SOOP 방송국 공지", "source": "https://www.sooplive.com/station/koyodayo/post/215886097", "channels": {"soop": "https://www.sooplive.com/station/koyodayo"}},
     {"name": "잠자라", "date": "2027-01-04", "time": "12:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/jamjarasleep/status/2134860066930962938", "channels": {"chzzk": "https://chzzk.naver.com/1b924c8a780d6d6b06046fc13873ae55"}},
@@ -496,6 +496,7 @@
   {"date": "2027-01-02T08:12:00+09:00", "name": "후와완", "kind": "changed", "note": "플랫폼 유튜브 캘린더 운영자 확인"},
   {"date": "2027-01-02T08:12:00+09:00", "name": "강소요", "kind": "changed", "debut_kind": "redebut", "note": "재데뷔로 바꿈(캘린더 운영자 확인)"},
   {"date": "2027-01-02T12:10:00+09:00", "name": "민소희", "kind": "added", "debut_kind": "platform_move", "note": "1월 20일 치지직 이적(본인 글)"},
-  {"date": "2027-01-02T12:10:00+09:00", "name": "말랑릴리", "kind": "added", "debut_kind": "new", "note": "2027년 상반기 치지직 데뷔 예정(본인 글)"}
+  {"date": "2027-01-02T12:10:00+09:00", "name": "말랑릴리", "kind": "added", "debut_kind": "new", "note": "2027년 상반기 치지직 데뷔 예정(본인 글)"},
+  {"date": "2027-01-02T19:58:00+09:00", "name": "긍라기 (Guek Rock)", "kind": "changed", "note": "시간 오후 9시(캘린더 운영자 확인)"}
   ]
 }
