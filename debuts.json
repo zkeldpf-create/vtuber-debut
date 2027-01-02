@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-03T01:35:00+09:00",
+  "updated": "2027-01-03T01:36:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -132,7 +132,7 @@
     {"name": "노노코 노코", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_nonoko/status/2136821875494047947", "channels": {"chzzk": "https://chzzk.naver.com/cc32f4afd6eb6bfb587618080f511037"}},
     {"name": "치나미 이라기", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/neetz_iragii/status/2137096142802567199", "channels": {"chzzk": "https://chzzk.naver.com/9745c330b3c7e8792ddb3f5bf5e3f511"}},
     {"name": "라몬 사쿠", "date": "2027-02-13", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 1/1 글(\"Lamon Saku RE-DEBUT 2027.02.13\") · 시간 미발표 · 플랫폼은 본인 프로필의 치지직 링크 기준(유튜브 채널도 있음) · 치지직은 줄임 주소뿐이라 비움", "source": "https://x.com/LamonSaku/status/2138840899295797369", "channels": {}},
-    {"name": "카미아토 벳토", "date": "2027-02-14", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(\"Neetz 소속 세 번째 멤버 카미아토 벳토\", \"2027. 02. 14 DEBUT\", #버튜버_데뷔) · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필의 치지직 링크 기준(유튜브 채널도 있음) · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 주소는 프로필에 잘려 있어 비움", "source": "https://x.com/neetz_batto/status/2139345974740869435", "channels": {}},
+    {"name": "카미아토 벳토", "date": "2027-02-14", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(\"Neetz 소속 세 번째 멤버 카미아토 벳토\", \"2027. 02. 14 DEBUT\", #버튜버_데뷔) · Neetz 소속 · 시간 미발표 · 플랫폼은 본인 프로필의 치지직 링크 기준(유튜브 채널도 있음) · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인(본인 프로필의 잘린 주소와 앞자리 같음)", "source": "https://x.com/neetz_batto/status/2139345974740869435", "channels": {"chzzk": "https://chzzk.naver.com/6e66d5e8944862423b977ae3f9891dba"}},
     {"name": "시로바케 냐", "date": "2027-02-19", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 1월 19일에서 연기 · 플랫폼은 본인 프로필 기준", "source": "https://x.com/shirobake_nya/status/2135862680246476839", "channels": {"chzzk": "https://chzzk.naver.com/3786ad21ff9cc55243fcb5746d3a0560"}},
     {"name": "사탕짱", "date": "2027-02-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/29 \"데뷔일 정해졌어요, 바로 2월 20일\", #버츄얼_데뷔) · 시간 미발표 · 치지직 채널과 플랫폼은 캘린더 운영자 확인", "source": "https://x.com/CanChan_0/status/2137788985728733291", "channels": {"chzzk": "https://chzzk.naver.com/07bf31378761ba437c7d382822b05b10"}},
     {"name": "백소향", "date": "2027-02-28", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지(12/18 \"백소향 2.0 재데뷔 … 데뷔일 27년 2월 28일\", 치지직, \"정확한 시간은 추후 공지\") · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/baegso_/status/2133815180500881892", "channels": {"chzzk": "https://chzzk.naver.com/9378b95be6ed37af0b457e6790cd2de6"}},
@@ -504,6 +504,7 @@
   {"date": "2027-01-03T01:32:00+09:00", "name": "이배비", "kind": "added", "debut_kind": "redebut", "note": "2월 5일 오후 8시 재데뷔(본인 글)"},
   {"date": "2027-01-03T01:32:00+09:00", "name": "카미아토 벳토", "kind": "added", "debut_kind": "new", "note": "2월 14일 데뷔, Neetz 세 번째 멤버(본인 글)"},
   {"date": "2027-01-03T01:34:00+09:00", "name": "쥬노링", "kind": "added", "debut_kind": "redebut", "note": "1월 13일 오후 6시 새 아바타 공개(본인 글)"},
-  {"date": "2027-01-03T01:35:00+09:00", "name": "이배비", "kind": "changed", "note": "치지직 채널 넣음, 재데뷔 확인(캘린더 운영자 확인)"}
+  {"date": "2027-01-03T01:35:00+09:00", "name": "이배비", "kind": "changed", "note": "치지직 채널 넣음, 재데뷔 확인(캘린더 운영자 확인)"},
+  {"date": "2027-01-03T01:36:00+09:00", "name": "카미아토 벳토", "kind": "changed", "note": "치지직 채널 넣음(캘린더 운영자 확인)"}
   ]
 }
