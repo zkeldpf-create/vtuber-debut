@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-03T01:32:00+09:00",
+  "updated": "2027-01-03T01:34:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -90,6 +90,7 @@
     {"name": "한세월!", "date": "2027-01-11", "time": "11:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "new", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/klhoj0103"}},
     {"name": "넬루아", "date": "2027-01-11", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/nelllua27/status/2135025223493988479", "channels": {"chzzk": "https://chzzk.naver.com/eb83070ea553e0bc0c6d84b4f29bf3a1"}},
     {"name": "순록쨩", "date": "2027-01-12", "time": "21:00", "status": "confirmed", "platforms": ["soop"], "debut_kind": "platform_move", "note": "SOOP 웰컴 버추얼 공식 캘린더 기준 · SOOP 캘린더 표시 '이적'", "source": "https://welcomevirtual.sooplive.com/", "channels": {"soop": "https://www.sooplive.com/station/qormsfhr77"}},
+    {"name": "쥬노링", "date": "2027-01-13", "time": "18:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(\"쥬노링 NEW AVATAR 공개, 1월 13일 (수) 저녁 6시\", \"새로운 모습으로 시작하는 쥬노링의 두 번째 이야기\", \"데뷔 전 하는 RT 이벤트\") · 프로필 \"250423 start\"로 이미 방송 중이라 새 아바타 공개를 재데뷔로 넣음 · 플랫폼은 본인 프로필의 치지직 링크 기준(유튜브 채널도 있음) · 치지직 주소는 줄임 주소뿐이라 비움", "source": "https://x.com/zunoring96/status/2139297425500368916", "channels": {}},
     {"name": "새콤소년 아몽", "date": "2027-01-14", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 12/27 글 \"14일 방송준비 열심히 할게요\"(달은 안 적음) · 12/26 \"데뷔 - 18일\"과 맞춰 1월 14일 · 시간은 공지 안 함 · 플랫폼은 캘린더 운영자 확인 · 종류는 캘린더 운영자 기준(확인 안 되면 신규)", "source": "https://x.com/SonnenreviewA/status/2137291177196196209", "channels": {"chzzk": "https://chzzk.naver.com/1521cd09f7802e9430d320602bebb9c2"}},
     {"name": "쵸링", "date": "2027-01-15", "time": "17:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/cheld_ring/status/2133170349886132285", "channels": {"chzzk": "https://chzzk.naver.com/f556fc4fa8e873db28108c4c3b0edf22"}},
     {"name": "이나카라 이네", "date": "2027-01-15", "time": "19:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Inakara_Ine/status/2133842604492001789", "channels": {"chzzk": "https://chzzk.naver.com/660d0a3f8efb10036ee9c30ad7a3e9ae"}},
@@ -501,6 +502,7 @@
   {"date": "2027-01-02T12:10:00+09:00", "name": "말랑릴리", "kind": "added", "debut_kind": "new", "note": "2027년 상반기 치지직 데뷔 예정(본인 글)"},
   {"date": "2027-01-02T19:58:00+09:00", "name": "긍라기 (Guek Rock)", "kind": "changed", "note": "시간 오후 9시(캘린더 운영자 확인)"},
   {"date": "2027-01-03T01:32:00+09:00", "name": "이배비", "kind": "added", "debut_kind": "redebut", "note": "2월 5일 오후 8시 재데뷔(본인 글)"},
-  {"date": "2027-01-03T01:32:00+09:00", "name": "카미아토 벳토", "kind": "added", "debut_kind": "new", "note": "2월 14일 데뷔, Neetz 세 번째 멤버(본인 글)"}
+  {"date": "2027-01-03T01:32:00+09:00", "name": "카미아토 벳토", "kind": "added", "debut_kind": "new", "note": "2월 14일 데뷔, Neetz 세 번째 멤버(본인 글)"},
+  {"date": "2027-01-03T01:34:00+09:00", "name": "쥬노링", "kind": "added", "debut_kind": "redebut", "note": "1월 13일 오후 6시 새 아바타 공개(본인 글)"}
   ]
 }
