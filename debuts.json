@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T08:12:00+09:00",
+  "updated": "2027-01-02T12:10:00+09:00",
   "debuts": [
     {"name": "바니 (TR:NYX)", "date": "2026-12-27", "time": "14:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2136757268758884428", "channels": {"youtube": "https://www.youtube.com/@TRINYX_Bany", "chzzk": "https://chzzk.naver.com/2bd3fa46a5758cbab8cdc8a0860b6504"}},
     {"name": "네브 (TR:NYX)", "date": "2026-12-27", "time": "15:00", "status": "confirmed", "platforms": ["youtube", "chzzk"], "debut_kind": "new", "note": "소속사(TR:NYX) 공지 · 14:45에서 15:00으로 지연 안내 · 유튜브·치지직 동시 송출 · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/trinyx_official/status/2137064098479383012", "channels": {"youtube": "https://www.youtube.com/@TRINYX_New", "chzzk": "https://chzzk.naver.com/2da199bbb2651b876815b86aab1bb261"}},
@@ -108,6 +108,7 @@
     {"name": "이상 Ijou", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 공지 · 시간 미발표 · 플랫폼은 본인 유튜브 채널 프로필의 치지직 링크 기준", "source": "https://x.com/ijou_u/status/2117816292321423435", "channels": {"chzzk": "https://chzzk.naver.com/4b262b5a36aad90f7e221466c26f566e"}},
     {"name": "츄이즈", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/CHU_____IZ/status/2133784393642901954", "channels": {"chzzk": "https://chzzk.naver.com/490062449e701b97a1b3b0e2a74214b2"}},
     {"name": "멜피아", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지 · 시간 미발표", "source": "https://x.com/melphia531/status/2129737341933941021", "channels": {"chzzk": "https://chzzk.naver.com/9e9ec451bdc6784d9d81bdaac9315ba8"}},
+    {"name": "민소희", "date": "2027-01-20", "time": null, "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "platform_move", "note": "본인 1/1 글(\"1월 20일 치지직 이적 앞두고 있는 민소희입니다\") · 시간 미발표 · 종류는 본인 글의 \"이적\" 기준 · 치지직 주소는 줄임 주소뿐이라 비움", "source": "https://x.com/sohui_min/status/2139014265579454694", "channels": {}},
     {"name": "말리히니", "date": "2027-01-23", "time": "13:00", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new_outfit", "note": "본인 공지(27년 1월 23일 토요일 오후 1시, 치지직) · 신의상 공개 방송 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/aumoe_malihini/status/2138260001332531521", "channels": {"chzzk": "https://chzzk.naver.com/22c0133ac17098833ed737a6ada7d575"}},
     {"name": "후와완", "date": "2027-01-23", "time": "16:00", "status": "confirmed", "platforms": ["youtube"], "debut_kind": "new", "note": "본인 1/1 글(\"1월 23일 Debut\", \"1월 23일 오후 4시 후와완과 첫만남\", #버튜버_데뷔) · Initial Line 소속 1기 · 플랫폼(유튜브)은 캘린더 운영자 확인 · 유튜브 채널 주소는 아직 비움", "source": "https://x.com/_huwawan_", "channels": {}},
     {"name": "두다지", "date": "2027-01-23", "time": "16:56", "status": "confirmed", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지", "source": "https://x.com/Dudaji_1412/status/2134946608458658183", "channels": {"chzzk": "https://chzzk.naver.com/9f9a30461cf08d241d29767fc77b32a7"}},
@@ -163,7 +164,8 @@
     {"name": "단영식 Danii", "when": "2027년 1월", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 공지(12/27 \"데뷔 2027. 01. XX, 플랫폼 치지직\") · 날짜·시간 미정 · 치지직 채널은 캘린더 운영자 확인", "source": "https://x.com/DaniiRhodes/status/2137072465843253685", "channels": {"chzzk": "https://chzzk.naver.com/f87bdb719b2804716f88464b8012abf4"}},
     {"name": "이사화", "when": "시기 미정", "platforms": ["chzzk"], "debut_kind": "redebut", "note": "본인 글(12/4): \"이사화 2.0 데뷔 및 공개\" · 12/27 \"2.0 데뷔때는 보통 뭘 해야하죠..?\" · 날짜·시간 미발표 · RT 이벤트 마감(1월 8일)은 데뷔일이 아님 · 치지직 채널과 재데뷔 종류는 캘린더 운영자 확인", "source": "https://x.com/SaaHwaa_1109/status/2128712834121117940", "channels": {"chzzk": "https://chzzk.naver.com/49b4fd8557cbf1050b64f800dbea1e8a"}},
     {"name": "에피 파니", "when": "시기 미정", "platforms": ["cime"], "debut_kind": "new", "note": "본인 X 프로필 \"씨미에서 데뷔 예정인 디프다 소속 에피 파니 입니다!\" · 씨미 채널 소개 \"디프다 소속 스트리머\" · 아직 본인 글·날짜 없음 · 씨미 채널은 캘린더 운영자 확인", "source": "https://x.com/Epiphany0924", "channels": {"cime": "https://ci.me/@epiphany"}},
-    {"name": "세렌디 피아", "when": "시기 미정", "platforms": ["cime"], "debut_kind": "platform_move", "note": "본인 12/29 글 \"오랜 고민 끝에 소녀는 치지직을 떠나 '씨미'라는 새로운 터전에서 방송을 이어가기로 결정\" · 날짜 안 밝힘 · 씨미 채널은 본인 X 프로필에 적힌 주소(캘린더 운영자 확인)", "source": "https://x.com/Pia_1018/status/2137915418224529574", "channels": {"cime": "https://ci.me/@serendipia"}}
+    {"name": "세렌디 피아", "when": "시기 미정", "platforms": ["cime"], "debut_kind": "platform_move", "note": "본인 12/29 글 \"오랜 고민 끝에 소녀는 치지직을 떠나 '씨미'라는 새로운 터전에서 방송을 이어가기로 결정\" · 날짜 안 밝힘 · 씨미 채널은 본인 X 프로필에 적힌 주소(캘린더 운영자 확인)", "source": "https://x.com/Pia_1018/status/2137915418224529574", "channels": {"cime": "https://ci.me/@serendipia"}},
+    {"name": "말랑릴리", "when": "2027년 상반기", "platforms": ["chzzk"], "debut_kind": "new", "note": "본인 1/2 글(\"2027년 상반기 #치지직 데뷔 예정\", \"첫 방송 꼭 보러 오는 거다\") · 날짜·시간 미발표 · 본인 프로필에 \"AI 버튜버\" · 종류는 캘린더 운영자 기준(확인 안 되면 신규) · 치지직 주소는 프로필에 잘려 있어 비움", "source": "https://x.com/malanglily/status/2139185569397891529", "channels": {}}
   ],
   "history": [
   {"date": "2026-12-27", "name": "엑시 (ExxY.)", "kind": "added", "note": "캘린더를 처음 만들 때 넣은 일정"},
@@ -492,6 +494,8 @@
   {"date": "2027-01-02T08:04:38+09:00", "name": "후와완", "kind": "added", "note": "X 아침 순회에서 본인 글로 찾음"},
   {"date": "2027-01-02T08:04:38+09:00", "name": "포치이잇", "kind": "changed", "note": "시간 23:00(본인 1/1 글)"},
   {"date": "2027-01-02T08:12:00+09:00", "name": "후와완", "kind": "changed", "note": "플랫폼 유튜브 캘린더 운영자 확인"},
-  {"date": "2027-01-02T08:12:00+09:00", "name": "강소요", "kind": "changed", "debut_kind": "redebut", "note": "재데뷔로 바꿈(캘린더 운영자 확인)"}
+  {"date": "2027-01-02T08:12:00+09:00", "name": "강소요", "kind": "changed", "debut_kind": "redebut", "note": "재데뷔로 바꿈(캘린더 운영자 확인)"},
+  {"date": "2027-01-02T12:10:00+09:00", "name": "민소희", "kind": "added", "debut_kind": "platform_move", "note": "1월 20일 치지직 이적(본인 글)"},
+  {"date": "2027-01-02T12:10:00+09:00", "name": "말랑릴리", "kind": "added", "debut_kind": "new", "note": "2027년 상반기 치지직 데뷔 예정(본인 글)"}
   ]
 }
